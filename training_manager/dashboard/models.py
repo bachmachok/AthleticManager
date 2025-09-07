@@ -7,11 +7,33 @@ from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 import datetime
 
+# ===== Допоміжний менеджер для фільтрації за власником =====
+class OwnedQuerySet(models.QuerySet):
+    def for_user(self, user):
+        return self.filter(owner=user)
+
+class OwnedManager(models.Manager):
+    def get_queryset(self):
+        return OwnedQuerySet(self.model, using=self._db)
+    def for_user(self, user):
+        return self.get_queryset().for_user(user)
+
 
 class AttemptCategory(models.Model):
     class AttemptType(models.TextChoices):
         TRAINING = 'training', _('Training')
         COMPETITION = 'competition', _('Competition')
+
+    # Власник категорії
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='attempt_categories',
+        db_index=True,
+        verbose_name=_('Owner'),
+        null=True,  # буде заповнено міграцією, можна потім зробити non-null
+        blank=True,
+    )
 
     attempt_type = models.CharField(
         max_length=20,
@@ -19,7 +41,6 @@ class AttemptCategory(models.Model):
         db_index=True,
         verbose_name=_('Attempt type'),
     )
-    # Місце проведення (місто/локація)
     place = models.CharField(
         max_length=100,
         verbose_name=_('Place'),
@@ -29,17 +50,21 @@ class AttemptCategory(models.Model):
         db_index=True,
     )
 
-    # Зайняте місце (тільки для змагань)
     rank = models.PositiveIntegerField(
         null=True, blank=True,
         validators=[MinValueValidator(1)],
         verbose_name=_('Rank in protocol'),
     )
 
+    objects = OwnedManager()
+
     class Meta:
         verbose_name = _('Attempt category')
         verbose_name_plural = _('Attempt categories')
         ordering = ['-date', 'place']
+        indexes = [
+            models.Index(fields=['owner', 'date']),
+        ]
 
     def __str__(self):
         return f"{self.get_attempt_type_display()} ({self.place}, {self.date:%Y-%m-%d})"
@@ -50,6 +75,17 @@ class AttemptVideo(models.Model):
         JUMP = 'jump', _('Jumps')
         THROW = 'throw', _('Throw/Shot put')
         RUN = 'run', _('Run')
+
+    # Прямий власник відео (дублюється з категорії для швидких фільтрів)
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='attempt_videos',
+        db_index=True,
+        verbose_name=_('Owner'),
+        null=True,  # буде заповнено міграцією, можна потім зробити non-null
+        blank=True,
+    )
 
     category = models.ForeignKey(
         AttemptCategory,
@@ -69,48 +105,50 @@ class AttemptVideo(models.Model):
         verbose_name=_('Discipline'),
         db_index=True,
     )
-
-    # Результат як рядок; одиниці показуємо в UI
     result = models.CharField(
         max_length=20,
         help_text=_('Result (m or s)'),
         verbose_name=_('Result'),
     )
-
     attempt_number = models.PositiveIntegerField(
         validators=[MinValueValidator(1)],
         verbose_name=_('Attempt number'),
     )
-
-    # Було: place (NOT NULL). Стало: place_in_protocol (nullable), але залишаємо стовпець БД.
     place_in_protocol = models.PositiveIntegerField(
         null=True, blank=True,
         validators=[MinValueValidator(1)],
         verbose_name=_('Place (protocol)'),
         db_column='place',
     )
-
     time = models.TimeField(
         blank=True,
         null=True,
         help_text=_('Attempt time (optional)'),
         verbose_name=_('Attempt time'),
     )
-
     created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Created'))
     updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Updated'))
+
+    objects = OwnedManager()
 
     class Meta:
         verbose_name = _('Attempt video')
         verbose_name_plural = _('Attempt videos')
         ordering = ['-category__date', 'event_type', 'attempt_number']
         indexes = [
+            models.Index(fields=['owner']),
             models.Index(fields=['event_type']),
             models.Index(fields=['category', 'attempt_number']),
         ]
 
     def __str__(self):
         return f"{self.get_event_type_display()} — #{self.attempt_number} ({self.category})"
+
+    def save(self, *args, **kwargs):
+        # Автоматично наслідуємо власника з категорії, якщо не задано
+        if self.category_id and not self.owner_id:
+            self.owner_id = self.category.owner_id
+        super().save(*args, **kwargs)
 
 
 class AttemptVideoAnnotation(models.Model):
@@ -166,5 +204,4 @@ class OTPCode(models.Model):
         return f"OTP for {self.user_id} created {self.created_at:%Y-%m-%d %H:%M:%S}"
 
     def is_expired(self) -> bool:
-        # строк дії 10 хвилин
         return timezone.now() > self.created_at + datetime.timedelta(minutes=10)

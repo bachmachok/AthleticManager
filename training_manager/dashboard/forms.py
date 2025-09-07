@@ -1,9 +1,9 @@
 # training_manager/dashboard/forms.py
 from django import forms
 from django.core.validators import RegexValidator
+from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 from .models import AttemptCategory, AttemptVideo
-
 
 # ---- Категорія ----
 class AttemptCategoryForm(forms.ModelForm):
@@ -23,7 +23,6 @@ class AttemptCategoryForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # перекладний порожній пункт у select
         f = self.fields.get("attempt_type")
         if hasattr(f, "empty_label"):
             f.empty_label = _("---------")
@@ -37,12 +36,24 @@ class AttemptCategoryForm(forms.ModelForm):
             self.add_error("rank", _("Fill in “Rank in protocol” for competition categories."))
         if attempt_type == AttemptCategory.AttemptType.TRAINING:
             data["rank"] = None
-
         return data
 
 
 # ---- Відео ----
 class AttemptVideoForm(forms.ModelForm):
+    """Прив’язка до юзера: у __init__ приймає user і фільтрує список категорій, у clean — перевіряє власника."""
+    def __init__(self, *args, user=None, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+        # показуємо лише категорії поточного користувача
+        if self.user is not None:
+            self.fields["category"].queryset = AttemptCategory.objects.filter(owner=self.user)
+        # перекладні пусті пункти
+        for name in ("category", "event_type"):
+            f = self.fields.get(name)
+            if hasattr(f, "empty_label"):
+                f.empty_label = _("---------")
+
     class Meta:
         model = AttemptVideo
         fields = ["category", "video", "event_type", "result", "attempt_number", "place_in_protocol", "time"]
@@ -64,23 +75,20 @@ class AttemptVideoForm(forms.ModelForm):
             "result": _("For runs — seconds (s); for jumps/throws — meters (m)."),
         }
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        # перекладні пусті пункти у ModelChoice/Choice
-        for name in ("category", "event_type"):
-            f = self.fields.get(name)
-            if hasattr(f, "empty_label"):
-                f.empty_label = _("---------")
-
     def clean(self):
         data = super().clean()
         category = data.get("category")
         place_in_protocol = data.get("place_in_protocol")
 
+        # 1) бізнес-логіка поля place_in_protocol
         if category and category.attempt_type == AttemptCategory.AttemptType.COMPETITION and not place_in_protocol:
             self.add_error("place_in_protocol", _("Required for competition categories."))
         if category and category.attempt_type == AttemptCategory.AttemptType.TRAINING:
             data["place_in_protocol"] = None
+
+        # 2) безпека: категорія має належати поточному користувачу
+        if self.user is not None and category and category.owner_id != self.user.id:
+            raise ValidationError(_("You cannot use a category that is not yours."))
 
         return data
 

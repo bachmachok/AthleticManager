@@ -215,35 +215,48 @@ def upload(request):
         # Створити/оновити КАТЕГОРІЮ
         if "create_category" in request.POST:
             category_form = AttemptCategoryForm(request.POST)
-            video_form = AttemptVideoForm()  # порожня друга форма
+            video_form = AttemptVideoForm(user=request.user)  # порожня друга форма
             if category_form.is_valid():
-                category_form.save()
+                cat = category_form.save(commit=False)
+                cat.owner = request.user
+                cat.save()
                 # повертаємось на вкладку "Категорії"
                 return HttpResponseRedirect(reverse("upload") + "#categories")
 
         # Додати ВІДЕО
         elif "add_video" in request.POST:
             category_form = AttemptCategoryForm()  # порожня друга форма
-            video_form = AttemptVideoForm(request.POST, request.FILES)
+            video_form = AttemptVideoForm(request.POST, request.FILES, user=request.user)
             if video_form.is_valid():
-                video_form.save()
+                video = video_form.save(commit=False)
+                # безпека: відео лише у свою категорію
+                if video.category.owner_id != request.user.id:
+                    return HttpResponseBadRequest("Invalid category")
+                video.owner = request.user
+                video.save()
                 # повертаємось на вкладку "Відео"
                 return HttpResponseRedirect(reverse("upload") + "#videos")
 
         else:
             # невідомий сабміт — показуємо обидві форми порожні
             category_form = AttemptCategoryForm()
-            video_form = AttemptVideoForm()
+            video_form = AttemptVideoForm(user=request.user)
     else:
         category_form = AttemptCategoryForm()
-        video_form = AttemptVideoForm()
+        video_form = AttemptVideoForm(user=request.user)
 
-    # Списки
-    categories = AttemptCategory.objects.all().order_by("-date", "place")
-    videos = AttemptVideo.objects.select_related("category").all().order_by("-id")
+    # Списки (лише свої)
+    categories = AttemptCategory.objects.filter(owner=request.user).order_by("-date", "place")
+    videos = (
+        AttemptVideo.objects.select_related("category")
+        .filter(owner=request.user)
+        .order_by("-id")
+    )
 
     # метадані для фронту (id + attempt_type) — для показу/приховування «Місце в протоколі»
-    categories_meta = list(AttemptCategory.objects.values("id", "attempt_type"))
+    categories_meta = list(
+        AttemptCategory.objects.filter(owner=request.user).values("id", "attempt_type")
+    )
 
     return render(
         request,
@@ -269,7 +282,7 @@ def library_view(request):
     filter_attempt_type = (request.GET.get("attempt_type") or "").strip()
     sort = (request.GET.get("sort") or "date_desc").strip()
 
-    qs = AttemptCategory.objects.all()
+    qs = AttemptCategory.objects.filter(owner=request.user)
 
     # фільтр за типом категорії (TextChoices)
     valid_types = {k for k, _ in AttemptCategory.AttemptType.choices}
@@ -316,12 +329,18 @@ def category_detail(request, pk: int):
         + результат (залежно від дисципліни)
       • без сортування за місцем
     """
-    category = get_object_or_404(AttemptCategory, pk=pk)
+    category = get_object_or_404(
+        AttemptCategory.objects.filter(owner=request.user),
+        pk=pk,
+    )
 
     filter_event = (request.GET.get("event") or "").strip()
     sort = (request.GET.get("sort") or "attempt_asc").strip()
 
-    videos = AttemptVideo.objects.filter(category=category).select_related("category")
+    videos = (
+        AttemptVideo.objects.select_related("category")
+        .filter(category=category, owner=request.user)
+    )
 
     # фільтр за дисципліною (TextChoices)
     valid_events = {k for k, _ in AttemptVideo.EventType.choices}
@@ -377,7 +396,10 @@ def category_detail(request, pk: int):
 @require_http_methods(["GET", "POST"])
 @login_required
 def edit_category(request, category_id):
-    category = get_object_or_404(AttemptCategory, id=category_id)
+    category = get_object_or_404(
+        AttemptCategory.objects.filter(owner=request.user),
+        id=category_id,
+    )
 
     if request.method == "POST":
         form = AttemptCategoryForm(request.POST, instance=category)
@@ -404,19 +426,24 @@ def edit_category(request, category_id):
 @require_http_methods(["GET", "POST"])
 @login_required
 def edit_video(request, video_id):
-    video = get_object_or_404(AttemptVideo, id=video_id)
+    video = get_object_or_404(
+        AttemptVideo.objects.select_related("category").filter(owner=request.user),
+        id=video_id,
+    )
 
     if request.method == "POST":
-        form = AttemptVideoForm(request.POST, request.FILES, instance=video)
+        form = AttemptVideoForm(request.POST, request.FILES, instance=video, user=request.user)
         if form.is_valid():
             form.save()
             return redirect("upload")
     else:
-        form = AttemptVideoForm(instance=video)
+        form = AttemptVideoForm(instance=video, user=request.user)
 
     # метадані категорій для фронту (id + attempt_type),
     # щоб ховати/показувати "Місце в протоколі" лише для змагальних
-    categories_meta = list(AttemptCategory.objects.values("id", "attempt_type"))
+    categories_meta = list(
+        AttemptCategory.objects.filter(owner=request.user).values("id", "attempt_type")
+    )
 
     return render(
         request,
@@ -431,7 +458,10 @@ def edit_video(request, video_id):
 @require_POST
 @login_required
 def delete_category(request, category_id):
-    category = get_object_or_404(AttemptCategory, id=category_id)
+    category = get_object_or_404(
+        AttemptCategory.objects.filter(owner=request.user),
+        id=category_id,
+    )
     category.delete()
     return redirect("upload")
 
@@ -439,7 +469,10 @@ def delete_category(request, category_id):
 @require_POST
 @login_required
 def delete_video(request, video_id):
-    video = get_object_or_404(AttemptVideo, id=video_id)
+    video = get_object_or_404(
+        AttemptVideo.objects.filter(owner=request.user),
+        id=video_id,
+    )
     video.delete()
     return redirect("upload")
 
@@ -499,7 +532,10 @@ def annotate_video(request, video_id):
     Перегляд/редагування анотацій конкретного відео.
     Приймає ?from=library або ?from=category&cat=<id>, щоб показати «← Назад».
     """
-    video = get_object_or_404(AttemptVideo, id=video_id)
+    video = get_object_or_404(
+        AttemptVideo.objects.select_related("category").filter(owner=request.user),
+        id=video_id,
+    )
 
     from_page = request.GET.get("from")
     back_url = None
@@ -523,7 +559,10 @@ def annotate_video(request, video_id):
 @require_http_methods(["GET", "POST"])
 @login_required
 def annotations_api(request, video_id):
-    video = get_object_or_404(AttemptVideo, id=video_id)
+    video = get_object_or_404(
+        AttemptVideo.objects.select_related("category").filter(owner=request.user),
+        id=video_id,
+    )
 
     if request.method == "GET":
         ann = getattr(video, "annotation", None)
@@ -550,9 +589,9 @@ def annotations_api(request, video_id):
 @login_required
 def annotations_list(request):
     videos = (
-        AttemptVideo.objects.select_related("category").order_by(
-            "-category__date", "event_type", "attempt_number"
-        )
+        AttemptVideo.objects.select_related("category")
+        .filter(owner=request.user)
+        .order_by("-category__date", "event_type", "attempt_number")
     )
     return render(request, "dashboard/annotations_list.html", {"videos": videos})
 

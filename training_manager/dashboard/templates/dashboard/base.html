@@ -37,24 +37,66 @@
     }
 
     /* універсальна «пігулка» з повзунком */
-    .segbar{--n:2;--i:0;position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);
+    .segbar{
+      --n:2;--i:0;
+      position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);
       gap:4px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
-      border-radius:999px;padding:4px;isolation:isolate}
-    .segbar__knob{position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/var(--n));
-      transform:translateX(calc(var(--i)*100%));transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
-      background:#fff;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.25);z-index:0}
-    .segbar button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;
+      border-radius:999px;padding:4px;isolation:isolate
+    }
+    .segbar__knob{
+      position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/var(--n));
+      transform:translateX(calc(var(--i)*100%));
+      transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+      background:#fff;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.25);z-index:0
+    }
+    .segbar button{
+      position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;
       gap:.45rem;height:32px;border:0;background:transparent;color:#fff;padding:0 10px;border-radius:999px;
-      font-size:12px;font-weight:600;cursor:pointer;user-select:none}
+      font-size:12px;font-weight:600;cursor:pointer;user-select:none
+    }
     .segbar button[aria-pressed="true"]{color:#0b1e4b}
     .segbar--slim{padding:3px}
     .segbar--slim .segbar__knob{inset:3px auto 3px 3px}
     .segbar--lang button{height:30px}
 
+    /* базові елементи для іконки/підпису */
+    .seg-ico{font-size:16px;line-height:1}
+    .seg-label{display:inline}
+
     /* fallback select для >3 мов */
-    .sb-select{appearance:none;width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.2);
-      background:rgba(255,255,255,.08);color:#fff;padding:.45rem .7rem;font-size:12px}
-    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .sb-select{
+      appearance:none;width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.2);
+      background:rgba(255,255,255,.08);color:#fff;padding:.45rem .7rem;font-size:12px
+    }
+    .sr-only{
+      position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0
+    }
+
+    /* === COMPACT (коли меню згорнуте) — ще компактніше === */
+    .sidebar--collapsed .sb-bottom{ padding:4px 4px 6px; }
+    .sidebar--collapsed .sb-settings{ padding:8px 8px 10px; }
+    .sidebar--collapsed .sb-settings__title{ display:none; }
+
+    .sidebar--collapsed #themeSeg,
+    .sidebar--collapsed #langSeg{
+      width:60px;         /* компактна ширина «пігулки» */
+      min-width:60px;
+    }
+    .sidebar--collapsed .segbar{
+      gap:2px;padding:2px;border-radius:999px;
+    }
+    .sidebar--collapsed .segbar__knob{
+      inset:2px auto 2px 2px;
+      width:calc((100% - 4px)/var(--n));
+      box-shadow:0 6px 14px rgba(0,0,0,.22);
+    }
+    .sidebar--collapsed .segbar button{
+      height:24px;width:26px;padding:0;gap:0;justify-content:center;font-size:11px;
+    }
+    .sidebar--collapsed .segbar .seg-label{ display:none; }
+    .sidebar--collapsed .segbar .seg-ico{ font-size:14px; line-height:1; }
+    .sidebar--collapsed .segbar--lang button{ height:24px; width:26px; }
   </style>
 
   {% block extra_head %}{% endblock %}
@@ -131,7 +173,7 @@
         <span class="nav-text">{% trans "Завантаження" %}</span>
         <span class="nav-under hidden">{% trans "Завантаження" %}</span>
       </a>
-      <a href="{% url 'annotations_list' %}" class="nav-link {% if current in 'annotations_list,annotate_video' %}nav-link-active{% endif %}">
+      <a href="{% url 'annotations_list' %}" class="nav-link {% if current == 'annotations_list' or current == 'annotate_video' %}nav-link-active{% endif %}">
         <span class="nav-icon">🖊️</span>
         <span class="nav-text">{% trans "Анотації" %}</span>
         <span class="nav-under hidden">{% trans "Анотації" %}</span>
@@ -148,8 +190,14 @@
         <div class="mb-2">
           <div id="themeSeg" class="segbar segbar--slim" data-role="theme">
             <div class="segbar__knob" aria-hidden="true"></div>
-            <button type="button" data-value="light" class="theme-btn">🌞 <span>{% trans "Світла" %}</span></button>
-            <button type="button" data-value="dark"  class="theme-btn">🌙 <span>{% trans "Темна" %}</span></button>
+            <button type="button" data-value="light" class="theme-btn" aria-label="{% trans 'Світла тема' %}">
+              <span class="seg-ico">🌞</span>
+              <span class="seg-label">{% trans "Світла" %}</span>
+            </button>
+            <button type="button" data-value="dark" class="theme-btn" aria-label="{% trans 'Темна тема' %}">
+              <span class="seg-ico">🌙</span>
+              <span class="seg-label">{% trans "Темна" %}</span>
+            </button>
           </div>
         </div>
 
@@ -159,7 +207,10 @@
           <div id="langSeg" class="segbar segbar--lang" data-role="lang">
             <div class="segbar__knob" aria-hidden="true"></div>
             {% for code, name in LANGS %}
-              <button type="button" class="lang-btn" data-code="{{ code }}">🌐 {{ name }}</button>
+              <button type="button" class="lang-btn" data-code="{{ code }}">
+                <span class="seg-ico">🌐</span>
+                <span class="seg-label">{{ name }}</span>
+              </button>
             {% endfor %}
           </div>
         {% else %}
