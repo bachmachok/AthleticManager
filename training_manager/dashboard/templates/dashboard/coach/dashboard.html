@@ -1,0 +1,172 @@
+{# training_manager/dashboard/templates/dashboard/coach/dashboard.html #}
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Тренерська панель" %} — Athletic Manager{% endblock %}
+
+{% block content %}
+<style>
+  .coach-hero {
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #1e49ff 0%, #6366f1 100%);
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+  .athlete-card {
+    border-radius: 14px;
+    border: 1px solid rgba(15,23,42,.08);
+    background: #fff;
+    overflow: hidden;
+    transition: box-shadow .15s, transform .1s;
+  }
+  .athlete-card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.10); }
+  .dark .athlete-card { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.09); }
+
+  .athlete-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid rgba(15,23,42,.06);
+  }
+  .dark .athlete-header { border-color: rgba(255,255,255,.08); }
+
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg,#1e49ff,#6366f1);
+    display: grid; place-items: center;
+    color: #fff; font-weight: 700; font-size: 1.1rem; flex-shrink: 0;
+  }
+
+  .access-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 18px; font-size: .85rem;
+    border-bottom: 1px solid rgba(15,23,42,.04);
+  }
+  .dark .access-row { border-color: rgba(255,255,255,.05); }
+  .access-row:last-child { border-bottom: none; }
+
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 9px; border-radius: 999px; font-size: .72rem; font-weight: 600;
+  }
+  .badge-accepted { background: #d1fae5; color: #065f46; }
+  .badge-pending  { background: #fef3c7; color: #92400e; }
+  .badge-declined { background: #fee2e2; color: #991b1b; }
+  .dark .badge-accepted { background: rgba(16,185,129,.18); color: #6ee7b7; }
+  .dark .badge-pending  { background: rgba(245,158,11,.18); color: #fde68a; }
+  .dark .badge-declined { background: rgba(239,68,68,.18);  color: #fca5a5; }
+
+  .pending-card {
+    padding: 14px 16px; border-radius: 12px;
+    border: 1px solid rgba(245,158,11,.3);
+    background: rgba(254,243,199,.5);
+  }
+  .dark .pending-card { background: rgba(245,158,11,.08); border-color: rgba(245,158,11,.2); }
+
+  .athletes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+</style>
+
+<div class="coach-hero">
+  <div class="flex items-center gap-3 mb-1">
+    <span style="font-size:2rem">🎽</span>
+    <div>
+      <h1 class="text-2xl font-bold">{% trans "Тренерська панель" %}</h1>
+      <p class="text-white/80 text-sm">{{ request.user.username }}</p>
+    </div>
+  </div>
+  <p class="text-white/70 text-sm mt-2">
+    {% trans "Переглядай прогрес своїх спортсменів, залишай коментарі та анотації до відео." %}
+  </p>
+</div>
+
+{% if pending_invites %}
+  <section class="mb-6">
+    <h2 class="text-base font-semibold mb-3 flex items-center gap-2">
+      ⏳ {% trans "Очікують вашої відповіді" %}
+      <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-500 text-white text-xs font-bold">
+        {{ pending_invites|length }}
+      </span>
+    </h2>
+    <div class="flex flex-col gap-3">
+      {% for inv in pending_invites %}
+        <div class="pending-card flex items-center justify-between gap-4 flex-wrap">
+          <div>
+            <span class="font-medium">{{ inv.athlete.username }}</span>
+            <span class="text-gray-600 dark:text-gray-400 text-sm ml-2">
+              {% if inv.category %}
+                → {{ inv.category }}
+              {% else %}
+                → {% trans "Усі категорії" %}
+              {% endif %}
+            </span>
+            <div class="text-xs text-gray-500 mt-0.5">{{ inv.invited_at|date:"d.m.Y H:i" }}</div>
+          </div>
+          <div class="flex gap-2">
+            <a href="{% url 'coach_respond_invite' inv.id 'accept' %}"
+               class="btn btn-primary btn-sm">✓ {% trans "Прийняти" %}</a>
+            <a href="{% url 'coach_respond_invite' inv.id 'decline' %}"
+               class="btn btn-sm" style="background:rgba(239,68,68,.1);color:#dc2626;">
+               ✕ {% trans "Відхилити" %}
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% if athletes %}
+  <section>
+    <h2 class="text-base font-semibold mb-4">👥 {% trans "Мої спортсмени" %}</h2>
+    <div class="athletes-grid">
+      {% for item in athletes %}
+        <div class="athlete-card">
+          <div class="athlete-header">
+            <div class="avatar">{{ item.athlete.username|first|upper }}</div>
+            <div class="min-w-0">
+              <div class="font-semibold truncate">{{ item.athlete.username }}</div>
+              <div class="text-xs text-gray-500">{% blocktrans with n=item.accesses|length %}{{ n }} категорій{% endblocktrans %}</div>
+            </div>
+            <a href="{% url 'coach_athlete_library' item.athlete.id %}"
+               class="btn btn-primary btn-sm ml-auto shrink-0">
+               {% trans "Бібліотека" %} →
+            </a>
+          </div>
+
+          {% for acc in item.accesses %}
+            <div class="access-row">
+              <span class="truncate text-gray-700 dark:text-gray-300">
+                {% if acc.category %}
+                  📁 {{ acc.category.place }} · {{ acc.category.date|date:"d.m.Y" }}
+                {% else %}
+                  🌐 {% trans "Усі категорії" %}
+                {% endif %}
+              </span>
+              <span class="status-badge badge-{{ acc.status }} ml-2 shrink-0">
+                {% if acc.status == 'accepted' %}✓ {% trans "Прийнято" %}
+                {% elif acc.status == 'pending' %}⏳ {% trans "Очікує" %}
+                {% else %}✕ {% trans "Відхилено" %}{% endif %}
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% else %}
+  <div class="card">
+    <div class="card-body text-center py-12">
+      <div style="font-size:3rem;margin-bottom:12px">🎽</div>
+      <p class="font-semibold text-lg mb-2">{% trans "Поки немає спортсменів" %}</p>
+      <p class="text-gray-500 text-sm max-w-sm mx-auto">
+        {% trans "Спортсмени запрошують вас зі сторінки своєї категорії. Після прийняття запрошення ви побачите їх тут." %}
+      </p>
+    </div>
+  </div>
+{% endif %}
+
+{% endblock %}

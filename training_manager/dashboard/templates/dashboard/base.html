@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{% block title %}Athletic Manager{% endblock %}</title>
 
-  <!-- Миттєва тема з localStorage (без «мигання») -->
   <script>
     try {
       const t = localStorage.getItem('theme');
@@ -17,26 +16,20 @@
 
   <link rel="stylesheet" href="{% static 'dashboard/app.css' %}">
 
-  <!-- Стили для нижніх перемикачів -->
   <style>
     .sb-settings{padding:10px 12px 12px}
     .sb-settings__title{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:8px}
 
-    /* блок, що прилипає до самого низу сайдбару */
     .sb-bottom{
-      position: sticky;
-      bottom: 0;
-      margin-top: auto;
-      padding: 8px 8px 10px;
-      backdrop-filter: blur(6px);
-      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(10,22,66,.15) 35%, rgba(10,22,66,.28) 100%);
-      border-top: 1px solid rgba(255,255,255,.12);
+      position:sticky; bottom:0; margin-top:auto; padding:8px 8px 10px;
+      backdrop-filter:blur(6px);
+      background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(10,22,66,.15) 35%,rgba(10,22,66,.28) 100%);
+      border-top:1px solid rgba(255,255,255,.12);
     }
     .dark .sb-bottom{
-      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.22) 36%, rgba(0,0,0,.38) 100%);
+      background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.22) 36%,rgba(0,0,0,.38) 100%);
     }
 
-    /* універсальна «пігулка» з повзунком */
     .segbar{
       --n:2;--i:0;
       position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);
@@ -51,19 +44,16 @@
     }
     .segbar button{
       position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;
-      gap:.45rem;height:32px;border:0;background:transparent;color:#fff;padding:0 10px;border-radius:999px;
-      font-size:12px;font-weight:600;cursor:pointer;user-select:none
+      gap:.45rem;height:32px;border:0;background:transparent;color:#fff;padding:0 10px;
+      border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;user-select:none
     }
     .segbar button[aria-pressed="true"]{color:#0b1e4b}
     .segbar--slim{padding:3px}
     .segbar--slim .segbar__knob{inset:3px auto 3px 3px}
     .segbar--lang button{height:30px}
-
-    /* базові елементи для іконки/підпису */
     .seg-ico{font-size:16px;line-height:1}
     .seg-label{display:inline}
 
-    /* fallback select для >3 мов */
     .sb-select{
       appearance:none;width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.2);
       background:rgba(255,255,255,.08);color:#fff;padding:.45rem .7rem;font-size:12px
@@ -73,19 +63,12 @@
       clip:rect(0,0,0,0);white-space:nowrap;border:0
     }
 
-    /* === COMPACT (коли меню згорнуте) — ще компактніше === */
     .sidebar--collapsed .sb-bottom{ padding:4px 4px 6px; }
     .sidebar--collapsed .sb-settings{ padding:8px 8px 10px; }
     .sidebar--collapsed .sb-settings__title{ display:none; }
-
     .sidebar--collapsed #themeSeg,
-    .sidebar--collapsed #langSeg{
-      width:60px;         /* компактна ширина «пігулки» */
-      min-width:60px;
-    }
-    .sidebar--collapsed .segbar{
-      gap:2px;padding:2px;border-radius:999px;
-    }
+    .sidebar--collapsed #langSeg{ width:60px; min-width:60px; }
+    .sidebar--collapsed .segbar{ gap:2px;padding:2px;border-radius:999px; }
     .sidebar--collapsed .segbar__knob{
       inset:2px auto 2px 2px;
       width:calc((100% - 4px)/var(--n));
@@ -95,31 +78,54 @@
       height:24px;width:26px;padding:0;gap:0;justify-content:center;font-size:11px;
     }
     .sidebar--collapsed .segbar .seg-label{ display:none; }
-    .sidebar--collapsed .segbar .seg-ico{ font-size:14px; line-height:1; }
-    .sidebar--collapsed .segbar--lang button{ height:24px; width:26px; }
+    .sidebar--collapsed .segbar .seg-ico{ font-size:14px;line-height:1; }
+    .sidebar--collapsed .segbar--lang button{ height:24px;width:26px; }
+
+    .role-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: .7rem; font-weight: 600;
+      margin-top: 2px;
+    }
+    .role-badge--athlete {
+      background: rgba(16,185,129,.2); color: #6ee7b7;
+      border: 1px solid rgba(16,185,129,.3);
+    }
+    .role-badge--coach {
+      background: rgba(99,102,241,.25); color: #c4b5fd;
+      border: 1px solid rgba(99,102,241,.35);
+    }
+
+    .nav-divider {
+      height: 1px; background: rgba(255,255,255,.10);
+      margin: 6px 8px;
+    }
+    .nav-section-label {
+      padding: 4px 12px 2px;
+      font-size: .65rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em;
+      color: rgba(255,255,255,.45);
+    }
+    .sidebar--collapsed .nav-section-label { display: none; }
+    .sidebar--collapsed .nav-divider { margin: 4px 4px; }
   </style>
 
   {% block extra_head %}{% endblock %}
 </head>
 <body id="app" class="h-full bg-gray-50 text-gray-900 antialiased dark:bg-gray-900 dark:text-gray-100">
 
-<!-- Overlay для мобільного off-canvas -->
 <div id="overlay" class="fixed inset-0 z-40 hidden bg-black/40 backdrop-blur-sm md:hidden"></div>
 
-<!-- Грід: sidebar | content -->
 <div id="layout" class="min-h-screen md:layout-grid">
 
-  <!-- SIDEBAR -->
   <aside
     id="sidebar"
     class="sidebar z-50 bg-gradient-to-b from-brand-800 to-brand-900 text-white
            fixed inset-y-0 left-0 -translate-x-full md:translate-x-0 transition-all duration-300
            md:sticky md:top-0 md:h-screen md:flex md:flex-col">
 
-    <!-- Верхній бар -->
     <div class="sb-top">
       <div class="flex items-center gap-3">
-        <button id="logoToggle" class="logo-toggle" aria-label="{% trans 'Розгорнути/згорнути' %}">
+        <button id="logoToggle" class="logo-toggle" aria-label="{% trans 'Розгорнути або згорнути' %}">
           <span class="ico-logo">🏃</span>
           <span class="ico-menu">☰</span>
         </button>
@@ -127,66 +133,138 @@
       </div>
       <button
         id="menuToggle"
-        class="safe-tap rounded-lg bg-white/10 px-3 py-2 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+        class="safe-tap rounded-lg bg-white/10 px-3 py-2 hover:bg-white/20
+               focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
         aria-label="{% trans 'Згорнути меню' %}"
         aria-expanded="true">☰</button>
     </div>
 
-    <!-- Блок користувача -->
     <div class="user-block m-4 rounded-lg bg-white/5 p-3">
       <div class="flex items-center gap-3">
-        <div class="h-9 w-9 shrink-0 rounded-full bg-white/20 grid place-items-center">👤</div>
+        <div class="h-9 w-9 shrink-0 rounded-full bg-white/20 grid place-items-center">
+          {% if user.is_authenticated %}
+            {% with profile=user.profile %}
+              {% if profile.is_coach %}🎽{% else %}🏅{% endif %}
+            {% endwith %}
+          {% else %}
+            👤
+          {% endif %}
+        </div>
         <div class="min-w-0">
           {% if user.is_authenticated %}
             <div class="font-medium truncate">{{ user.username }}</div>
-            <div class="text-white/70 text-sm">{% trans "Вітаю!" %}</div>
+            {% with profile=user.profile %}
+              {% if profile.is_coach %}
+                <span class="role-badge role-badge--coach">🎽 {% trans "Тренер" %}</span>
+              {% else %}
+                <span class="role-badge role-badge--athlete">🏅 {% trans "Спортсмен" %}</span>
+              {% endif %}
+            {% endwith %}
           {% else %}
             <div class="font-medium">{% trans "Гість" %}</div>
-            <div class="text-white/70 text-sm">{% trans "Увійдіть, щоб зберігати прогрес" %}</div>
+            <div class="text-white/70 text-sm">{% trans "Увійдіть, щоб почати" %}</div>
           {% endif %}
         </div>
       </div>
       <div class="mt-3">
         {% if user.is_authenticated %}
-          <a href="{% url 'logout' %}" class="btn-ghost w-full justify-center bg-white/10 hover:bg-white/20">{% trans "Вихід" %}</a>
+          <a href="{% url 'logout' %}" class="btn-ghost w-full justify-center bg-white/10 hover:bg-white/20">
+            {% trans "Вихід" %}
+          </a>
         {% else %}
-          <a href="{% url 'login' %}" class="btn-primary w-full justify-center">{% trans "Вхід" %}</a>
+          <a href="{% url 'login' %}" class="btn-primary w-full justify-center">
+            {% trans "Вхід" %}
+          </a>
         {% endif %}
       </div>
     </div>
 
-    <!-- Навігація -->
     {% with current=request.resolver_match.url_name %}
     <nav class="flex flex-col gap-1 px-2 py-2 text-sm">
-      <a href="{% url 'index' %}" class="nav-link {% if current == 'index' %}nav-link-active{% endif %}">
-        <span class="nav-icon">🏠</span>
-        <span class="nav-text">{% trans "Головна" %}</span>
-        <span class="nav-under hidden">{% trans "Головна" %}</span>
-      </a>
-      <a href="{% url 'library' %}" class="nav-link {% if current == 'library' %}nav-link-active{% endif %}">
-        <span class="nav-icon">📚</span>
-        <span class="nav-text">{% trans "Бібліотека" %}</span>
-        <span class="nav-under hidden">{% trans "Бібліотека" %}</span>
-      </a>
-      <a href="{% url 'upload' %}" class="nav-link {% if current == 'upload' %}nav-link-active{% endif %}">
-        <span class="nav-icon">⤴️</span>
-        <span class="nav-text">{% trans "Завантаження" %}</span>
-        <span class="nav-under hidden">{% trans "Завантаження" %}</span>
-      </a>
-      <a href="{% url 'annotations_list' %}" class="nav-link {% if current == 'annotations_list' or current == 'annotate_video' %}nav-link-active{% endif %}">
-        <span class="nav-icon">🖊️</span>
-        <span class="nav-text">{% trans "Анотації" %}</span>
-        <span class="nav-under hidden">{% trans "Анотації" %}</span>
-      </a>
+
+      {% if user.is_authenticated %}
+        {% with profile=user.profile %}
+
+          {% if profile.is_coach %}
+            <div class="nav-section-label">{% trans "Тренер" %}</div>
+
+            <a href="{% url 'index' %}" class="nav-link {% if current == 'index' %}nav-link-active{% endif %}">
+              <span class="nav-icon">🏠</span>
+              <span class="nav-text">{% trans "Головна" %}</span>
+              <span class="nav-under hidden">{% trans "Головна" %}</span>
+            </a>
+
+            <a href="{% url 'coach_dashboard' %}" class="nav-link {% if current == 'coach_dashboard' or current == 'coach_athlete_library' or current == 'coach_category_detail' %}nav-link-active{% endif %}">
+              <span class="nav-icon">📋</span>
+              <span class="nav-text">{% trans "Мої спортсмени" %}</span>
+              <span class="nav-under hidden">{% trans "Спортсмени" %}</span>
+            </a>
+
+            <a href="{% url 'annotations_list' %}" class="nav-link {% if current == 'annotations_list' or current == 'annotate_video' %}nav-link-active{% endif %}">
+              <span class="nav-icon">🖊️</span>
+              <span class="nav-text">{% trans "Анотації" %}</span>
+              <span class="nav-under hidden">{% trans "Анотації" %}</span>
+            </a>
+
+          {% else %}
+            <div class="nav-section-label">{% trans "Спортсмен" %}</div>
+
+            <a href="{% url 'index' %}" class="nav-link {% if current == 'index' %}nav-link-active{% endif %}">
+              <span class="nav-icon">🏠</span>
+              <span class="nav-text">{% trans "Головна" %}</span>
+              <span class="nav-under hidden">{% trans "Головна" %}</span>
+            </a>
+
+            <a href="{% url 'library' %}" class="nav-link {% if current == 'library' or current == 'category_detail' %}nav-link-active{% endif %}">
+              <span class="nav-icon">📚</span>
+              <span class="nav-text">{% trans "Бібліотека" %}</span>
+              <span class="nav-under hidden">{% trans "Бібліотека" %}</span>
+            </a>
+
+            <a href="{% url 'upload' %}" class="nav-link {% if current == 'upload' %}nav-link-active{% endif %}">
+              <span class="nav-icon">⤴️</span>
+              <span class="nav-text">{% trans "Завантаження" %}</span>
+              <span class="nav-under hidden">{% trans "Завантаження" %}</span>
+            </a>
+
+            <a href="{% url 'annotations_list' %}" class="nav-link {% if current == 'annotations_list' or current == 'annotate_video' %}nav-link-active{% endif %}">
+              <span class="nav-icon">🖊️</span>
+              <span class="nav-text">{% trans "Анотації" %}</span>
+              <span class="nav-under hidden">{% trans "Анотації" %}</span>
+            </a>
+
+            <a href="{% url 'coaches_manage' %}" class="nav-link {% if current == 'coaches_manage' %}nav-link-active{% endif %}">
+              <span class="nav-icon">🎽</span>
+              <span class="nav-text">{% trans "Тренери" %}</span>
+              <span class="nav-under hidden">{% trans "Тренери" %}</span>
+            </a>
+
+          {% endif %}
+
+        {% endwith %}
+
+      {% else %}
+        <a href="{% url 'index' %}" class="nav-link {% if current == 'index' %}nav-link-active{% endif %}">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">{% trans "Головна" %}</span>
+          <span class="nav-under hidden">{% trans "Головна" %}</span>
+        </a>
+
+        <a href="{% url 'login' %}" class="nav-link {% if current == 'login' or current == 'verify_code' %}nav-link-active{% endif %}">
+          <span class="nav-icon">🔐</span>
+          <span class="nav-text">{% trans "Вхід" %}</span>
+          <span class="nav-under hidden">{% trans "Вхід" %}</span>
+        </a>
+
+      {% endif %}
+
     </nav>
     {% endwith %}
 
-    <!-- ===== НИЗ САЙДБАРУ: МОВА + ТЕМА (sticky) ===== -->
     <div class="sb-bottom">
       <div class="sb-settings">
         <div class="sb-settings__title">{% trans "Налаштування" %}</div>
 
-        <!-- Тема -->
         <div class="mb-2">
           <div id="themeSeg" class="segbar segbar--slim" data-role="theme">
             <div class="segbar__knob" aria-hidden="true"></div>
@@ -201,7 +279,6 @@
           </div>
         </div>
 
-        <!-- Мова: сегмент (<=3 мов) або fallback select -->
         {% get_available_languages as LANGS %}
         {% if LANGS|length <= 3 %}
           <div id="langSeg" class="segbar segbar--lang" data-role="lang">
@@ -226,16 +303,32 @@
             </select>
           </form>
         {% endif %}
+
       </div>
     </div>
   </aside>
 
-  <!-- CONTENT -->
   <main id="main" class="pt-4 md:pt-6 flex flex-col min-h-screen">
-    <div class="hidden md:flex justify-end pr-4 text-xs text-gray-500 dark:text-gray-400">
-      {% with name=request.resolver_match.url_name %}
-        {% if name and name != 'set_language' and name != 'set_theme' %}/ {{ name }}{% endif %}
-      {% endwith %}
+
+    <div class="hidden md:flex justify-between items-center pr-4 pl-2 text-xs text-gray-500 dark:text-gray-400 mb-1">
+      <div>
+        {% if user.is_authenticated %}
+          {% with profile=user.profile %}
+            {% if profile.is_coach %}
+              <span class="inline-flex items-center gap-1 text-indigo-500 dark:text-indigo-400 font-medium">
+                🎽 {% trans "Тренерський режим" %}
+              </span>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+      </div>
+      <div>
+        {% with name=request.resolver_match.url_name %}
+          {% if name and name != 'set_language' and name != 'set_theme' %}
+            / {{ name }}
+          {% endif %}
+        {% endwith %}
+      </div>
     </div>
 
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex-grow">
@@ -248,102 +341,110 @@
 </div>
 
 <script>
-  const app       = document.getElementById('app');
-  const layout    = document.getElementById('layout');
-  const sidebar   = document.getElementById('sidebar');
-  const overlay   = document.getElementById('overlay');
-  const menuToggle= document.getElementById('menuToggle');
-  const logoToggle= document.getElementById('logoToggle');
-  const mqDesktop = window.matchMedia('(min-width: 768px)');
+  const app        = document.getElementById('app');
+  const layout     = document.getElementById('layout');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('overlay');
+  const menuToggle = document.getElementById('menuToggle');
+  const logoToggle = document.getElementById('logoToggle');
+  const mqDesktop  = window.matchMedia('(min-width: 768px)');
 
-  function openMobile() {
+  function openMobile(){
     sidebar.classList.remove('-translate-x-full');
     overlay.classList.remove('hidden');
     document.documentElement.style.overflow = 'hidden';
   }
-  function closeMobile() {
+  function closeMobile(){
     sidebar.classList.add('-translate-x-full');
     overlay.classList.add('hidden');
     document.documentElement.style.overflow = '';
   }
-  function toggleDesktopCollapse() {
+  function toggleDesktopCollapse(){
     app.classList.toggle('has-collapsed');
     layout.classList.toggle('layout-grid-collapsed');
     sidebar.classList.toggle('sidebar--collapsed');
-    menuToggle?.setAttribute('aria-expanded', String(!app.classList.contains('has-collapsed')));
+    menuToggle?.setAttribute('aria-expanded',
+      String(!app.classList.contains('has-collapsed')));
   }
-  function toggleMenu() {
-    if (mqDesktop.matches) { toggleDesktopCollapse(); }
-    else { const hidden = sidebar.classList.contains('-translate-x-full'); hidden ? openMobile() : closeMobile(); }
+  function toggleMenu(){
+    if(mqDesktop.matches){ toggleDesktopCollapse(); }
+    else {
+      const hidden = sidebar.classList.contains('-translate-x-full');
+      hidden ? openMobile() : closeMobile();
+    }
   }
   menuToggle?.addEventListener('click', toggleMenu);
   logoToggle?.addEventListener('click', toggleMenu);
   overlay?.addEventListener('click', closeMobile);
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobile(); });
+  window.addEventListener('keydown', e => { if(e.key === 'Escape') closeMobile(); });
 
-  /* ===== НИЖНІ ПЕРЕМИКАЧІ ===== */
   function getCookie(name){
-    const m=document.cookie.match('(^|;)\\s*'+name+'\\s*=\\s*([^;]+)'); return m?m.pop():'';
+    const m = document.cookie.match('(^|;)\\s*'+name+'\\s*=\\s*([^;]+)');
+    return m ? m.pop() : '';
   }
   const csrftoken = getCookie('csrftoken');
 
-  // Тема
   (function(){
     const seg = document.getElementById('themeSeg');
-    if (!seg) return;
+    if(!seg) return;
     const btns = Array.from(seg.querySelectorAll('.theme-btn'));
-    const stored = localStorage.getItem('theme') || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    const stored = localStorage.getItem('theme') ||
+      (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
     setTheme(stored, false);
 
     function setTheme(val, persist=true){
       const idx = val === 'dark' ? 1 : 0;
       seg.style.setProperty('--n', 2);
       seg.style.setProperty('--i', idx);
-      btns.forEach((b,i)=> b.setAttribute('aria-pressed', String(i===idx)));
+      btns.forEach((b,i) => b.setAttribute('aria-pressed', String(i === idx)));
       document.documentElement.classList.toggle('dark', val === 'dark');
-      if (persist){
+      if(persist){
         try{ localStorage.setItem('theme', val); }catch(e){}
         fetch("{% url 'set_theme' %}", {
           method: 'POST',
           headers: {
-            'Content-Type':'application/x-www-form-urlencoded',
+            'Content-Type': 'application/x-www-form-urlencoded',
             'X-CSRFToken': csrftoken,
-            'X-Requested-With': 'XMLHttpRequest'
+            'X-Requested-With': 'XMLHttpRequest',
           },
-          body: new URLSearchParams({ theme: val, next: "{{ request.get_full_path|escapejs }}" })
+          body: new URLSearchParams({
+            theme: val,
+            next: "{{ request.get_full_path|escapejs }}",
+          }),
         }).catch(()=>{});
       }
     }
-    btns.forEach(b=> b.addEventListener('click', ()=> setTheme(b.dataset.value)));
+    btns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.value)));
   })();
 
-  // Мова (сегментований перемикач → POST на set_language)
   (function(){
     const seg = document.getElementById('langSeg');
-    if (!seg) return;
+    if(!seg) return;
     const btns = Array.from(seg.querySelectorAll('.lang-btn'));
     const curCode = "{{ LANGUAGE_CODE }}";
     const n = btns.length;
     seg.style.setProperty('--n', n);
-    const curIdx = Math.max(0, btns.findIndex(b => (b.dataset.code||'').toLowerCase() === curCode.toLowerCase()));
+    const curIdx = Math.max(0,
+      btns.findIndex(b => (b.dataset.code||'').toLowerCase() === curCode.toLowerCase())
+    );
     seg.style.setProperty('--i', curIdx);
-    btns.forEach((b,i)=> b.setAttribute('aria-pressed', String(i===curIdx)));
+    btns.forEach((b,i) => b.setAttribute('aria-pressed', String(i === curIdx)));
 
     function switchLang(code){
       const form = document.createElement('form');
       form.method = 'POST';
       form.action = "{% url 'set_language' %}";
       form.innerHTML =
-        '<input type="hidden" name="csrfmiddlewaretoken" value="'+csrftoken+'">'+
-        '<input type="hidden" name="next" value="{{ request.get_full_path|escapejs }}">'+
-        '<input type="hidden" name="language" value="'+code+'">';
+        '<input type="hidden" name="csrfmiddlewaretoken" value="' + csrftoken + '">' +
+        '<input type="hidden" name="next" value="{{ request.get_full_path|escapejs }}">' +
+        '<input type="hidden" name="language" value="' + code + '">';
       document.body.appendChild(form);
       form.submit();
     }
-    btns.forEach((b,i)=>{
-      b.addEventListener('click', ()=>{
+    btns.forEach((b,i) => {
+      b.addEventListener('click', () => {
         seg.style.setProperty('--i', i);
-        btns.forEach((x,j)=> x.setAttribute('aria-pressed', String(i===j)));
+        btns.forEach((x,j) => x.setAttribute('aria-pressed', String(i === j)));
         switchLang(b.dataset.code);
       });
     });

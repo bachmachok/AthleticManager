@@ -5,68 +5,163 @@
 {% block title %}{% trans "Підтвердження коду" %} — Athletic Manager{% endblock %}
 
 {% block content %}
-  <h1 class="text-2xl md:text-3xl font-semibold tracking-tight mb-6 text-center">
-    {% trans "Введіть код підтвердження" %}
-  </h1>
+<style>
+  .verify-wrap {
+    min-height: 65vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px;
+  }
+  .verify-box { width: 100%; max-width: 400px; }
 
-  <article class="card max-w-md mx-auto">
-    <form method="post" action="{% url 'verify_code' %}" novalidate class="p-0">
-      {% csrf_token %}
-      {% if next %}
-        <input type="hidden" name="next" value="{{ next }}">
-      {% endif %}
+  /* Лого */
+  .verify-logo { text-align:center; margin-bottom:24px; }
+  .verify-logo-icon { font-size:2.8rem; display:block; margin-bottom:6px; }
+  .verify-logo h1   { font-size:1.5rem; font-weight:800; letter-spacing:-.02em; }
+  .verify-logo p    { font-size:.88rem; color:#6b7280; margin-top:3px; }
+  .dark .verify-logo p { color:#9ca3af; }
 
-      <div class="p-6 space-y-5">
-        {% if form.non_field_errors %}
-          <div class="rounded-lg bg-red-50 text-red-700 px-3 py-2 text-sm dark:bg-red-900/20 dark:text-red-300">
-            {% for err in form.non_field_errors %}
-              <div>{{ err }}</div>
-            {% endfor %}
-          </div>
-        {% endif %}
+  /* Іконка конверта */
+  .mail-icon {
+    width:64px; height:64px; border-radius:50%; margin:0 auto 16px;
+    background:linear-gradient(135deg,rgba(30,73,255,.12),rgba(99,102,241,.08));
+    border:1px solid rgba(30,73,255,.15);
+    display:flex; align-items:center; justify-content:center;
+    font-size:2rem;
+  }
 
-        <div class="space-y-1.5">
-          <label for="{{ form.code.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-200">
-            {% trans "Код із листа" %}{% if form.code.field.required %}<span class="text-red-600">*</span>{% endif %}
-          </label>
+  /* Поле коду */
+  .code-input {
+    width:100%; box-sizing:border-box;
+    border-radius:.875rem;
+    border:2px solid rgba(15,23,42,.14);
+    background:#fff; color:#0f172a;
+    padding:.75rem 1rem;
+    font-size:1.8rem; font-weight:700;
+    letter-spacing:.25em; text-align:center;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .dark .code-input {
+    background:rgba(255,255,255,.06); color:#e5e7eb;
+    border-color:rgba(255,255,255,.18); color-scheme:dark;
+  }
+  .code-input:focus {
+    outline:none; border-color:#1e49ff;
+    box-shadow:0 0 0 4px rgba(30,73,255,.14);
+  }
+  .code-input::placeholder { color:#d1d5db; letter-spacing:.15em; }
 
-          <input
-            type="text"
-            name="{{ form.code.html_name }}"
-            id="{{ form.code.id_for_label }}"
-            value="{{ form.code.value|default_if_none:'' }}"
-            {% if form.code.field.required %}required{% endif %}
-            inputmode="numeric"
-            autocomplete="one-time-code"
-            placeholder="{% trans 'Введіть код' %}"
-            class="w-full tracking-widest text-center rounded-lg border border-gray-300 bg-white px-3 py-3 text-base
-                   focus:outline-none focus:ring-2 focus:ring-brand-500
-                   dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100" />
+  /* Помилки */
+  .form-error {
+    border-radius:10px; padding:10px 14px; font-size:.85rem;
+    background:#fef2f2; color:#b91c1c;
+    border:1px solid rgba(185,28,28,.15);
+  }
+  .dark .form-error {
+    background:rgba(185,28,28,.12); color:#fca5a5;
+    border-color:rgba(185,28,28,.25);
+  }
 
-          {% if form.code.errors %}
-            <ul class="text-xs text-red-600 dark:text-red-400 space-y-0.5">
-              {% for err in form.code.errors %}
-                <li>{{ err }}</li>
-              {% endfor %}
-            </ul>
-          {% endif %}
+  /* Роль-бейдж */
+  .role-hint {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:4px 12px; border-radius:999px; font-size:.78rem; font-weight:600;
+    background:rgba(30,73,255,.08); color:#1e49ff;
+    border:1px solid rgba(30,73,255,.15);
+    margin-bottom:4px;
+  }
+  .dark .role-hint { background:rgba(30,73,255,.16); color:#93c5fd; border-color:rgba(30,73,255,.25); }
+</style>
 
-          <p class="text-xs text-gray-500 dark:text-gray-400">
-            {% trans "Перевірте пошту та введіть одноразовий код. Якщо листа немає — перевірте «Спам»." %}
+<div class="verify-wrap">
+  <div class="verify-box">
+
+    <!-- Лого -->
+    <div class="verify-logo">
+      <span class="verify-logo-icon">🏃</span>
+      <h1>Athletic Manager</h1>
+      <p>{% trans "Підтвердження входу" %}</p>
+    </div>
+
+    <article class="card">
+      <div class="card-body space-y-5">
+
+        <!-- Іконка + заголовок -->
+        <div class="text-center">
+          <div class="mail-icon">📬</div>
+          <h2 class="font-bold text-lg">{% trans "Перевірте пошту" %}</h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            {% trans "Ми надіслали 6-значний код підтвердження." %}
           </p>
         </div>
-      </div>
 
-      <div class="px-6 pb-6 space-y-3">
-        <button type="submit" class="btn btn-primary w-full justify-center">
-          {% trans "Підтвердити" %}
-        </button>
+        <form method="post" action="{% url 'verify_code' %}" novalidate>
+          {% csrf_token %}
+          {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+          {% endif %}
 
-        <div class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
-          <a href="{% url 'login' %}" class="hover:underline">{% trans "Надіслати код ще раз" %}</a>
-          <a href="{% url 'login' %}" class="hover:underline">{% trans "Повернутися до входу" %}</a>
+          <!-- Помилки -->
+          {% if form.non_field_errors %}
+            <div class="form-error">
+              {% for err in form.non_field_errors %}<div>{{ err }}</div>{% endfor %}
+            </div>
+          {% endif %}
+
+          <!-- Поле коду -->
+          <div class="space-y-2">
+            <label for="{{ form.code.id_for_label }}"
+                   class="block text-sm font-medium text-gray-700 dark:text-gray-200 text-center">
+              {% trans "Код із листа" %}
+              {% if form.code.field.required %}<span class="text-red-500">*</span>{% endif %}
+            </label>
+
+            <input
+              type="text"
+              name="{{ form.code.html_name }}"
+              id="{{ form.code.id_for_label }}"
+              value="{{ form.code.value|default_if_none:'' }}"
+              {% if form.code.field.required %}required{% endif %}
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              placeholder="• • • • • •"
+              class="code-input"
+              autofocus
+            >
+
+            {% if form.code.errors %}
+              <ul class="text-xs text-red-600 dark:text-red-400 text-center space-y-0.5">
+                {% for err in form.code.errors %}<li>{{ err }}</li>{% endfor %}
+              </ul>
+            {% endif %}
+
+            <p class="text-xs text-gray-400 text-center">
+              {% trans "Перевірте папку «Спам» якщо листа немає." %}
+            </p>
+          </div>
+
+          <!-- Кнопки -->
+          <div class="space-y-2.5 pt-2">
+            <button type="submit" class="btn btn-primary w-full justify-center">
+              ✓ {% trans "Підтвердити та увійти" %}
+            </button>
+          </div>
+        </form>
+
+        <!-- Нижні посилання -->
+        <div class="flex items-center justify-between text-xs text-gray-400 dark:text-gray-500 pt-1">
+          <a href="{% url 'login' %}" class="hover:underline hover:text-gray-600">
+            ↺ {% trans "Надіслати код знову" %}
+          </a>
+          <a href="{% url 'login' %}" class="hover:underline hover:text-gray-600">
+            ← {% trans "До входу" %}
+          </a>
         </div>
+
       </div>
-    </form>
-  </article>
+    </article>
+
+  </div>
+</div>
+
 {% endblock %}

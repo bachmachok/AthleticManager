@@ -6,7 +6,6 @@
 
 {% block content %}
 
-{# Тексти для атрибутів/JS #}
 {% trans "Видалити категорію?" as CONFIRM_DELETE_CATEGORY %}
 {% trans "Видалити відео?" as CONFIRM_DELETE_VIDEO %}
 {% trans "Обовʼязково" as LABEL_REQUIRED %}
@@ -34,33 +33,48 @@
     --control-text:#f5f5f6; color-scheme:dark;
   }
 
-  .upload-shell{max-width:var(--upload-container);margin-inline:auto;}
-  .page-title{text-align:center;margin:0 0 18px;}
+  .upload-shell { max-width:var(--upload-container); margin-inline:auto; }
+  .page-title   { text-align:center; margin:0 0 18px; }
 
-  .tabs-wrap{display:flex;justify-content:center;margin-bottom:18px;}
-  .tabs{
-    display:grid;grid-template-columns:1fr 1fr;gap:8px;width:520px;padding:6px;
-    border-radius:12px;background:var(--card-bg);box-shadow:var(--shell-shadow);
-    backdrop-filter:saturate(120%) blur(2px);
+  /* Вкладки */
+  .tabs-wrap { display:flex; justify-content:center; margin-bottom:18px; }
+  .tabs {
+    display:grid; grid-template-columns:1fr 1fr; gap:8px;
+    width:min(520px, 100%); padding:6px;
+    border-radius:12px; background:var(--card-bg); box-shadow:var(--shell-shadow);
   }
-  .tabs button{
-    border:0;border-radius:10px;padding:10px 16px;font-weight:600;line-height:1;
-    cursor:pointer;transition:transform .06s, box-shadow .15s, background .15s, color .15s;
-    background:transparent;color:inherit;
+  .tabs button {
+    border:0; border-radius:10px; padding:10px 16px; font-weight:600;
+    cursor:pointer; transition:transform .06s, box-shadow .15s, background .15s, color .15s;
+    background:transparent; color:inherit; white-space:nowrap;
   }
-  .tabs button:hover{transform:translateY(-1px);}
-  .tabs button[aria-selected="true"]{background:#1e49ff;color:#fff;box-shadow:0 6px 18px rgba(30,73,255,.35);}
-  .tabs button:focus-visible{outline:2px solid #1e49ff;outline-offset:2px;}
+  .tabs button:hover { transform:translateY(-1px); }
+  .tabs button[aria-selected="true"] {
+    background:#1e49ff; color:#fff; box-shadow:0 6px 18px rgba(30,73,255,.35);
+  }
 
-  .block-stack{display:flex;flex-direction:column;align-items:center;gap:24px;}
-  .upload-card{display:inline-block;max-width:100%;border-radius:16px;background:var(--card-bg);box-shadow:var(--card-elev1);padding:28px;}
-  .card-title{text-align:center;font-weight:700;font-size:22px;margin:4px 0 22px;}
+  .block-stack { display:flex; flex-direction:column; align-items:center; gap:24px; }
 
-  .upload-card--form .form-grid{display:grid;grid-template-columns:max-content max-content;gap:22px 44px;}
-  @media (max-width:900px){.upload-card--form .form-grid{grid-template-columns:max-content;}}
-  .field label{display:block;margin-bottom:6px;font-size:14px;color:var(--muted);}
-  .control>*{width:auto;max-width:340px;min-width:200px;}
-  .control.control--wide>*{max-width:520px;min-width:240px;}
+  /* Картки */
+  .upload-card {
+    width:100%; border-radius:16px;
+    background:var(--card-bg); box-shadow:var(--card-elev1); padding:28px;
+    box-sizing:border-box;
+  }
+  .card-title { text-align:center; font-weight:700; font-size:22px; margin:4px 0 22px; }
+
+  /* Форми */
+  .upload-card--form .form-grid {
+    display:grid; grid-template-columns:max-content max-content; gap:22px 44px;
+  }
+  @media (max-width:900px){
+    .upload-card--form .form-grid { grid-template-columns:1fr; }
+    .upload-card--form .form-grid .field { max-width:100%; }
+    .upload-card--form .form-grid .control > * { max-width:100% !important; min-width:0 !important; width:100% !important; }
+  }
+  .field label { display:block; margin-bottom:6px; font-size:14px; color:var(--muted); }
+  .control > * { width:auto; max-width:340px; min-width:200px; }
+  .control.control--wide > * { max-width:520px; min-width:240px; }
 
   .upload-card input[type="text"],
   .upload-card input[type="number"],
@@ -68,45 +82,76 @@
   .upload-card input[type="date"],
   .upload-card input[type="file"],
   .upload-card select,
-  .upload-card textarea{
-    background:var(--control-bg);color:var(--control-text);border:1px solid var(--control-border);
-    border-radius:10px;padding:8px 10px;
+  .upload-card textarea {
+    background:var(--control-bg); color:var(--control-text);
+    border:1px solid var(--control-border); border-radius:10px; padding:8px 10px;
+    box-sizing:border-box;
   }
-  .upload-card select{
-    appearance:none;padding-right:2.25rem;background-repeat:no-repeat;background-position:right .6rem center;background-size:16px 16px;
+  .upload-card select {
+    appearance:none; padding-right:2.25rem; background-repeat:no-repeat;
+    background-position:right .6rem center; background-size:16px 16px;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%235b6b92'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.25 8.29a.75.75 0 01-.02-1.08z' clip-rule='evenodd'/%3E%3C/svg%3E");
   }
-  .dark .upload-card select{
+  .dark .upload-card select {
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23cbd5e1'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.25 8.29a.75.75 0 01-.02-1.08z' clip-rule='evenodd'/%3E%3C/svg%3E");
   }
-  .dark .upload-card select option,.dark .upload-card select optgroup{background-color:#0f172a;color:#e5e7eb;}
-  .dark .upload-card select option:checked{background-color:#1e49ff;color:#fff;}
-  .dark select,.dark input,.dark textarea{color-scheme:dark;}
+  .dark .upload-card select option,
+  .dark .upload-card select optgroup { background-color:#0f172a; color:#e5e7eb; }
+  .dark .upload-card select option:checked { background-color:#1e49ff; color:#fff; }
+  .dark select, .dark input, .dark textarea { color-scheme:dark; }
 
-  .upload-card input[type="file"]::-webkit-file-upload-button,
-  .upload-card input[type="file"]::file-selector-button{
-    background:rgba(30,73,255,.08);border:1px solid var(--control-border);border-radius:8px;padding:6px 10px;cursor:pointer;
+  .unit-badge {
+    display:inline-block; margin-left:6px; padding:2px 8px; font-size:11px;
+    border-radius:999px; background:#eef2ff; color:#1e49ff; vertical-align:middle;
   }
-  .dark .upload-card input[type="file"]::file-selector-button{
-    background:rgba(30,73,255,.18);border-color:rgba(255,255,255,.18);color:#e5e7eb;
+  .dark .unit-badge { background:rgba(30,73,255,.22); color:#e0e7ff; }
+
+  .actions { display:flex; justify-content:center; gap:12px; margin-top:16px; flex-wrap:wrap; }
+
+  /* Таблиця */
+  .upload-card--table .table-wrap {
+    width:100%; overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .upload-card--table table {
+    width:max-content; min-width:100%;
+    border-collapse:collapse; font-size:14px;
+  }
+  thead tr  { background:var(--thead-bg); }
+  thead th  { color:var(--thead-text); white-space:nowrap; }
+  th, td    { text-align:left; padding:8px 10px; border-bottom:1px solid var(--divider); }
+  .upload-card--table tbody tr:hover { background:var(--hover-row); }
+  .inline { display:inline; }
+
+  /* Actions cell — кнопки переносяться, не перекриваються */
+  .actions-cell {
+    white-space:nowrap;
+  }
+  .actions-cell .btn  { padding:4px 8px; font-size:12px; }
+  .actions-cell select { max-width:120px; font-size:12px; padding:3px 6px; vertical-align:middle; }
+
+  /* Вибір файлу */
+  .visually-hidden-input {
+    position:absolute !important; clip:rect(0 0 0 0) !important;
+    clip-path:inset(50%) !important; width:1px !important; height:1px !important;
+    padding:0 !important; margin:-1px !important; overflow:hidden !important;
+    border:0 !important; white-space:nowrap !important;
   }
 
-  .unit-badge{display:inline-block;margin-left:6px;padding:2px 8px;font-size:11px;border-radius:999px;background:#eef2ff;color:#1e49ff;vertical-align:middle;}
-  .dark .unit-badge{background:rgba(30,73,255,.22);color:#e0e7ff;}
+  /* Погода */
+  .field--full  { grid-column:1 / -1; }
+  .weather-row  { display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start; }
+  .weather-row .control { flex:1; min-width:140px; }
 
-  .actions{display:flex;justify-content:center;gap:12px;margin-top:8px;}
-
-  .upload-card--table .table-wrap{display:inline-block;max-width:min(100vw - 48px, var(--upload-container));overflow-x:auto;}
-  .upload-card--table table{width:max-content;border-collapse:collapse;}
-  thead tr{background:var(--thead-bg);} thead th{color:var(--thead-text);}
-  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--divider);white-space:nowrap;}
-  .upload-card--table tbody tr:hover{background:var(--hover-row);}
-  .inline{display:inline;}
-
-  /* доступно прихований інпут для кастомної кнопки */
-  .visually-hidden-input{
-    position:absolute !important;clip:rect(0 0 0 0) !important;clip-path:inset(50%) !important;width:1px !important;height:1px !important;
-    padding:0 !important;margin:-1px !important;overflow:hidden !important;border:0 !important;white-space:nowrap !important;
+  /* Файл-пікер */
+  .file-pick-row {
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    padding:8px 12px; border-radius:10px;
+    border:1px dashed var(--control-border); background:var(--control-bg);
+  }
+  .file-pick-name {
+    font-size:.85rem; color:#9ca3af; flex:1; min-width:0;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
 </style>
 
@@ -119,68 +164,115 @@
   <!-- ВКЛАДКИ -->
   <div class="tabs-wrap">
     <div class="tabs" role="tablist" aria-label="{{ TABS_ARIA }}">
-      <button type="button" role="tab" class="tab-btn" data-tab="categories" aria-selected="true"  aria-controls="tab-categories">{% trans "Категорії спроб" %}</button>
-      <button type="button" role="tab" class="tab-btn" data-tab="videos"      aria-selected="false" aria-controls="tab-videos">{% trans "Відео спроб" %}</button>
+      <button type="button" role="tab" class="tab-btn" data-tab="categories"
+              aria-selected="true" aria-controls="tab-categories">
+        📁 {% trans "Категорії" %}
+      </button>
+      <button type="button" role="tab" class="tab-btn" data-tab="videos"
+              aria-selected="false" aria-controls="tab-videos">
+        🎥 {% trans "Відео" %}
+      </button>
     </div>
   </div>
 
-  <!-- ===== КАТЕГОРІЇ ===== -->
+  <!-- ═══ КАТЕГОРІЇ ═══ -->
   <section id="tab-categories" class="tab-pane">
     <div class="block-stack">
 
-      <!-- ФОРМА -->
+      <!-- Форма категорії -->
       <article class="upload-card upload-card--form">
-        <h2 class="card-title">{% trans "Додати / Редагувати категорію" %}</h2>
+        <h2 class="card-title">{% trans "Нова категорія" %}</h2>
         <form method="post" novalidate>
           {% csrf_token %}
           <div class="form-grid">
+
             <div class="field">
               <label for="{{ category_form.attempt_type.id_for_label }}">{{ category_form.attempt_type.label }}</label>
               <div class="control">{{ category_form.attempt_type }}</div>
             </div>
+
             <div class="field">
               <label for="{{ category_form.place.id_for_label }}">{{ category_form.place.label }}</label>
               <div class="control control--wide">{{ category_form.place }}</div>
             </div>
+
             <div class="field">
               <label for="{{ category_form.date.id_for_label }}">{{ category_form.date.label }}</label>
               <div class="control">{{ category_form.date }}</div>
             </div>
+
             <div class="field" id="rank-field">
               <label for="{{ category_form.rank.id_for_label }}">{{ category_form.rank.label }}</label>
               <div class="control" style="max-width:160px">{{ category_form.rank }}</div>
             </div>
+
+            <!-- Погода -->
+            <div class="field field--full">
+              <label>🌤️ {% trans "Погода / умови" %}</label>
+              <div class="weather-row">
+                <div class="control">{{ category_form.weather_condition }}</div>
+                <div class="control" style="max-width:160px">
+                  <label style="font-size:12px;margin-bottom:4px;display:block;">
+                    🌡️ {{ category_form.temperature_celsius.label }}
+                  </label>
+                  {{ category_form.temperature_celsius }}
+                </div>
+              </div>
+            </div>
+
+            <!-- Нотатки -->
+            <div class="field field--full">
+              <label for="{{ category_form.notes.id_for_label }}">
+                📋 {{ category_form.notes.label }}
+              </label>
+              <div class="control control--wide">{{ category_form.notes }}</div>
+            </div>
+
           </div>
           <div class="actions">
-            <button name="create_category" type="submit" class="btn btn-primary">{% trans "Зберегти категорію" %}</button>
-            <a class="btn btn-ghost" href="{% url 'upload' %}">{% trans "Скинути" %}</a>
+            <button name="create_category" type="submit" class="btn btn-primary">
+              ✓ {% trans "Зберегти категорію" %}
+            </button>
+            <a class="btn btn-ghost" href="{% url 'upload' %}#categories">{% trans "Скинути" %}</a>
           </div>
         </form>
       </article>
 
-      <!-- ТАБЛИЦЯ -->
+      <!-- Таблиця категорій -->
       <article class="upload-card upload-card--table">
         <h3 class="card-title">{% trans "Існуючі категорії" %}</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>{% trans "Тип спроби" %}</th>
+                <th>{% trans "Тип" %}</th>
                 <th>{% trans "Місце" %}</th>
                 <th>{% trans "Дата" %}</th>
-                <th>{% trans "Зайняте місце" %}</th>
-                <th style="width:210px">{% trans "Дії" %}</th>
+                <th>{% trans "Погода" %}</th>
+                <th>{% trans "Місце в прот." %}</th>
+                <th>{% trans "Дії" %}</th>
               </tr>
             </thead>
             <tbody>
               {% for cat in categories %}
                 <tr>
-                  <td>{{ cat.get_attempt_type_display }}</td>
+                  <td>
+                    {% if cat.attempt_type == 'competition' %}🏆{% else %}🧪{% endif %}
+                    {{ cat.get_attempt_type_display }}
+                  </td>
                   <td>{{ cat.place }}</td>
                   <td>{{ cat.date }}</td>
-                  <td>{% if cat.rank %}{{ cat.rank }}{% else %}—{% endif %}</td>
                   <td>
-                    <a href="{% url 'edit_category' cat.id %}" class="btn btn-ghost btn-sm">{% trans "Редагувати" %}</a>
+                    {% if cat.weather_condition %}
+                      {{ cat.weather_emoji }} {{ cat.get_weather_condition_display }}
+                      {% if cat.temperature_celsius is not None %} · {{ cat.temperature_celsius }}°{% endif %}
+                    {% else %}—{% endif %}
+                  </td>
+                  <td>{% if cat.rank %}{{ cat.rank }}{% else %}—{% endif %}</td>
+                  <td class="actions-cell">
+                    <a href="{% url 'edit_category' cat.id %}" class="btn btn-ghost btn-sm">
+                      {% trans "Редагувати" %}
+                    </a>
                     <form method="post" action="{% url 'delete_category' cat.id %}" class="inline"
                           onsubmit="return confirm('{{ CONFIRM_DELETE_CATEGORY|escapejs }}');">
                       {% csrf_token %}
@@ -189,7 +281,9 @@
                   </td>
                 </tr>
               {% empty %}
-                <tr><td colspan="5">{% trans "Категорій немає" %}</td></tr>
+                <tr><td colspan="6" class="text-center py-4 text-gray-400">
+                  {% trans "Категорій немає — додайте першу вище" %}
+                </td></tr>
               {% endfor %}
             </tbody>
           </table>
@@ -199,52 +293,69 @@
     </div>
   </section>
 
-  <!-- ===== ВІДЕО ===== -->
+  <!-- ═══ ВІДЕО ═══ -->
   <section id="tab-videos" class="tab-pane" hidden>
     <div class="block-stack">
 
-      <!-- ФОРМА -->
+      <!-- Форма відео -->
       <article class="upload-card upload-card--form">
-        <h2 class="card-title">{% trans "Додати / Редагувати відео проби" %}</h2>
+        <h2 class="card-title">{% trans "Нове відео" %}</h2>
         <form method="post" enctype="multipart/form-data" novalidate>
           {% csrf_token %}
           <div class="form-grid">
+
             <div class="field">
               <label for="{{ video_form.category.id_for_label }}">{{ video_form.category.label }}</label>
               <div class="control">{{ video_form.category }}</div>
             </div>
+
             <div class="field">
               <label for="{{ video_form.event_type.id_for_label }}">{{ video_form.event_type.label }}</label>
               <div class="control">{{ video_form.event_type }}</div>
             </div>
+
             <div class="field">
               <label for="{{ video_form.result.id_for_label }}">
-                {{ video_form.result.label }} <span id="unit-badge" class="unit-badge">—</span>
+                {{ video_form.result.label }}
+                <span id="unit-badge" class="unit-badge">—</span>
               </label>
               <div class="control" style="max-width:220px">{{ video_form.result }}</div>
             </div>
+
             <div class="field">
               <label for="{{ video_form.attempt_number.id_for_label }}">{{ video_form.attempt_number.label }}</label>
               <div class="control" style="max-width:160px">{{ video_form.attempt_number }}</div>
             </div>
+
             <div class="field" id="vip-wrapper">
               <label for="{{ video_form.place_in_protocol.id_for_label }}">{{ video_form.place_in_protocol.label }}</label>
               <div class="control" style="max-width:160px">{{ video_form.place_in_protocol }}</div>
             </div>
+
             <div class="field">
               <label for="{{ video_form.time.id_for_label }}">{{ video_form.time.label }}</label>
               <div class="control" style="max-width:180px">{{ video_form.time }}</div>
             </div>
 
-            {# ===== КАСТОМНИЙ ВИБІР ФАЙЛУ (локалізований) ===== #}
-            <div class="field" style="grid-column:1 / -1;">
-              <label for="{{ video_form.video.id_for_label }}">
-                {{ video_form.video.label }}{% if video_form.video.field.required %}
-                  <span class="unit-badge" style="background:#fee2e2;color:#991b1b;margin-left:8px">{{ LABEL_REQUIRED }}</span>
+            <!-- Нотатки -->
+            <div class="field field--full">
+              <label for="{{ video_form.notes.id_for_label }}">
+                💬 {{ video_form.notes.label }}
+              </label>
+              <div class="control control--wide">{{ video_form.notes }}</div>
+            </div>
+
+            <!-- Файл -->
+            <div class="field field--full">
+              <label>
+                🎬 {{ video_form.video.label }}
+                {% if video_form.video.field.required %}
+                  <span class="unit-badge" style="background:#fee2e2;color:#991b1b;margin-left:6px">
+                    {{ LABEL_REQUIRED }}
+                  </span>
                 {% endif %}
               </label>
 
-              {# реальний інпут прихований — саме він відправляє файл у Django #}
               <input
                 type="file"
                 name="{{ video_form.video.html_name }}"
@@ -254,37 +365,28 @@
                 {% if video_form.video.field.required %}required{% endif %}
               >
 
-              <div class="control control--wide">
-                <div class="flex items-center gap-3">
-                  <button type="button" id="pick-video-btn-upl" class="btn btn-secondary btn-sm" aria-controls="{{ video_form.video.id_for_label }}">
-                    {% trans "Обрати файл" %}
-                  </button>
-                  <span id="picked-video-name-upl"
-                        class="text-sm text-gray-600 dark:text-gray-300"
-                        data-empty="{% trans 'Файл не вибрано' %}"
-                        aria-live="polite">
-                    {% trans "Файл не вибрано" %}
-                  </span>
-                </div>
+              <div class="file-pick-row">
+                <button type="button" id="pick-video-btn-upl" class="btn btn-secondary btn-sm shrink-0">
+                  📂 {% trans "Обрати файл" %}
+                </button>
+                <span id="picked-video-name-upl" class="file-pick-name"
+                      data-empty="{% trans 'Файл не вибрано' %}" aria-live="polite">
+                  {% trans "Файл не вибрано" %}
+                </span>
               </div>
-
-              {% if video_form.video.errors %}
-                <ul class="mt-1 text-xs text-red-600 dark:text-red-400 space-y-0.5">
-                  {% for err in video_form.video.errors %}<li>{{ err }}</li>{% endfor %}
-                </ul>
-              {% endif %}
             </div>
-            {# ===== /КАСТОМНИЙ ВИБІР ФАЙЛУ ===== #}
 
           </div>
           <div class="actions">
-            <button name="add_video" type="submit" class="btn btn-primary">{% trans "Додати відео" %}</button>
-            <a class="btn btn-ghost" href="{% url 'upload' %}">{% trans "Скинути" %}</a>
+            <button name="add_video" type="submit" class="btn btn-primary">
+              ✓ {% trans "Додати відео" %}
+            </button>
+            <a class="btn btn-ghost" href="{% url 'upload' %}#videos">{% trans "Скинути" %}</a>
           </div>
         </form>
       </article>
 
-      <!-- ТАБЛИЦЯ -->
+      <!-- Таблиця відео -->
       <article class="upload-card upload-card--table">
         <h3 class="card-title">{% trans "Існуючі відео" %}</h3>
         <div class="table-wrap">
@@ -293,33 +395,54 @@
               <tr>
                 <th>{% trans "Категорія" %}</th>
                 <th>{% trans "Подія" %}</th>
-                <th>{% trans "Спроба №" %}</th>
+                <th>{% trans "№" %}</th>
                 <th>{% trans "Результат" %}</th>
-                <th>{% trans "Місце (протокол)" %}</th>
+                <th>{% trans "Місце" %}</th>
                 <th>{% trans "Час" %}</th>
-                <th style="width:210px">{% trans "Дії" %}</th>
+                <th>💬</th>
+                <th>{% trans "Дії" %}</th>
               </tr>
             </thead>
             <tbody>
               {% for video in videos %}
                 <tr>
-                  <td>{{ video.category }}</td>
+                  <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;">
+                    {{ video.category.place }}
+                  </td>
                   <td>{{ video.get_event_type_display }}</td>
                   <td>{{ video.attempt_number }}</td>
                   <td>{{ video.result }}</td>
                   <td>{% if video.place_in_protocol %}{{ video.place_in_protocol }}{% else %}—{% endif %}</td>
-                  <td>{% if video.time %}{{ video.time }}{% else %}—{% endif %}</td>
-                  <td>
-                    <a href="{% url 'edit_video' video.id %}" class="btn btn-ghost btn-sm">{% trans "Редагувати" %}</a>
+                  <td>{% if video.time %}{{ video.time|time:"H:i" }}{% else %}—{% endif %}</td>
+                  <td title="{{ video.notes }}">{% if video.notes %}💬{% else %}—{% endif %}</td>
+                  <td class="actions-cell">
+                    <a href="{% url 'edit_video' video.id %}" class="btn btn-ghost btn-sm">
+                      {% trans "Ред." %}
+                    </a>
                     <form method="post" action="{% url 'delete_video' video.id %}" class="inline"
                           onsubmit="return confirm('{{ CONFIRM_DELETE_VIDEO|escapejs }}');">
                       {% csrf_token %}
-                      <button class="btn btn-danger btn-sm" type="submit">{% trans "Видалити" %}</button>
+                      <button class="btn btn-danger btn-sm" type="submit">✕</button>
                     </form>
+                    {% if categories %}
+                      <form method="post" action="{% url 'move_video_transaction' video.id %}" class="inline">
+                        {% csrf_token %}
+                        <select name="target_category" style="max-width:110px;font-size:12px;padding:3px 4px;border-radius:6px;border:1px solid var(--control-border);background:var(--control-bg);color:var(--control-text);">
+                          {% for cat in categories %}
+                            {% if cat.id != video.category.id %}
+                              <option value="{{ cat.id }}">{{ cat.place }}</option>
+                            {% endif %}
+                          {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-secondary btn-sm">→</button>
+                      </form>
+                    {% endif %}
                   </td>
                 </tr>
               {% empty %}
-                <tr><td colspan="7">{% trans "Відео немає" %}</td></tr>
+                <tr><td colspan="8" class="text-center py-4 text-gray-400">
+                  {% trans "Відео немає — додайте перше вище" %}
+                </td></tr>
               {% endfor %}
             </tbody>
           </table>
@@ -334,61 +457,74 @@
 </div>
 
 <script>
-  // локалізовані константи з шаблону
-  const UNIT_S = "{{ UNIT_S|escapejs }}";
-  const UNIT_M = "{{ UNIT_M|escapejs }}";
+const UNIT_S = "{{ UNIT_S|escapejs }}";
+const UNIT_M = "{{ UNIT_M|escapejs }}";
 
-  // вкладки
-  (function(){
-    const tabs=document.querySelectorAll('.tab-btn');
-    const panes={categories:document.getElementById('tab-categories'),videos:document.getElementById('tab-videos')};
-    function setActive(name){
-      tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===name?'true':'false'));
-      Object.entries(panes).forEach(([k,el])=>el.hidden=(k!==name));
-      history.replaceState(null,'','#'+name);
+// Вкладки — відновлюємо з hash, дефолт — categories
+(function(){
+  const tabs  = document.querySelectorAll('.tab-btn');
+  const panes = {
+    categories: document.getElementById('tab-categories'),
+    videos:     document.getElementById('tab-videos'),
+  };
+  function setActive(name){
+    if(!panes[name]) name = 'categories';
+    tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'));
+    Object.entries(panes).forEach(([k, el]) => { el.hidden = (k !== name); });
+    history.replaceState(null, '', '#' + name);
+  }
+  tabs.forEach(b => b.addEventListener('click', () => setActive(b.dataset.tab)));
+  const hash = (location.hash || '#categories').replace('#', '');
+  setActive(hash);
+})();
+
+// Одиниці результату
+(function(){
+  const eventSel = document.getElementById('id_event_type');
+  const unit     = document.getElementById('unit-badge');
+  function update(){
+    if(eventSel && unit) unit.textContent = (eventSel.value === 'run') ? UNIT_S : UNIT_M;
+  }
+  eventSel?.addEventListener('change', update);
+  update();
+})();
+
+// Місце в протоколі / rank
+(function(){
+  const catSel   = document.getElementById('id_category');
+  const vipWrap  = document.getElementById('vip-wrapper');
+  const rankFld  = document.getElementById('rank-field');
+  const typeById = {};
+  const metaEl   = document.getElementById('categories-meta');
+  if(metaEl){
+    try{ JSON.parse(metaEl.textContent).forEach(x => typeById[String(x.id)] = x.attempt_type); }catch(e){}
+  }
+  function toggle(){
+    if(catSel && vipWrap){
+      const t = typeById[String(catSel.value || '')];
+      vipWrap.style.display = (t === 'competition') ? '' : 'none';
     }
-    tabs.forEach(b=>b.addEventListener('click',()=>setActive(b.dataset.tab)));
-    const initial=(location.hash||'#videos').replace('#','');
-    setActive(panes[initial]?initial:'videos');
-  })();
+    const tSel = document.getElementById('id_attempt_type');
+    if(tSel && rankFld) rankFld.style.display = (tSel.value === 'competition') ? '' : 'none';
+  }
+  catSel?.addEventListener('change', toggle);
+  document.getElementById('id_attempt_type')?.addEventListener('change', toggle);
+  toggle();
+})();
 
-  // одиниці біля «Результат»
-  (function(){
-    const eventSel=document.getElementById('id_event_type');
-    const unit=document.getElementById('unit-badge');
-    function update(){ if(eventSel && unit){ unit.textContent=(eventSel.value==='run')?UNIT_S:UNIT_M; } }
-    eventSel?.addEventListener('change',update); update();
-  })();
-
-  // «Місце в протоколі» / «Зайняте місце» лише для змагань
-  (function(){
-    const catSel=document.getElementById('id_category');
-    const vipWrap=document.getElementById('vip-wrapper');
-    const rankFld=document.getElementById('rank-field');
-    const typeById={};
-    const metaEl=document.getElementById('categories-meta');
-    if(metaEl){ try{ JSON.parse(metaEl.textContent).forEach(x=>typeById[String(x.id)]=x.attempt_type); }catch(e){} }
-    function toggle(){
-      if(catSel && vipWrap){ const t=typeById[String(catSel.value||'')]; vipWrap.style.display=(t==='competition')?'':'none'; }
-      const tSel=document.getElementById('id_attempt_type');
-      if(tSel && rankFld){ rankFld.style.display=(tSel.value==='competition')?'':'none'; }
-    }
-    catSel?.addEventListener('change',toggle);
-    document.getElementById('id_attempt_type')?.addEventListener('change',toggle);
-    toggle();
-  })();
-
-  // кастомна локалізована кнопка вибору відео
-  (function(){
-    const fileInput=document.getElementById('{{ video_form.video.id_for_label }}');
-    const pickBtn=document.getElementById('pick-video-btn-upl');
-    const fileName=document.getElementById('picked-video-name-upl');
-    pickBtn?.addEventListener('click',()=>fileInput?.click());
-    fileInput?.addEventListener('change',()=>{
-      if(!fileName) return;
-      fileName.textContent=(fileInput.files && fileInput.files.length)?fileInput.files[0].name:(fileName.dataset.empty||'');
-    });
-  })();
+// Файл-пікер
+(function(){
+  const fileInput = document.getElementById('{{ video_form.video.id_for_label }}');
+  const pickBtn   = document.getElementById('pick-video-btn-upl');
+  const fileName  = document.getElementById('picked-video-name-upl');
+  pickBtn?.addEventListener('click', () => fileInput?.click());
+  fileInput?.addEventListener('change', () => {
+    if(!fileName) return;
+    fileName.textContent = (fileInput.files && fileInput.files.length)
+      ? fileInput.files[0].name
+      : (fileName.dataset.empty || '');
+  });
+})();
 </script>
 
 {% endblock %}

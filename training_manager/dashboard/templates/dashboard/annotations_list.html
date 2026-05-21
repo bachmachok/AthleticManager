@@ -1,37 +1,218 @@
+{# training_manager/dashboard/templates/dashboard/annotations_list.html #}
 {% extends "dashboard/base.html" %}
 {% load i18n %}
 
-{% block title %}{% trans "Анотації" %}{% endblock %}
+{% block title %}{% trans "Анотації" %} — Athletic Manager{% endblock %}
 
 {% block content %}
-<h1 class="text-2xl md:text-3xl font-semibold tracking-tight mb-4">{% trans "Анотації" %}</h1>
+<style>
+  .anno-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+  }
+  .anno-table thead tr {
+    background: rgba(15,23,42,.04);
+    border-bottom: 2px solid rgba(15,23,42,.08);
+  }
+  .dark .anno-table thead tr {
+    background: rgba(255,255,255,.04);
+    border-color: rgba(255,255,255,.10);
+  }
+  .anno-table th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #6b7280;
+    white-space: nowrap;
+  }
+  .dark .anno-table th { color: #9ca3af; }
 
-<table class="table">
-  <thead>
-    <tr>
-      <th>{% trans "Дата" %}</th>
-      <th>{% trans "Місце" %}</th>
-      <th>{% trans "Дисципліна" %}</th>
-      <th>{% trans "Спроба" %}</th>
-      <th>{% trans "Дія" %}</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for video in videos %}
-    <tr>
-      <td>{{ video.category.date|date:"SHORT_DATE_FORMAT" }}</td>
-      <td>{{ video.category.place }}</td>
-      <td>{{ video.get_event_type_display }}</td>
-      <td>{% blocktrans with n=video.attempt_number %}#{{ n }}{% endblocktrans %}</td>
-      <td>
-        <a class="btn btn-sm" href="{% url 'annotate_video' video.id %}">{% trans "Анотувати" %}</a>
-      </td>
-    </tr>
-    {% empty %}
-    <tr>
-      <td colspan="5">{% trans "Поки що немає відео." %}</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+  .anno-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(15,23,42,.05);
+    vertical-align: middle;
+  }
+  .dark .anno-table td { border-color: rgba(255,255,255,.06); }
+
+  .anno-table tbody tr {
+    transition: background .12s;
+  }
+  .anno-table tbody tr:hover {
+    background: rgba(15,23,42,.02);
+  }
+  .dark .anno-table tbody tr:hover {
+    background: rgba(255,255,255,.03);
+  }
+  .anno-table tbody tr:last-child td { border-bottom: none; }
+
+  /* Discipline badge */
+  .disc-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600;
+    white-space: nowrap;
+  }
+  .disc-run   { background: #dbeafe; color: #1e40af; }
+  .disc-jump  { background: #d1fae5; color: #065f46; }
+  .disc-throw { background: #fef3c7; color: #92400e; }
+  .dark .disc-run   { background: rgba(59,130,246,.18); color: #93c5fd; }
+  .dark .disc-jump  { background: rgba(16,185,129,.18); color: #6ee7b7; }
+  .dark .disc-throw { background: rgba(245,158,11,.18);  color: #fde68a; }
+
+  /* Has annotation dot */
+  .has-anno {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: .75rem; color: #7c3aed; font-weight: 500;
+  }
+  .dark .has-anno { color: #c4b5fd; }
+
+  /* Coach badge */
+  .coach-label {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 999px; font-size: .7rem; font-weight: 600;
+    background: rgba(99,102,241,.10); color: #4338ca; border: 1px solid rgba(99,102,241,.2);
+  }
+  .dark .coach-label { background: rgba(99,102,241,.18); color: #a5b4fc; border-color: rgba(99,102,241,.3); }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center; padding: 48px 24px;
+  }
+  .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+
+  /* Actions cell — не переносити кнопки */
+  .actions-cell { white-space: nowrap; }
+  .actions-cell .btn { padding: 5px 10px; font-size: .8rem; }
+
+  /* Mobile: ховаємо менш важливі колонки */
+  @media (max-width: 640px) {
+    .col-place, .col-attempt { display: none; }
+  }
+</style>
+
+<!-- Header -->
+<div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
+  <h1 class="text-2xl md:text-3xl font-semibold tracking-tight">
+    🖊️ {% trans "Анотації" %}
+  </h1>
+
+  {% if is_coach %}
+    <span class="coach-label">🎽 {% trans "Тренерський режим" %}</span>
+  {% endif %}
+</div>
+
+<article class="card overflow-hidden">
+  {% if videos %}
+    <div class="overflow-x-auto">
+      <table class="anno-table">
+        <thead>
+          <tr>
+            <th>{% trans "Дата" %}</th>
+            <th class="col-place">{% trans "Місце" %}</th>
+            <th>{% trans "Дисципліна" %}</th>
+            <th class="col-attempt">{% trans "Спроба" %}</th>
+            <th>{% trans "Результат" %}</th>
+            <th>{% trans "Анотації" %}</th>
+            <th class="text-right">{% trans "Дія" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for video in videos %}
+            <tr>
+              <!-- Дата -->
+              <td>
+                <span class="font-medium">{{ video.category.date|date:"d.m.Y" }}</span>
+              </td>
+
+              <!-- Місце -->
+              <td class="col-place">
+                <span class="text-gray-600 dark:text-gray-400">📍 {{ video.category.place }}</span>
+              </td>
+
+              <!-- Дисципліна -->
+              <td>
+                <span class="disc-badge
+                  {% if video.event_type == 'run' %}disc-run
+                  {% elif video.event_type == 'jump' %}disc-jump
+                  {% else %}disc-throw{% endif %}">
+                  {% if video.event_type == 'run' %}🏃
+                  {% elif video.event_type == 'jump' %}🦘
+                  {% else %}🥏{% endif %}
+                  {{ video.get_event_type_display }}
+                </span>
+              </td>
+
+              <!-- Спроба -->
+              <td class="col-attempt">
+                <span class="text-gray-700 dark:text-gray-300">
+                  {% blocktrans with n=video.attempt_number %}#{{ n }}{% endblocktrans %}
+                </span>
+              </td>
+
+              <!-- Результат -->
+              <td>
+                <span class="font-semibold">{{ video.result }}</span>
+                <span class="text-xs text-gray-400 ml-1">
+                  {% if video.event_type == 'run' %}{% trans "с" %}{% else %}{% trans "м" %}{% endif %}
+                </span>
+              </td>
+
+              <!-- Чи є анотації -->
+              <td>
+                {% if video.annotation and video.annotation.data.shapes %}
+                  <span class="has-anno">
+                    ✦ {% blocktrans with n=video.annotation.data.shapes|length %}{{ n }} фігур{% endblocktrans %}
+                  </span>
+                {% else %}
+                  <span class="text-xs text-gray-400">—</span>
+                {% endif %}
+              </td>
+
+              <!-- Дії -->
+              <td class="actions-cell text-right">
+                {% if is_coach %}
+                  {# тренер — тільки переглядати і анотувати, не редагувати відео #}
+                  <a class="btn btn-sm"
+                     href="{% url 'annotate_video' video.id %}?from=coach">
+                    ✏️ {% trans "Анотувати" %}
+                  </a>
+                {% else %}
+                  <a class="btn btn-primary btn-sm"
+                     href="{% url 'annotate_video' video.id %}?mode=view">
+                    🔍 {% trans "Переглянути" %}
+                  </a>
+                  <a class="btn btn-sm"
+                     href="{% url 'annotate_video' video.id %}?mode=edit">
+                    ✏️ {% trans "Анотувати" %}
+                  </a>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">🖊️</div>
+      <p class="font-semibold text-lg mb-2">{% trans "Анотацій ще немає" %}</p>
+      <p class="text-gray-500 text-sm max-w-sm mx-auto">
+        {% if is_coach %}
+          {% trans "У спортсменів, до яких у вас є доступ, ще немає відео з анотаціями." %}
+        {% else %}
+          {% trans "Завантаж відео та додай анотації — лінії, кути та фігури прямо на кадрі." %}
+        {% endif %}
+      </p>
+      {% if not is_coach %}
+        <a href="{% url 'upload' %}" class="btn btn-primary mt-4">
+          ⤴️ {% trans "Завантажити відео" %}
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+</article>
+
 {% endblock %}

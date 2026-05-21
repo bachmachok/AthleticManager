@@ -9,269 +9,571 @@
 {% endblock %}
 
 {% block content %}
-
 <style>
-  /* ===== Segmented controls (пігулки) ===== */
-  .seg {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 8px;
-    border-radius: 12px;
-    background: var(--seg-bg, #f8fafc);
-  }
-  .dark .seg { --seg-bg: rgba(255,255,255,.06); }
-
+  .seg { display:flex; flex-wrap:wrap; gap:8px; padding:8px; border-radius:12px; background:var(--seg-bg,#f8fafc); }
+  .dark .seg { --seg-bg:rgba(255,255,255,.06); }
   .seg__item {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    padding: 10px 14px;
-    border-radius: 999px;
-    font-size: .9rem;
-    font-weight: 600;
-    cursor: pointer;
-    user-select: none;
-    background: #fff;
-    border: 1px solid rgba(15,23,42,.08);
-    transition: box-shadow .15s ease, transform .06s ease, background .15s ease, color .15s ease;
+    position:relative; display:inline-flex; align-items:center; gap:.5rem;
+    padding:10px 14px; border-radius:999px; font-size:.9rem; font-weight:600;
+    cursor:pointer; user-select:none; background:#fff; border:1px solid rgba(15,23,42,.08);
+    transition:box-shadow .15s, transform .06s, background .15s, color .15s;
   }
-  .dark .seg__item {
-    background: rgba(255,255,255,.04);
-    border-color: rgba(255,255,255,.08);
-  }
-  .seg__item:hover { transform: translateY(-1px); }
+  .dark .seg__item { background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.08); }
+  .seg__item:hover { transform:translateY(-1px); }
+  .seg__item input { position:absolute; inset:0; opacity:0; pointer-events:none; }
+  .seg__item--active { background:#1e49ff; color:#fff; border-color:transparent; box-shadow:0 6px 18px rgba(30,73,255,.35); }
+  .seg__item--disabled { opacity:.5; pointer-events:none; }
+  .seg__icon { font-size:1rem; line-height:1; }
+  .filters-grid { display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width:860px) { .filters-grid { grid-template-columns:1fr 2fr auto; align-items:center; } }
 
-  .seg__item input {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
+  /* Info strip */
+  .info-strip {
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    padding:14px 18px; border-radius:14px;
+    background:linear-gradient(135deg,rgba(30,73,255,.07) 0%,rgba(30,73,255,.03) 100%);
+    border:1px solid rgba(30,73,255,.12); margin-bottom:1.25rem;
+  }
+  .dark .info-strip { background:rgba(30,73,255,.10); border-color:rgba(30,73,255,.22); }
+  .info-chip {
+    display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px;
+    background:rgba(255,255,255,.7); border:1px solid rgba(15,23,42,.08);
+    font-size:.82rem; font-weight:500; text-decoration:none; color:inherit;
+  }
+  .dark .info-chip { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12); }
+  .info-chip:hover { background:rgba(255,255,255,.9); }
+  .dark .info-chip:hover { background:rgba(255,255,255,.10); }
+
+  /* Notes */
+  .notes-block {
+    padding:12px 16px; border-radius:12px; font-size:.88rem; line-height:1.6;
+    background:rgba(251,191,36,.08); border-left:3px solid #f59e0b; margin-bottom:1.25rem;
+  }
+  .dark .notes-block { background:rgba(251,191,36,.06); }
+
+  /* Goals */
+  .goals-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:700px) { .goals-grid { grid-template-columns:1fr; } }
+  .goal-card {
+    padding:14px 16px; border-radius:12px;
+    border:1px solid rgba(15,23,42,.08); background:#fff;
+  }
+  .dark .goal-card { background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.10); }
+  .goal-card--pre  { border-left:3px solid #3b82f6; }
+  .goal-card--post { border-left:3px solid #10b981; }
+  .goal-meta { font-size:.75rem; color:#9ca3af; margin-top:4px; }
+  .goal-focus {
+    display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:999px;
+    background:#ede9fe; color:#7c3aed; margin-bottom:6px;
+  }
+  .dark .goal-focus { background:rgba(124,58,237,.22); color:#c4b5fd; }
+
+  /* ── ТРЕНЕРИ ── */
+  .coaches-section {
+    border-radius:14px; border:1px solid rgba(99,102,241,.18);
+    background:rgba(99,102,241,.04); overflow:hidden; margin-bottom:1.5rem;
+  }
+  .dark .coaches-section { background:rgba(99,102,241,.08); border-color:rgba(99,102,241,.25); }
+
+  .coaches-header {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px 18px; border-bottom:1px solid rgba(99,102,241,.12);
+  }
+  .dark .coaches-header { border-color:rgba(99,102,241,.20); }
+
+  .coach-row {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:10px 18px; border-bottom:1px solid rgba(15,23,42,.05); flex-wrap:wrap;
+  }
+  .dark .coach-row { border-color:rgba(255,255,255,.06); }
+  .coach-row:last-child { border-bottom:none; }
+
+  .coach-avatar {
+    width:32px; height:32px; border-radius:50%; flex-shrink:0;
+    background:linear-gradient(135deg,#1e49ff,#6366f1);
+    display:grid; place-items:center;
+    color:#fff; font-size:.8rem; font-weight:700;
   }
 
-  .seg__item--active {
-    background: #1e49ff;
-    color: #fff;
-    border-color: transparent;
-    box-shadow: 0 6px 18px rgba(30,73,255,.35);
+  .status-pill {
+    display:inline-flex; align-items:center; gap:4px;
+    padding:2px 9px; border-radius:999px; font-size:.72rem; font-weight:600;
   }
-  .seg__item--disabled {
-    opacity: .5;
-    pointer-events: none;
+  .pill-accepted { background:#d1fae5; color:#065f46; }
+  .pill-pending  { background:#fef3c7; color:#92400e; }
+  .pill-declined { background:#fee2e2; color:#991b1b; }
+  .dark .pill-accepted { background:rgba(16,185,129,.18); color:#6ee7b7; }
+  .dark .pill-pending  { background:rgba(245,158,11,.18);  color:#fde68a; }
+  .dark .pill-declined { background:rgba(239,68,68,.18);   color:#fca5a5; }
+
+  /* Invite form */
+  .invite-form-wrap {
+    padding:14px 18px; border-top:1px solid rgba(99,102,241,.12);
+    background:rgba(255,255,255,.5);
+  }
+  .dark .invite-form-wrap { background:rgba(255,255,255,.03); border-color:rgba(99,102,241,.20); }
+  .invite-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .invite-input {
+    flex:1; min-width:200px; border-radius:9px; border:1px solid rgba(15,23,42,.12);
+    padding:8px 12px; font-size:.88rem; background:#fff; color:inherit;
+  }
+  .dark .invite-input {
+    background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.18);
+    color:#e5e7eb; color-scheme:dark;
   }
 
-  .seg__icon {
-    font-size: 1rem;
-    line-height: 1;
+  /* Coach comments on video cards */
+  .video-notes {
+    font-size:.8rem; color:#6b7280; padding:8px 10px; border-radius:8px;
+    background:rgba(0,0,0,.03); border:1px solid rgba(0,0,0,.05); margin-top:8px; line-height:1.5;
   }
+  .dark .video-notes { background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.08); color:#9ca3af; }
 
-  .filters-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
+  .coach-comments-preview {
+    margin-top:6px; padding:6px 10px; border-radius:8px;
+    background:rgba(99,102,241,.06); border:1px solid rgba(99,102,241,.12);
+    font-size:.78rem; color:#4338ca;
   }
-  @media (min-width: 860px) {
-    .filters-grid {
-      grid-template-columns: 1fr 2fr auto;
-      align-items: center;
-    }
+  .dark .coach-comments-preview { background:rgba(99,102,241,.12); color:#a5b4fc; border-color:rgba(99,102,241,.22); }
+
+  /* Goal form controls */
+  .form-ctrl {
+    width:100%; border-radius:8px; padding:7px 10px; font-size:.88rem;
+    border:1px solid rgba(15,23,42,.12); background:#fff; color:inherit;
   }
+  .dark .form-ctrl {
+    background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.18);
+    color:#e5e7eb; color-scheme:dark;
+  }
+  .goal-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:640px) { .goal-form-grid { grid-template-columns:1fr; } }
+
+  .coach-badge {
+    display:inline-flex; align-items:center; gap:5px; padding:3px 10px;
+    border-radius:999px; font-size:.72rem; font-weight:600;
+    background:#fef3c7; color:#92400e; border:1px solid #fcd34d;
+  }
+  .dark .coach-badge { background:rgba(251,191,36,.12); color:#fde68a; border-color:rgba(251,191,36,.3); }
 </style>
 
-  <div class="flex items-center justify-between mb-6">
-    <h1 class="text-2xl md:text-3xl font-semibold tracking-tight">
-      🗂️ {% blocktrans with t=category.get_attempt_type_display p=category.place d=category.date|date:"SHORT_DATE_FORMAT" %}{{ t }} — {{ p }} — {{ d }}{% endblocktrans %}
-    </h1>
-    <a href="{% url 'library' %}" class="btn">⬅️ {% trans "До бібліотеки" %}</a>
+<!-- ══ HEADER ══ -->
+<div class="flex items-center justify-between mb-4 gap-3 flex-wrap">
+  <h1 class="text-2xl md:text-3xl font-semibold tracking-tight">
+    🗂️ {% blocktrans with t=category.get_attempt_type_display p=category.place d=category.date|date:"SHORT_DATE_FORMAT" %}
+      {{ t }} — {{ p }} — {{ d }}
+    {% endblocktrans %}
+  </h1>
+  <a href="{% url 'library' %}" class="btn">⬅️ {% trans "До бібліотеки" %}</a>
+</div>
+
+<!-- ══ INFO STRIP ══ -->
+<div class="info-strip">
+  {% if category.weather_condition %}
+    <span class="info-chip">{{ category.weather_emoji }} {{ category.get_weather_condition_display }}</span>
+  {% endif %}
+  {% if category.temperature_celsius is not None %}
+    <span class="info-chip">🌡️ {{ category.temperature_celsius }}°C</span>
+  {% endif %}
+  {% if category.rank %}
+    <span class="info-chip">🏅 {% blocktrans with r=category.rank %}Місце: {{ r }}{% endblocktrans %}</span>
+  {% endif %}
+  <span class="info-chip">
+    {% if category.attempt_type == 'competition' %}🏆{% else %}🧪{% endif %}
+    {{ category.get_attempt_type_display }}
+  </span>
+  <a href="{% url 'edit_category' category.id %}" class="info-chip">✏️ {% trans "Редагувати" %}</a>
+</div>
+
+{% if category.notes %}
+  <div class="notes-block">
+    <span class="font-semibold">📋 {% trans "Нотатки сесії:" %}</span> {{ category.notes }}
+  </div>
+{% endif %}
+
+<!-- ══ ЦІЛІ ══ -->
+<section class="card mb-6">
+  <div class="card-body pb-3 border-b border-gray-200 dark:border-white/10 flex items-center justify-between gap-2">
+    <h2 class="text-base font-semibold flex items-center gap-2">🎯 {% trans "Цілі та підсумки" %}</h2>
+    <button type="button" id="toggleGoalForm" class="btn btn-sm btn-secondary">
+      + {% trans "Додати" %}
+    </button>
   </div>
 
-  <article class="card mb-6">
-    <form id="filters-form" method="get" class="card-body filters-grid">
-
-      {# Дисципліна як сегментні пігулки #}
-      <fieldset>
-        <legend class="mb-2 text-sm font-medium text-gray-700 dark:text-gray-200">{% trans "Дисципліна" %}</legend>
-        <div class="seg" id="seg-event">
-          {# значення беремо з контексту filter_event #}
-          <label class="seg__item {% if not filter_event %}seg__item--active{% endif %}">
-            <span class="seg__icon">✨</span> {% trans "Усі" %}
-            <input type="radio" name="event" value="" {% if not filter_event %}checked{% endif %}>
-          </label>
-
-          <label class="seg__item {% if filter_event == 'run' %}seg__item--active{% endif %}">
-            <span class="seg__icon">🏃</span> {% trans "Біг" %}
-            <input type="radio" name="event" value="run" {% if filter_event == 'run' %}checked{% endif %}>
-          </label>
-
-          <label class="seg__item {% if filter_event == 'jump' %}seg__item--active{% endif %}">
-            <span class="seg__icon">🦘</span> {% trans "Стрибки" %}
-            <input type="radio" name="event" value="jump" {% if filter_event == 'jump' %}checked{% endif %}>
-          </label>
-
-          <label class="seg__item {% if filter_event == 'throw' %}seg__item--active{% endif %}">
-            <span class="seg__icon">🥏</span> {% trans "Метання/Штовхання" %}
-            <input type="radio" name="event" value="throw" {% if filter_event == 'throw' %}checked{% endif %}>
-          </label>
+  <div id="goalFormWrap" class="card-body border-b border-gray-200 dark:border-white/10" style="display:none">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="goal-form-grid mb-3">
+        <div>
+          <label class="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-300">{% trans "Тип" %}</label>
+          {{ goal_form.goal_type }}
         </div>
-      </fieldset>
-
-      {# Сортування як сегментні пігулки (без "місця") #}
-      <fieldset>
-        <legend class="mb-2 text-sm font-medium text-gray-700 dark:text-gray-200">{% trans "Сортування" %}</legend>
-        <div class="seg" id="seg-sort">
-          <label class="seg__item {% if sort == 'attempt_asc' %}seg__item--active{% endif %}">
-            <span class="seg__icon">#↑</span> {% trans "№ спроби" %}
-            <input type="radio" name="sort" value="attempt_asc" {% if sort == 'attempt_asc' %}checked{% endif %}>
-          </label>
-          <label class="seg__item {% if sort == 'attempt_desc' %}seg__item--active{% endif %}">
-            <span class="seg__icon">#↓</span> {% trans "№ спроби" %}
-            <input type="radio" name="sort" value="attempt_desc" {% if sort == 'attempt_desc' %}checked{% endif %}>
-          </label>
-
-          <label class="seg__item {% if sort == 'time_asc' %}seg__item--active{% endif %}">
-            <span class="seg__icon">⏱↑</span> {% trans "Час" %}
-            <input type="radio" name="sort" value="time_asc" {% if sort == 'time_asc' %}checked{% endif %}>
-          </label>
-          <label class="seg__item {% if sort == 'time_desc' %}seg__item--active{% endif %}">
-            <span class="seg__icon">⏱↓</span> {% trans "Час" %}
-            <input type="radio" name="sort" value="time_desc" {% if sort == 'time_desc' %}checked{% endif %}>
-          </label>
-
-          {% with has_event=filter_event|yesno:"1,," %}
-            <label class="seg__item {% if sort == 'result_best' %}seg__item--active{% endif %} {% if not filter_event %}seg__item--disabled{% endif %}">
-              <span class="seg__icon">⭐</span> {% trans "Результат (кращий)" %}
-              <input type="radio" name="sort" value="result_best" {% if sort == 'result_best' %}checked{% endif %} {% if not filter_event %}disabled{% endif %}>
-            </label>
-            <label class="seg__item {% if sort == 'result_worst' %}seg__item--active{% endif %} {% if not filter_event %}seg__item--disabled{% endif %}">
-              <span class="seg__icon">⬇</span> {% trans "Результат (гірший)" %}
-              <input type="radio" name="sort" value="result_worst" {% if sort == 'result_worst' %}checked{% endif %} {% if not filter_event %}disabled{% endif %}>
-            </label>
-          {% endwith %}
-
-          <label class="seg__item {% if sort == 'created_desc' %}seg__item--active{% endif %}">
-            <span class="seg__icon">🆕</span> {% trans "Додані — новіші" %}
-            <input type="radio" name="sort" value="created_desc" {% if sort == 'created_desc' %}checked{% endif %}>
-          </label>
-          <label class="seg__item {% if sort == 'created_asc' %}seg__item--active{% endif %}">
-            <span class="seg__icon">📅</span> {% trans "Додані — старіші" %}
-            <input type="radio" name="sort" value="created_asc" {% if sort == 'created_asc' %}checked{% endif %}>
-          </label>
+        <div>
+          <label class="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-300">{% trans "Фокус техніки" %}</label>
+          {{ goal_form.technique_focus }}
         </div>
-
-        {% if not filter_event and sort == 'result_best' or not filter_event and sort == 'result_worst' %}
-          <p class="mt-2 text-xs text-amber-600 dark:text-amber-400">
-            {% trans "Щоб увімкнути сортування за результатом, спочатку оберіть дисципліну." %}
-          </p>
-        {% endif %}
-      </fieldset>
-
-      <div class="flex md:justify-end gap-2">
-        <button type="submit" class="btn btn-primary btn-sm">{% trans "Застосувати" %}</button>
-        <a href="{% url 'category_detail' category.id %}" class="btn btn-sm">{% trans "Скинути" %}</a>
+      </div>
+      <div class="mb-3">
+        <label class="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-300">{% trans "Текст" %}</label>
+        {{ goal_form.text }}
+      </div>
+      <div class="flex gap-2">
+        <button name="add_goal" type="submit" class="btn btn-primary btn-sm">{% trans "Зберегти" %}</button>
+        <button type="button" id="cancelGoalForm" class="btn btn-sm">{% trans "Скасувати" %}</button>
       </div>
     </form>
-  </article>
+  </div>
 
-  {% if videos %}
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {% for video in videos %}
-        <article class="card overflow-hidden">
-          <div class="card-body pb-0">
-            <div class="flex items-center justify-between mb-2">
-              <span class="inline-flex items-center rounded-full bg-gray-200 px-2.5 py-1 text-xs font-medium text-gray-800 dark:bg-white/10 dark:text-gray-200">
-                {{ video.get_event_type_display }}
+  <div class="card-body">
+    {% if goals %}
+      <div class="goals-grid">
+        {% for goal in goals %}
+          <div class="goal-card goal-card--{% if goal.goal_type == 'pre' %}pre{% else %}post{% endif %}">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wide
+                {% if goal.goal_type == 'pre' %}text-blue-600 dark:text-blue-400
+                {% else %}text-emerald-600 dark:text-emerald-400{% endif %}">
+                {% if goal.goal_type == 'pre' %}🎯 {% trans "До сесії" %}
+                {% else %}✅ {% trans "Після сесії" %}{% endif %}
               </span>
-              <span class="text-xs text-gray-500 dark:text-gray-400">
-                {% blocktrans with n=video.attempt_number %}Спроба № {{ n }}{% endblocktrans %}
-              </span>
+              {% if goal.author == request.user %}
+                <form method="post" style="display:inline">
+                  {% csrf_token %}
+                  <input type="hidden" name="goal_id" value="{{ goal.id }}">
+                  <button name="delete_goal" type="submit"
+                    class="text-gray-400 hover:text-red-500 text-xs transition"
+                    onclick="return confirm('{% trans "Видалити?" %}')">✕</button>
+                </form>
+              {% endif %}
             </div>
-
-            <ul class="text-sm space-y-1">
-              <li>
-                <span class="text-gray-500 dark:text-gray-400">🎯 {% trans "Результат:" %}</span>
-                {{ video.result }}
-                <span class="ml-1 text-xs text-gray-500">
-                  {% if video.event_type == 'run' %}{% trans "с" %}{% else %}{% trans "м" %}{% endif %}
-                </span>
-              </li>
-              <li>
-                <span class="text-gray-500 dark:text-gray-400">⏱️ {% trans "Час:" %}</span>
-                {{ video.time|default:"—" }}
-              </li>
-            </ul>
-          </div>
-
-          <div class="p-4 pt-3">
-            <video controls class="w-full rounded-lg ring-1 ring-gray-200 dark:ring-white/10">
-              <source src="{{ video.video.url }}" type="video/mp4">
-            </video>
-            <div class="mt-3 flex gap-2">
-              <a href="{% url 'annotate_video' video.id %}?mode=view&from=category&cat={{ category.id }}"
-                 class="btn btn-primary">{% trans "Переглянути" %}</a>
-              <a href="{% url 'annotate_video' video.id %}?mode=edit&from=category&cat={{ category.id }}"
-                 class="btn">{% trans "Анотувати" %}</a>
-            </div>
-          </div>
-        </article>
-      {% endfor %}
-    </div>
-
-    {% if videos.paginator %}
-      <nav class="card mt-6">
-        <div class="card-body flex items-center justify-center gap-2">
-          {% with ev='event='|add:filter_event|urlencode so='sort='|add:sort|urlencode %}
-            {% if videos.has_previous %}
-              <a class="btn btn-sm" href="?page=1&{{ ev }}&{{ so }}">« {% trans "Перша" %}</a>
-              <a class="btn btn-sm" href="?page={{ videos.previous_page_number }}&{{ ev }}&{{ so }}">‹ {% trans "Назад" %}</a>
-            {% else %}
-              <span class="btn btn-sm opacity-50 pointer-events-none">« {% trans "Перша" %}</span>
-              <span class="btn btn-sm opacity-50 pointer-events-none">‹ {% trans "Назад" %}</span>
+            {% if goal.technique_focus %}
+              <span class="goal-focus">🔧 {{ goal.technique_focus }}</span>
             {% endif %}
+            <p class="text-sm leading-relaxed">{{ goal.text }}</p>
+            <div class="goal-meta">
+              {{ goal.author.username }}
+              {% with author_profile=goal.author.profile %}
+                {% if author_profile.is_coach %}
+                  <span class="text-indigo-500 text-xs">({% trans "тренер" %})</span>
+                {% endif %}
+              {% endwith %}
+              · {{ goal.created_at|date:"d.m.Y H:i" }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-sm text-gray-500 italic">
+        {% trans "Ще немає цілей. Додай цілі перед сесією або підсумок після." %}
+      </p>
+    {% endif %}
+  </div>
+</section>
 
-            <span class="px-3 py-1.5 rounded border border-gray-200 dark:border-white/10 bg-white/70 dark:bg-white/10">
-              {% blocktrans with n=videos.number total=videos.paginator.num_pages %}Стор. <strong>{{ n }}</strong> з {{ total }}{% endblocktrans %}
+<!-- ══════════════════════════════════════════════════════════
+     ТРЕНЕРИ — УПРАВЛІННЯ ДОСТУПОМ
+     ══════════════════════════════════════════════════════════ -->
+<section class="coaches-section mb-6">
+
+  <!-- Заголовок -->
+  <div class="coaches-header">
+    <div class="flex items-center gap-2">
+      <span style="font-size:1.3rem">🎽</span>
+      <div>
+        <h2 class="text-base font-semibold">{% trans "Тренери" %}</h2>
+        <p class="text-xs text-gray-500 dark:text-gray-400">
+          {% trans "Запрошені тренери можуть переглядати відео, залишати коментарі та анотації." %}
+        </p>
+      </div>
+    </div>
+    <button type="button" id="toggleInviteForm" class="btn btn-sm btn-secondary shrink-0">
+      + {% trans "Запросити тренера" %}
+    </button>
+  </div>
+
+  <!-- Список тренерів з доступом -->
+  {% if coach_accesses %}
+    {% for acc in coach_accesses %}
+      <div class="coach-row">
+        <!-- Аватар + ім'я -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="coach-avatar">{{ acc.coach.username|first|upper }}</div>
+          <div class="min-w-0">
+            <div class="font-medium text-sm truncate">{{ acc.coach.username }}</div>
+            <div class="text-xs text-gray-500">
+              {% if acc.category %}
+                📁 {% trans "Ця категорія" %}
+              {% else %}
+                🌐 {% trans "Усі категорії" %}
+              {% endif %}
+              · {{ acc.invited_at|date:"d.m.Y" }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Статус + дії -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="status-pill pill-{{ acc.status }}">
+            {% if acc.status == 'accepted' %}✓ {% trans "Прийнято" %}
+            {% elif acc.status == 'pending' %}⏳ {% trans "Очікує" %}
+            {% else %}✕ {% trans "Відхилено" %}{% endif %}
+          </span>
+
+          <!-- Відкликати доступ -->
+          <form method="post" action="{% url 'revoke_coach_access' acc.id %}" style="display:inline">
+            {% csrf_token %}
+            <button type="submit"
+              class="text-xs text-gray-400 hover:text-red-500 transition px-2 py-1 rounded"
+              onclick="return confirm('{% trans "Відкликати доступ тренера?" %}')">
+              🗑 {% trans "Відкликати" %}
+            </button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div style="padding:16px 18px;">
+      <p class="text-sm text-gray-500 italic">
+        {% trans "Тренерів ще немає. Запроси тренера нижче — він отримає email із посиланням." %}
+      </p>
+    </div>
+  {% endif %}
+
+  <!-- Форма запрошення (collapsed) -->
+  <div id="inviteFormWrap" class="invite-form-wrap" style="display:none">
+    <p class="text-xs text-gray-500 mb-3">
+      💡 {% trans "Введи email тренера. Якщо він ще не зареєстрований — отримає запрошення і після входу побачить доступ." %}
+    </p>
+    <form method="post" action="{% url 'invite_coach' category.id %}" novalidate>
+      {% csrf_token %}
+      <div class="invite-row">
+        <input
+          type="email"
+          name="coach_email"
+          class="invite-input"
+          placeholder="{% trans 'trainer@example.com' %}"
+          autocomplete="email"
+          required
+        >
+        <button type="submit" class="btn btn-primary btn-sm shrink-0">
+          📨 {% trans "Надіслати запрошення" %}
+        </button>
+        <button type="button" id="cancelInviteForm" class="btn btn-sm shrink-0">
+          {% trans "Скасувати" %}
+        </button>
+      </div>
+      {% if invite_form.coach_email.errors %}
+        <ul class="mt-2 text-xs text-red-500 space-y-0.5">
+          {% for err in invite_form.coach_email.errors %}<li>{{ err }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    </form>
+  </div>
+
+</section>
+<!-- ══ /ТРЕНЕРИ ══ -->
+
+<!-- ══ ФІЛЬТРИ ══ -->
+<article class="card mb-6">
+  <form id="filters-form" method="get" class="card-body filters-grid">
+    <fieldset>
+      <legend class="mb-2 text-sm font-medium text-gray-700 dark:text-gray-200">{% trans "Дисципліна" %}</legend>
+      <div class="seg" id="seg-event">
+        <label class="seg__item {% if not filter_event %}seg__item--active{% endif %}">
+          <span class="seg__icon">✨</span> {% trans "Усі" %}
+          <input type="radio" name="event" value="" {% if not filter_event %}checked{% endif %}>
+        </label>
+        <label class="seg__item {% if filter_event == 'run' %}seg__item--active{% endif %}">
+          <span class="seg__icon">🏃</span> {% trans "Біг" %}
+          <input type="radio" name="event" value="run" {% if filter_event == 'run' %}checked{% endif %}>
+        </label>
+        <label class="seg__item {% if filter_event == 'jump' %}seg__item--active{% endif %}">
+          <span class="seg__icon">🦘</span> {% trans "Стрибки" %}
+          <input type="radio" name="event" value="jump" {% if filter_event == 'jump' %}checked{% endif %}>
+        </label>
+        <label class="seg__item {% if filter_event == 'throw' %}seg__item--active{% endif %}">
+          <span class="seg__icon">🥏</span> {% trans "Метання" %}
+          <input type="radio" name="event" value="throw" {% if filter_event == 'throw' %}checked{% endif %}>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend class="mb-2 text-sm font-medium text-gray-700 dark:text-gray-200">{% trans "Сортування" %}</legend>
+      <div class="seg" id="seg-sort">
+        <label class="seg__item {% if sort == 'attempt_asc' %}seg__item--active{% endif %}">
+          <span class="seg__icon">#↑</span> {% trans "Спроба ↑" %}
+          <input type="radio" name="sort" value="attempt_asc" {% if sort == 'attempt_asc' %}checked{% endif %}>
+        </label>
+        <label class="seg__item {% if sort == 'attempt_desc' %}seg__item--active{% endif %}">
+          <span class="seg__icon">#↓</span> {% trans "Спроба ↓" %}
+          <input type="radio" name="sort" value="attempt_desc" {% if sort == 'attempt_desc' %}checked{% endif %}>
+        </label>
+        <label class="seg__item {% if sort == 'time_asc' %}seg__item--active{% endif %}">
+          <span class="seg__icon">⏱↑</span> {% trans "Час ↑" %}
+          <input type="radio" name="sort" value="time_asc" {% if sort == 'time_asc' %}checked{% endif %}>
+        </label>
+        <label class="seg__item {% if sort == 'time_desc' %}seg__item--active{% endif %}">
+          <span class="seg__icon">⏱↓</span> {% trans "Час ↓" %}
+          <input type="radio" name="sort" value="time_desc" {% if sort == 'time_desc' %}checked{% endif %}>
+        </label>
+        <label class="seg__item {% if sort == 'result_best' %}seg__item--active{% endif %} {% if not filter_event %}seg__item--disabled{% endif %}">
+          <span class="seg__icon">⭐</span> {% trans "Кращий" %}
+          <input type="radio" name="sort" value="result_best"
+            {% if sort == 'result_best' %}checked{% endif %}
+            {% if not filter_event %}disabled{% endif %}>
+        </label>
+        <label class="seg__item {% if sort == 'result_worst' %}seg__item--active{% endif %} {% if not filter_event %}seg__item--disabled{% endif %}">
+          <span class="seg__icon">⬇</span> {% trans "Гірший" %}
+          <input type="radio" name="sort" value="result_worst"
+            {% if sort == 'result_worst' %}checked{% endif %}
+            {% if not filter_event %}disabled{% endif %}>
+        </label>
+        <label class="seg__item {% if sort == 'created_desc' %}seg__item--active{% endif %}">
+          <span class="seg__icon">🆕</span> {% trans "Нові" %}
+          <input type="radio" name="sort" value="created_desc" {% if sort == 'created_desc' %}checked{% endif %}>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="flex md:justify-end gap-2">
+      <button type="submit" class="btn btn-primary btn-sm">{% trans "Застосувати" %}</button>
+      <a href="{% url 'category_detail' category.id %}" class="btn btn-sm">{% trans "Скинути" %}</a>
+    </div>
+  </form>
+</article>
+
+<!-- ══ ВІДЕО ══ -->
+{% if videos %}
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for video in videos %}
+      <article class="card overflow-hidden">
+        <div class="card-body pb-0">
+          <div class="flex items-center justify-between mb-2">
+            <span class="inline-flex items-center rounded-full bg-gray-200 px-2.5 py-1
+                         text-xs font-medium text-gray-800 dark:bg-white/10 dark:text-gray-200">
+              {{ video.get_event_type_display }}
             </span>
+            <div class="flex items-center gap-2">
+              {% if video.coach_comments.exists %}
+                <span class="coach-badge">💬 {{ video.coach_comments.count }}</span>
+              {% endif %}
+              <span class="text-xs text-gray-500 dark:text-gray-400">
+                {% blocktrans with n=video.attempt_number %}№{{ n }}{% endblocktrans %}
+              </span>
+            </div>
+          </div>
 
-            {% if videos.has_next %}
-              <a class="btn btn-sm" href="?page={{ videos.next_page_number }}&{{ ev }}&{{ so }}">{% trans "Вперед" %} ›</a>
-              <a class="btn btn-sm" href="?page={{ videos.paginator.num_pages }}&{{ ev }}&{{ so }}">{% trans "Остання" %} »</a>
-            {% else %}
-              <span class="btn btn-sm opacity-50 pointer-events-none">{% trans "Вперед" %} ›</span>
-              <span class="btn btn-sm opacity-50 pointer-events-none">{% trans "Остання" %} »</span>
+          <ul class="text-sm space-y-1">
+            <li>
+              <span class="text-gray-500 dark:text-gray-400">🎯 {% trans "Результат:" %}</span>
+              <strong>{{ video.result }}</strong>
+              <span class="ml-1 text-xs text-gray-500">
+                {% if video.event_type == 'run' %}{% trans "с" %}{% else %}{% trans "м" %}{% endif %}
+              </span>
+            </li>
+            {% if video.time %}
+              <li><span class="text-gray-500 dark:text-gray-400">⏱️ {% trans "Час:" %}</span> {{ video.time }}</li>
+            {% endif %}
+            {% if video.place_in_protocol %}
+              <li><span class="text-gray-500 dark:text-gray-400">🏅 {% trans "Місце:" %}</span> {{ video.place_in_protocol }}</li>
+            {% endif %}
+          </ul>
+
+          {% if video.notes %}
+            <div class="video-notes">💬 {{ video.notes|truncatechars:120 }}</div>
+          {% endif %}
+
+          <!-- Коментарі тренерів (preview) -->
+          {% with comments=video.coach_comments.all %}
+            {% if comments %}
+              <div class="coach-comments-preview">
+                🎽 {% trans "Коментарі тренерів:" %}
+                {% for c in comments|slice:":2" %}
+                  <div class="mt-1">
+                    <span class="font-medium">{{ c.coach.username }}:</span>
+                    {{ c.text|truncatechars:80 }}
+                  </div>
+                {% endfor %}
+                {% if comments.count > 2 %}
+                  <div class="mt-1 text-xs opacity-70">
+                    {% blocktrans with n=comments.count|add:"-2" %}+ ще {{ n }}…{% endblocktrans %}
+                  </div>
+                {% endif %}
+              </div>
             {% endif %}
           {% endwith %}
         </div>
-      </nav>
-    {% endif %}
-  {% else %}
-    <article class="card">
-      <div class="card-body">
-        <p class="text-gray-600 dark:text-gray-300 italic">
-          {% trans "У цій категорії немає відео за обраними фільтрами." %}
-        </p>
-      </div>
-    </article>
-  {% endif %}
+
+        <div class="p-4 pt-3">
+          <video controls class="w-full rounded-lg ring-1 ring-gray-200 dark:ring-white/10">
+            <source src="{{ video.video.url }}" type="video/mp4">
+          </video>
+          <div class="mt-3 flex gap-2 flex-wrap">
+            <a href="{% url 'annotate_video' video.id %}?mode=view&from=category&cat={{ category.id }}"
+               class="btn btn-primary btn-sm">🔍 {% trans "Переглянути" %}</a>
+            <a href="{% url 'annotate_video' video.id %}?mode=edit&from=category&cat={{ category.id }}"
+               class="btn btn-sm">✏️ {% trans "Анотувати" %}</a>
+            <a href="{% url 'edit_video' video.id %}"
+               class="btn btn-sm">⚙️ {% trans "Редагувати" %}</a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <article class="card">
+    <div class="card-body">
+      <p class="text-gray-600 dark:text-gray-300 italic">
+        {% trans "У цій категорії немає відео за обраними фільтрами." %}
+      </p>
+    </div>
+  </article>
+{% endif %}
 
 <script>
-  // Авто-submit при натисканні на пігулки + розумне вмикання/вимикання сорту "результат"
-  (function(){
-    const form = document.getElementById('filters-form');
+(function(){
+  // ── Goal form toggle ──
+  const toggleGoal  = document.getElementById('toggleGoalForm');
+  const cancelGoal  = document.getElementById('cancelGoalForm');
+  const goalWrap    = document.getElementById('goalFormWrap');
+  toggleGoal?.addEventListener('click', () => {
+    goalWrap.style.display = goalWrap.style.display === 'none' ? '' : 'none';
+  });
+  cancelGoal?.addEventListener('click', () => { goalWrap.style.display = 'none'; });
 
-    const eventWrap = document.getElementById('seg-event');
-    const sortWrap  = document.getElementById('seg-sort');
+  // Стилізуємо поля goal форми
+  document.querySelectorAll('#goalFormWrap select, #goalFormWrap input, #goalFormWrap textarea')
+    .forEach(el => el.classList.add('form-ctrl'));
 
-    function updateActive(container){
-      container.querySelectorAll('.seg__item').forEach(l => l.classList.remove('seg__item--active'));
-      const checked = container.querySelector('input:checked');
-      if (checked) checked.closest('.seg__item')?.classList.add('seg__item--active');
+  // ── Invite form toggle ──
+  const toggleInvite  = document.getElementById('toggleInviteForm');
+  const cancelInvite  = document.getElementById('cancelInviteForm');
+  const inviteWrap    = document.getElementById('inviteFormWrap');
+  toggleInvite?.addEventListener('click', () => {
+    inviteWrap.style.display = inviteWrap.style.display === 'none' ? '' : 'none';
+    // фокус на поле email при відкритті
+    if (inviteWrap.style.display !== 'none') {
+      inviteWrap.querySelector('input[type="email"]')?.focus();
     }
+  });
+  cancelInvite?.addEventListener('click', () => { inviteWrap.style.display = 'none'; });
 
-    function toggleResultSort(){
-      const eventChecked = eventWrap.querySelector('input[name="event"]:checked');
-      const hasDiscipline = eventChecked && eventChecked.value !== '';
-      sortWrap.querySelectorAll('input[value="result_best"], input[value="result_worst"]').forEach(inp => {
+  // ── Filters auto-submit ──
+  const form      = document.getElementById('filters-form');
+  const eventWrap = document.getElementById('seg-event');
+  const sortWrap  = document.getElementById('seg-sort');
+
+  function updateActive(container){
+    container.querySelectorAll('.seg__item').forEach(l => l.classList.remove('seg__item--active'));
+    const checked = container.querySelector('input:checked');
+    if (checked) checked.closest('.seg__item')?.classList.add('seg__item--active');
+  }
+
+  function toggleResultSort(){
+    const eventChecked   = eventWrap.querySelector('input[name="event"]:checked');
+    const hasDiscipline  = eventChecked && eventChecked.value !== '';
+    sortWrap.querySelectorAll('input[value="result_best"], input[value="result_worst"]')
+      .forEach(inp => {
         const label = inp.closest('.seg__item');
         if (hasDiscipline) {
           inp.disabled = false;
@@ -280,34 +582,27 @@
           inp.disabled = true;
           label.classList.remove('seg__item--active');
           label.classList.add('seg__item--disabled');
-          // якщо був обраний «result_*», знімемо вибір
           if (inp.checked) {
             inp.checked = false;
-            // за замовчуванням повернемо на created_desc
-            const fallback = sortWrap.querySelector('input[value="created_desc"]');
-            if (fallback) fallback.checked = true;
+            const fb = sortWrap.querySelector('input[value="created_desc"]');
+            if (fb) fb.checked = true;
           }
         }
       });
-      updateActive(sortWrap);
-    }
-
-    eventWrap.addEventListener('change', () => {
-      updateActive(eventWrap);
-      toggleResultSort();
-      form.submit();
-    });
-
-    sortWrap.addEventListener('change', () => {
-      updateActive(sortWrap);
-      form.submit();
-    });
-
-    // init
-    updateActive(eventWrap);
     updateActive(sortWrap);
-    toggleResultSort();
-  })();
+  }
+
+  eventWrap.addEventListener('change', () => {
+    updateActive(eventWrap); toggleResultSort(); form.submit();
+  });
+  sortWrap.addEventListener('change', () => {
+    updateActive(sortWrap); form.submit();
+  });
+
+  updateActive(eventWrap);
+  updateActive(sortWrap);
+  toggleResultSort();
+})();
 </script>
 
 {% endblock %}

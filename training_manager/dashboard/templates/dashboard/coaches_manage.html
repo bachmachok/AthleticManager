@@ -1,0 +1,290 @@
+{# training_manager/dashboard/templates/dashboard/coaches_manage.html #}
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Управління тренерами" %} — Athletic Manager{% endblock %}
+
+{% block content %}
+<style>
+  .coaches-wrap { max-width: 860px; margin-inline: auto; }
+
+  .access-section {
+    border-radius: 14px; overflow: hidden; margin-bottom: 1.5rem;
+    border: 1px solid rgba(99,102,241,.18);
+    background: rgba(99,102,241,.03);
+  }
+  .dark .access-section {
+    background: rgba(99,102,241,.07);
+    border-color: rgba(99,102,241,.22);
+  }
+
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(99,102,241,.12);
+    background: rgba(99,102,241,.05);
+  }
+  .dark .section-header { background: rgba(99,102,241,.12); }
+
+  .section-title { font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+  .section-desc  { font-size: .8rem; color: #6b7280; margin-top: 3px; }
+  .dark .section-desc { color: #9ca3af; }
+
+  .coach-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 20px; flex-wrap: wrap;
+    border-bottom: 1px solid rgba(15,23,42,.05);
+  }
+  .dark .coach-row { border-color: rgba(255,255,255,.06); }
+  .coach-row:last-child { border-bottom: none; }
+
+  .coach-avatar {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, #1e49ff, #6366f1);
+    display: grid; place-items: center;
+    color: #fff; font-size: .85rem; font-weight: 700;
+  }
+
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 999px; font-size: .72rem; font-weight: 600;
+  }
+  .pill-accepted { background: #d1fae5; color: #065f46; }
+  .pill-pending  { background: #fef3c7; color: #92400e; }
+  .pill-declined { background: #fee2e2; color: #991b1b; }
+  .dark .pill-accepted { background: rgba(16,185,129,.18); color: #6ee7b7; }
+  .dark .pill-pending  { background: rgba(245,158,11,.18);  color: #fde68a; }
+  .dark .pill-declined { background: rgba(239,68,68,.18);   color: #fca5a5; }
+
+  .invite-panel {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(99,102,241,.12);
+    background: rgba(255,255,255,.6);
+    display: none;
+  }
+  .dark .invite-panel {
+    background: rgba(255,255,255,.03);
+    border-color: rgba(99,102,241,.20);
+  }
+  .invite-panel.open { display: block; }
+
+  .invite-row {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  }
+  .invite-input {
+    flex: 1; min-width: 200px; border-radius: 9px;
+    border: 1px solid rgba(15,23,42,.12);
+    padding: 8px 12px; font-size: .88rem;
+    background: #fff; color: inherit; box-sizing: border-box;
+  }
+  .dark .invite-input {
+    background: rgba(255,255,255,.06);
+    border-color: rgba(255,255,255,.18);
+    color: #e5e7eb; color-scheme: dark;
+  }
+
+  .cat-select {
+    width: 100%; border-radius: 9px;
+    border: 1px solid rgba(15,23,42,.12);
+    padding: 8px 12px; font-size: .88rem;
+    background: #fff; color: inherit;
+    box-sizing: border-box; margin-bottom: 10px;
+    appearance: none;
+  }
+  .dark .cat-select {
+    background: rgba(255,255,255,.06);
+    border-color: rgba(255,255,255,.18);
+    color: #e5e7eb; color-scheme: dark;
+  }
+
+  .empty-msg {
+    padding: 16px 20px;
+    font-size: .88rem; color: #9ca3af; font-style: italic;
+  }
+
+  .global-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 999px; font-size: .7rem; font-weight: 600;
+    background: rgba(99,102,241,.10); color: #4338ca;
+    border: 1px solid rgba(99,102,241,.18);
+  }
+  .dark .global-badge {
+    background: rgba(99,102,241,.20); color: #a5b4fc;
+    border-color: rgba(99,102,241,.28);
+  }
+
+  /* Hint блок */
+  .hint-box {
+    padding: 10px 14px; border-radius: 10px; font-size: .8rem;
+    background: rgba(59,130,246,.06); border: 1px solid rgba(59,130,246,.15);
+    color: #1d4ed8; margin-bottom: 12px; line-height: 1.5;
+  }
+  .dark .hint-box {
+    background: rgba(59,130,246,.10); border-color: rgba(59,130,246,.22);
+    color: #93c5fd;
+  }
+</style>
+
+<div class="coaches-wrap">
+
+  <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
+    <h1 class="text-2xl font-semibold tracking-tight">🎽 {% trans "Управління тренерами" %}</h1>
+    <a href="{% url 'library' %}" class="btn btn-sm">⬅️ {% trans "До бібліотеки" %}</a>
+  </div>
+
+  <div class="access-section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">🌐 {% trans "Доступ до всіх категорій" %}</div>
+        <div class="section-desc">{% trans "Тренер бачить усі твої категорії та відео — теперішні і майбутні." %}</div>
+      </div>
+      <button type="button" id="toggleGlobalInvite" class="btn btn-sm btn-secondary shrink-0">+ {% trans "Запросити" %}</button>
+    </div>
+
+    {% if global_accesses %}
+      {% for acc in global_accesses %}
+        <div class="coach-row">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="coach-avatar">{{ acc.coach.username|first|upper }}</div>
+            <div class="min-w-0">
+              <div class="font-medium text-sm truncate">{{ acc.coach.username }}</div>
+              <div class="text-xs text-gray-500 mt-0.5">
+                <span class="global-badge">🌐 {% trans "Всі категорії" %}</span>
+                <span class="ml-1">· {{ acc.invited_at|date:"d.m.Y" }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="status-pill pill-{{ acc.status }}">
+              {% if acc.status == 'accepted' %}✓ {% trans "Прийнято" %}
+              {% elif acc.status == 'pending' %}⏳ {% trans "Очікує" %}
+              {% else %}✕ {% trans "Відхилено" %}{% endif %}
+            </span>
+            <form method="post" action="{% url 'revoke_coach_access' acc.id %}"
+                  style="display:inline"
+                  onsubmit="return confirm('{% trans "Відкликати доступ тренера?" %}')">
+              {% csrf_token %}
+              <button type="submit" class="text-xs text-gray-400 hover:text-red-500 transition px-2 py-1 rounded">
+                🗑 {% trans "Відкликати" %}
+              </button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-msg">{% trans "Немає тренерів з глобальним доступом." %}</div>
+    {% endif %}
+
+    <div id="globalInvitePanel" class="invite-panel">
+      <div class="hint-box">💡 {% trans "Тренер отримає доступ до всіх твоїх категорій — теперішніх і тих що додаси в майбутньому." %}</div>
+      <form method="post" action="{% url 'invite_coach_global' %}" novalidate>
+        {% csrf_token %}
+        <div class="invite-row">
+          <input type="email" name="coach_email" class="invite-input" placeholder="trainer@example.com" autocomplete="email" required>
+          <button type="submit" class="btn btn-primary btn-sm shrink-0">📨 {% trans "Надіслати запрошення" %}</button>
+          <button type="button" id="cancelGlobalInvite" class="btn btn-sm shrink-0">{% trans "Скасувати" %}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="access-section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">📁 {% trans "Доступ до конкретної категорії" %}</div>
+        <div class="section-desc">{% trans "Тренер бачить тільки обрану категорію. Різні тренери можуть мати доступ до різних категорій." %}</div>
+      </div>
+      <button type="button" id="toggleSpecificInvite" class="btn btn-sm btn-secondary shrink-0">+ {% trans "Запросити" %}</button>
+    </div>
+
+    {% if specific_accesses %}
+      {% for acc in specific_accesses %}
+        <div class="coach-row">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="coach-avatar">{{ acc.coach.username|first|upper }}</div>
+            <div class="min-w-0">
+              <div class="font-medium text-sm truncate">{{ acc.coach.username }}</div>
+              <div class="text-xs text-gray-500 mt-0.5">
+                📁 <span class="font-medium">{{ acc.category.place }}</span>
+                · {{ acc.category.date|date:"d.m.Y" }}
+                · <span class="text-gray-400">{{ acc.invited_at|date:"d.m.Y" }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="status-pill pill-{{ acc.status }}">
+              {% if acc.status == 'accepted' %}✓ {% trans "Прийнято" %}
+              {% elif acc.status == 'pending' %}⏳ {% trans "Очікує" %}
+              {% else %}✕ {% trans "Відхилено" %}{% endif %}
+            </span>
+            <form method="post" action="{% url 'revoke_coach_access' acc.id %}"
+                  style="display:inline"
+                  onsubmit="return confirm('{% trans "Відкликати доступ тренера?" %}')">
+              {% csrf_token %}
+              <button type="submit" class="text-xs text-gray-400 hover:text-red-500 transition px-2 py-1 rounded">
+                🗑 {% trans "Відкликати" %}
+              </button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-msg">{% trans "Немає тренерів з доступом до конкретних категорій." %}</div>
+    {% endif %}
+
+    <div id="specificInvitePanel" class="invite-panel">
+      {% if categories %}
+        <div class="hint-box">💡 {% trans "Обери категорію — тренер бачитиме тільки її." %}</div>
+        <form method="post" action="{% url 'invite_coach_by_select' %}" novalidate>
+          {% csrf_token %}
+          <select name="category_id" class="cat-select" required>
+            <option value="">— {% trans "Оберіть категорію" %} —</option>
+            {% for cat in categories %}
+              <option value="{{ cat.id }}">
+                {% if cat.attempt_type == 'competition' %}🏆{% else %}🧪{% endif %}
+                {{ cat.place }} · {{ cat.date|date:"d.m.Y" }}
+              </option>
+            {% endfor %}
+          </select>
+          <div class="invite-row">
+            <input type="email" name="coach_email" class="invite-input" placeholder="trainer@example.com" autocomplete="email" required>
+            <button type="submit" class="btn btn-primary btn-sm shrink-0">📨 {% trans "Надіслати запрошення" %}</button>
+            <button type="button" id="cancelSpecificInvite" class="btn btn-sm shrink-0">{% trans "Скасувати" %}</button>
+          </div>
+        </form>
+      {% else %}
+        <p class="text-sm text-gray-500 py-2">
+          {% trans "Спочатку створи хоча б одну категорію." %}
+          <a href="{% url 'upload' %}" class="underline text-brand-600">{% trans "Перейти до завантаження" %}</a>
+        </p>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  function setupPanel(toggleId, panelId, cancelId) {
+    const toggle = document.getElementById(toggleId);
+    const panel  = document.getElementById(panelId);
+    const cancel = document.getElementById(cancelId);
+    if(!toggle || !panel) return;
+
+    toggle.addEventListener('click', () => {
+      const isOpen = panel.classList.contains('open');
+      document.querySelectorAll('.invite-panel').forEach(p => p.classList.remove('open'));
+      if(!isOpen) {
+        panel.classList.add('open');
+        panel.querySelector('input[type="email"]')?.focus();
+      }
+    });
+    cancel?.addEventListener('click', () => panel.classList.remove('open'));
+  }
+
+  setupPanel('toggleGlobalInvite',   'globalInvitePanel',   'cancelGlobalInvite');
+  setupPanel('toggleSpecificInvite', 'specificInvitePanel', 'cancelSpecificInvite');
+})();
+</script>
+
+{% endblock %}

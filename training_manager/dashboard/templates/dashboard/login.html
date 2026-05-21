@@ -5,67 +5,220 @@
 {% block title %}{% trans "Вхід" %} — Athletic Manager{% endblock %}
 
 {% block content %}
-  <h1 class="text-2xl md:text-3xl font-semibold tracking-tight mb-6 text-center">
-    {% trans "Вхід до системи" %}
-  </h1>
+<style>
+  .login-wrap {
+    min-height: 65vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px;
+  }
+  .login-box { width: 100%; max-width: 420px; }
 
-  <article class="card max-w-md mx-auto">
-    <form method="post" novalidate class="card-body space-y-5">
-      {% csrf_token %}
+  /* Лого-блок */
+  .login-logo {
+    text-align: center; margin-bottom: 28px;
+  }
+  .login-logo-icon {
+    font-size: 3.2rem; display: block; margin-bottom: 8px;
+    filter: drop-shadow(0 4px 8px rgba(30,73,255,.25));
+  }
+  .login-logo h1 {
+    font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em;
+  }
+  .login-logo p {
+    font-size: .88rem; color: #6b7280; margin-top: 4px;
+  }
+  .dark .login-logo p { color: #9ca3af; }
 
-      {# Глобальні помилки форми #}
-      {% if form.non_field_errors %}
-        <div class="rounded-lg bg-red-50 text-red-700 px-3 py-2 text-sm dark:bg-red-900/20 dark:text-red-300">
-          {% for err in form.non_field_errors %}
-            <div>{{ err }}</div>
-          {% endfor %}
+  /* Вибір ролі */
+  .role-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .role-card {
+    position: relative; border: 2px solid rgba(15,23,42,.10); border-radius: 14px;
+    padding: 16px 12px 14px; cursor: pointer;
+    transition: border-color .15s, background .15s, box-shadow .15s;
+    text-align: center; background: #fff; user-select: none;
+  }
+  .dark .role-card {
+    background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.12);
+  }
+  .role-card input[type="radio"] {
+    position: absolute; inset: 0; opacity: 0;
+    width: 100%; height: 100%; cursor: pointer; margin: 0;
+  }
+  .role-card:hover { border-color: rgba(30,73,255,.4); }
+  .role-card.selected {
+    border-color: #1e49ff;
+    background: rgba(30,73,255,.05);
+    box-shadow: 0 0 0 3px rgba(30,73,255,.12);
+  }
+  .dark .role-card.selected {
+    background: rgba(30,73,255,.14); border-color: #4f6fff;
+  }
+  /* Галочка у куті */
+  .role-card .check-mark {
+    position: absolute; top: 8px; right: 8px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #1e49ff; color: #fff;
+    display: none; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+  .role-card.selected .check-mark { display: flex; }
+
+  .role-icon  { font-size: 2rem; display: block; margin-bottom: 6px; }
+  .role-title { font-weight: 700; font-size: .9rem; }
+  .role-desc  { font-size: .73rem; color: #6b7280; margin-top: 3px; line-height: 1.4; }
+  .dark .role-desc { color: #9ca3af; }
+
+  /* Email input */
+  .field-label {
+    display: block; font-size: .875rem; font-weight: 500;
+    color: #374151; margin-bottom: 6px;
+  }
+  .dark .field-label { color: #e5e7eb; }
+
+  .email-input {
+    width: 100%; box-sizing: border-box;
+    border-radius: .75rem; border: 1px solid rgba(15,23,42,.15);
+    background: #fff; color: #0f172a;
+    padding: .6rem .85rem; font-size: .95rem;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .dark .email-input {
+    background: rgba(255,255,255,.06); color: #e5e7eb;
+    border-color: rgba(255,255,255,.18); color-scheme: dark;
+  }
+  .email-input:focus {
+    outline: none; border-color: #1e49ff;
+    box-shadow: 0 0 0 3px rgba(30,73,255,.14);
+  }
+
+  /* Помилки */
+  .form-error {
+    border-radius: 10px; padding: 10px 14px; font-size: .85rem;
+    background: #fef2f2; color: #b91c1c;
+    border: 1px solid rgba(185,28,28,.15);
+  }
+  .dark .form-error {
+    background: rgba(185,28,28,.12); color: #fca5a5;
+    border-color: rgba(185,28,28,.25);
+  }
+
+  /* Hint */
+  .field-hint { font-size: .78rem; color: #9ca3af; margin-top: 5px; }
+</style>
+
+<div class="login-wrap">
+  <div class="login-box">
+
+    <!-- Лого -->
+    <div class="login-logo">
+      <span class="login-logo-icon">🏃</span>
+      <h1>Athletic Manager</h1>
+      <p>{% trans "Вхід до системи" %}</p>
+    </div>
+
+    <article class="card">
+      <form method="post" novalidate class="card-body space-y-5" id="login-form">
+        {% csrf_token %}
+        {% if next %}
+          <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <!-- Глобальні помилки -->
+        {% if form.non_field_errors %}
+          <div class="form-error">
+            {% for err in form.non_field_errors %}<div>{{ err }}</div>{% endfor %}
+          </div>
+        {% endif %}
+
+        <!-- Вибір ролі -->
+        <div>
+          <span class="field-label">{% trans "Я входжу як:" %}</span>
+          <div class="role-grid">
+
+            <label class="role-card selected" id="card-athlete">
+              <span class="check-mark">✓</span>
+              <input type="radio" name="role" value="athlete" checked>
+              <span class="role-icon">🏅</span>
+              <span class="role-title">{% trans "Спортсмен" %}</span>
+              <span class="role-desc">{% trans "Веду власні тренування та змагання" %}</span>
+            </label>
+
+            <label class="role-card" id="card-coach">
+              <span class="check-mark">✓</span>
+              <input type="radio" name="role" value="coach">
+              <span class="role-icon">🎽</span>
+              <span class="role-title">{% trans "Тренер" %}</span>
+              <span class="role-desc">{% trans "Переглядаю та коментую відео спортсменів" %}</span>
+            </label>
+
+          </div>
         </div>
-      {% endif %}
 
-      {# Поле email з повним контролем над розміткою і стилями #}
-      <div class="space-y-1.5">
-        <label for="{{ form.email.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-200">
-          {% trans "Електронна пошта" %}{% if form.email.field.required %}<span class="text-red-600">*</span>{% endif %}
-        </label>
+        <!-- Email -->
+        <div>
+          <label for="{{ form.email.id_for_label }}" class="field-label">
+            {% trans "Електронна пошта" %}
+            {% if form.email.field.required %}<span class="text-red-500 ml-0.5">*</span>{% endif %}
+          </label>
 
-        <input
-          type="email"
-          name="{{ form.email.html_name }}"
-          id="{{ form.email.id_for_label }}"
-          value="{{ form.email.value|default_if_none:'' }}"
-          {% if form.email.field.required %}required{% endif %}
-          autocomplete="email"
-          placeholder="your@email.com"
-          class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm
-                 focus:outline-none focus:ring-2 focus:ring-brand-500
-                 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100" />
+          <input
+            type="email"
+            name="{{ form.email.html_name }}"
+            id="{{ form.email.id_for_label }}"
+            value="{{ form.email.value|default_if_none:'' }}"
+            {% if form.email.field.required %}required{% endif %}
+            autocomplete="email"
+            placeholder="your@email.com"
+            class="email-input"
+          >
 
-        {% if form.email.help_text %}
-          <p class="text-xs text-gray-500 dark:text-gray-400">{{ form.email.help_text }}</p>
-        {% else %}
-          <p class="text-xs text-gray-500 dark:text-gray-400">
+          <p class="field-hint">
             {% trans "Ми надішлемо одноразовий код для входу." %}
           </p>
-        {% endif %}
 
-        {% if form.email.errors %}
-          <ul class="text-xs text-red-600 dark:text-red-400 space-y-0.5">
-            {% for err in form.email.errors %}
-              <li>{{ err }}</li>
-            {% endfor %}
-          </ul>
-        {% endif %}
-      </div>
+          {% if form.email.errors %}
+            <ul class="mt-1.5 text-xs text-red-600 dark:text-red-400 space-y-0.5">
+              {% for err in form.email.errors %}<li>{{ err }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+        </div>
 
-      <div class="pt-2 space-y-3">
-        <button type="submit" class="btn btn-primary w-full justify-center">
-          {% trans "Отримати код" %}
-        </button>
+        <!-- Кнопки -->
+        <div class="space-y-2.5 pt-1">
+          <button type="submit" class="btn btn-primary w-full justify-center">
+            📨 {% trans "Отримати код" %}
+          </button>
+          <a href="{% url 'index' %}" class="btn btn-ghost w-full justify-center">
+            {% trans "Повернутися на головну" %}
+          </a>
+        </div>
 
-        <a href="{% url 'index' %}" class="btn btn-ghost w-full justify-center">
-          {% trans "Повернутися на головну" %}
-        </a>
-      </div>
-    </form>
-  </article>
+      </form>
+    </article>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  const cards = document.querySelectorAll('.role-card');
+  cards.forEach(card => {
+    const radio = card.querySelector('input[type="radio"]');
+
+    function activate(){
+      cards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      radio.checked = true;
+    }
+
+    // Клік по картці
+    card.addEventListener('click', activate);
+    // Якщо вже чекнутий при завантаженні
+    if(radio.checked) card.classList.add('selected');
+  });
+})();
+</script>
+
 {% endblock %}

@@ -1,0 +1,57 @@
+{# training_manager/dashboard/templates/dashboard/coach_invite_mismatch.html #}
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Неправильний акаунт" %} — Athletic Manager{% endblock %}
+
+{% block content %}
+<style>
+  .mismatch-wrap {
+    min-height: 60vh; display: flex; align-items: center;
+    justify-content: center; padding: 24px 16px;
+  }
+  .mismatch-box { width: 100%; max-width: 460px; }
+  .alert-icon { font-size: 3rem; text-align: center; margin-bottom: 16px; }
+</style>
+
+<div class="mismatch-wrap">
+  <div class="mismatch-box">
+    <div class="alert-icon">⚠️</div>
+
+    <article class="card">
+      <div class="card-body space-y-4">
+
+        <h1 class="text-xl font-bold text-center">{% trans "Ви залогінені під іншим акаунтом" %}</h1>
+
+        <p class="text-sm text-gray-600 dark:text-gray-400 text-center">
+          {% trans "Це запрошення призначене для:" %}
+          <strong class="block mt-1 text-gray-900 dark:text-gray-100">
+            {{ correct_email }}
+          </strong>
+        </p>
+
+        <p class="text-sm text-gray-600 dark:text-gray-400 text-center">
+          {% trans "Але зараз ви залогінені як:" %}
+          <strong class="block mt-1 text-gray-900 dark:text-gray-100">
+            {{ request.user.email }}
+          </strong>
+        </p>
+
+        <div class="border-t border-gray-200 dark:border-white/10 pt-4 space-y-2.5">
+          <p class="text-xs text-gray-500 text-center">{% trans "Щоб прийняти запрошення — вийдіть і увійдіть з правильного акаунту." %}</p>
+
+          <a href="{% url 'logout' %}" class="btn btn-primary w-full justify-center">
+            🔄 {% trans "Вийти і увійти з правильного акаунту" %}
+          </a>
+
+          <a href="{% url 'coach_dashboard' %}" class="btn btn-ghost w-full justify-center">
+            {% trans "Залишитись у поточному акаунті" %}
+          </a>
+        </div>
+
+      </div>
+    </article>
+
+  </div>
+</div>
+{% endblock %}

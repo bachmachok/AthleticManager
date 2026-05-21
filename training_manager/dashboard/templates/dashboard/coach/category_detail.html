@@ -1,0 +1,354 @@
+{# training_manager/dashboard/templates/dashboard/coach/category_detail.html #}
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{% blocktrans with t=category.get_attempt_type_display p=category.place %}Тренер — {{ t }} ({{ p }}){% endblocktrans %}{% endblock %}
+
+{% block content %}
+<style>
+  /* Info strip */
+  .info-strip {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    padding: 14px 18px; border-radius: 14px; margin-bottom: 1.25rem;
+    background: linear-gradient(135deg,rgba(30,73,255,.07) 0%,rgba(30,73,255,.03) 100%);
+    border: 1px solid rgba(30,73,255,.12);
+  }
+  .dark .info-strip { background: rgba(30,73,255,.10); border-color: rgba(30,73,255,.22); }
+  .info-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(255,255,255,.7); border: 1px solid rgba(15,23,42,.08);
+    font-size: .82rem; font-weight: 500;
+  }
+  .dark .info-chip { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); }
+
+  .notes-block {
+    padding: 12px 16px; border-radius: 12px; font-size: .88rem; line-height: 1.6;
+    background: rgba(251,191,36,.08); border-left: 3px solid #f59e0b;
+  }
+  .dark .notes-block { background: rgba(251,191,36,.06); }
+
+  /* Goals */
+  .goals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width:700px) { .goals-grid { grid-template-columns: 1fr; } }
+
+  .goal-card {
+    padding: 14px 16px; border-radius: 12px;
+    border: 1px solid rgba(15,23,42,.08); background: #fff;
+  }
+  .dark .goal-card { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.10); }
+  .goal-card--pre  { border-left: 3px solid #3b82f6; }
+  .goal-card--post { border-left: 3px solid #10b981; }
+  .goal-meta { font-size: .75rem; color: #9ca3af; margin-top: 4px; }
+  .goal-focus {
+    display: inline-block; font-size: .75rem; padding: 2px 8px;
+    border-radius: 999px; background: #ede9fe; color: #7c3aed; margin-bottom: 6px;
+  }
+  .dark .goal-focus { background: rgba(124,58,237,.22); color: #c4b5fd; }
+
+  /* Video cards */
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap: 20px; }
+
+  .video-card {
+    border-radius: 14px; border: 1px solid rgba(15,23,42,.08);
+    background: #fff; overflow: hidden;
+  }
+  .dark .video-card { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.09); }
+
+  /* Comments thread */
+  .comments-thread {
+    border-top: 1px solid rgba(15,23,42,.06); padding: 12px 14px; background: rgba(0,0,0,.015);
+  }
+  .dark .comments-thread { background: rgba(255,255,255,.02); border-color: rgba(255,255,255,.07); }
+
+  .comment-item {
+    display: flex; gap: 10px; margin-bottom: 10px;
+  }
+  .comment-avatar {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg,#1e49ff,#6366f1);
+    display: grid; place-items: center;
+    color: #fff; font-size: .75rem; font-weight: 700;
+  }
+  .comment-bubble {
+    flex: 1; background: #fff; border: 1px solid rgba(15,23,42,.08);
+    border-radius: 10px; padding: 8px 12px; font-size: .83rem; line-height: 1.5;
+  }
+  .dark .comment-bubble { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.10); }
+  .comment-meta { font-size: .7rem; color: #9ca3af; margin-top: 3px; }
+
+  /* Add comment form */
+  .add-comment-form {
+    display: flex; gap: 8px; align-items: flex-end; margin-top: 8px;
+  }
+  .add-comment-form textarea {
+    flex: 1; border-radius: 8px; border: 1px solid rgba(15,23,42,.12);
+    padding: 7px 10px; font-size: .83rem; resize: none;
+    background: #fff; color: inherit;
+  }
+  .dark .add-comment-form textarea {
+    background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18);
+    color: #e5e7eb; color-scheme: dark;
+  }
+
+  /* Goal form */
+  .goal-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width:640px) { .goal-form-grid { grid-template-columns: 1fr; } }
+  .form-ctrl {
+    width: 100%; border-radius: 8px; padding: 7px 10px; font-size: .88rem;
+    border: 1px solid rgba(15,23,42,.12); background: #fff; color: inherit;
+  }
+  .dark .form-ctrl {
+    background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18);
+    color: #e5e7eb; color-scheme: dark;
+  }
+
+  /* Coach banner */
+  .coach-banner {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px; border-radius: 10px; margin-bottom: 1.25rem;
+    background: linear-gradient(90deg,rgba(99,102,241,.12),rgba(99,102,241,.04));
+    border: 1px solid rgba(99,102,241,.2); font-size: .85rem;
+  }
+  .dark .coach-banner { background: rgba(99,102,241,.15); border-color: rgba(99,102,241,.3); }
+</style>
+
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-4 flex-wrap">
+  <a href="{% url 'coach_dashboard' %}" class="hover:underline">{% trans "Тренерська панель" %}</a>
+  <span>›</span>
+  <a href="{% url 'coach_athlete_library' category.owner.id %}" class="hover:underline">
+    {{ category.owner.username }}
+  </a>
+  <span>›</span>
+  <span class="text-gray-800 dark:text-gray-200 font-medium">{{ category.place }}</span>
+</div>
+
+<div class="coach-banner">
+  🎽 <span>{% trans "Режим тренера — ви переглядаєте матеріали спортсмена" %}</span>
+  <strong>{{ category.owner.username }}</strong>
+</div>
+
+<div class="flex items-center justify-between mb-4 gap-3 flex-wrap">
+  <h1 class="text-2xl font-semibold tracking-tight">🗂️ {% blocktrans with t=category.get_attempt_type_display p=category.place d=category.date|date:"SHORT_DATE_FORMAT" %}{{ t }} — {{ p }} — {{ d }}{% endblocktrans %}</h1>
+  <a href="{% url 'coach_athlete_library' category.owner.id %}" class="btn btn-sm">
+    ⬅️ {% trans "До бібліотеки" %}
+  </a>
+</div>
+
+<div class="info-strip">
+  {% if category.weather_condition %}
+    <span class="info-chip">{{ category.weather_emoji }} {{ category.get_weather_condition_display }}</span>
+  {% endif %}
+  {% if category.temperature_celsius is not None %}
+    <span class="info-chip">🌡️ {{ category.temperature_celsius }}°C</span>
+  {% endif %}
+  {% if category.rank %}
+    <span class="info-chip">🏅 {% blocktrans with r=category.rank %}Місце: {{ r }}{% endblocktrans %}</span>
+  {% endif %}
+  <span class="info-chip">
+    {% if category.attempt_type == 'competition' %}🏆{% else %}🧪{% endif %}
+    {{ category.get_attempt_type_display }}
+  </span>
+</div>
+
+{% if category.notes %}
+  <div class="notes-block mb-5">
+    <span class="font-semibold">📋 {% trans "Нотатки спортсмена:" %}</span> {{ category.notes }}
+  </div>
+{% endif %}
+
+<section class="card mb-6">
+  <div class="card-body pb-3 border-b border-gray-200 dark:border-white/10 flex items-center justify-between">
+    <h2 class="text-base font-semibold">🎯 {% trans "Цілі та підсумки" %}</h2>
+    <button id="toggleGoalForm" type="button" class="btn btn-sm btn-secondary">
+      + {% trans "Додати ціль" %}
+    </button>
+  </div>
+
+  <div id="goalFormWrap" class="card-body border-b border-gray-200 dark:border-white/10" style="display:none">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="goal-form-grid mb-3">
+        <div>
+          <label class="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-300">{% trans "Тип" %}</label>
+          {{ goal_form.goal_type }}
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-300">{% trans "Фокус техніки" %}</label>
+          {{ goal_form.technique_focus }}
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-300">{% trans "Текст" %}</label>
+        {{ goal_form.text }}
+      </div>
+      <div class="flex gap-2">
+        <button name="add_goal" type="submit" class="btn btn-primary btn-sm">{% trans "Зберегти" %}</button>
+        <button type="button" id="cancelGoalForm" class="btn btn-sm">{% trans "Скасувати" %}</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card-body">
+    {% if goals %}
+      <div class="goals-grid">
+        {% for goal in goals %}
+          <div class="goal-card goal-card--{% if goal.goal_type == 'pre' %}pre{% else %}post{% endif %}">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wide
+                {% if goal.goal_type == 'pre' %}text-blue-600 dark:text-blue-400
+                {% else %}text-emerald-600 dark:text-emerald-400{% endif %}">
+                {% if goal.goal_type == 'pre' %}🎯 {% trans "До сесії" %}
+                {% else %}✅ {% trans "Після сесії" %}{% endif %}
+              </span>
+              {% if goal.author == request.user %}
+                <form method="post" style="display:inline">
+                  {% csrf_token %}
+                  <input type="hidden" name="goal_id" value="{{ goal.id }}">
+                  <button name="delete_goal" type="submit"
+                    class="text-gray-400 hover:text-red-500 text-xs transition"
+                    onclick="return confirm('{% trans "Видалити?" %}')">✕</button>
+                </form>
+              {% endif %}
+            </div>
+            {% if goal.technique_focus %}
+              <span class="goal-focus">🔧 {{ goal.technique_focus }}</span>
+            {% endif %}
+            <p class="text-sm leading-relaxed">{{ goal.text }}</p>
+            <div class="goal-meta">
+              {{ goal.author.username }}
+              {% if goal.author == request.user %}
+                <span class="text-indigo-500">({% trans "тренер" %})</span>
+              {% endif %}
+              · {{ goal.created_at|date:"d.m.Y H:i" }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-sm text-gray-500 italic">
+        {% trans "Ще немає цілей. Додай технічну ціль або підсумок для спортсмена." %}
+      </p>
+    {% endif %}
+  </div>
+</section>
+
+<h2 class="text-base font-semibold mb-4">🎥 {% trans "Відео спроб" %}</h2>
+
+{% if videos %}
+  <div class="video-grid">
+    {% for video in videos %}
+      <div class="video-card">
+        <div style="padding:14px 16px 8px;">
+          <div class="flex items-center justify-between mb-2">
+            <span class="inline-flex items-center rounded-full bg-gray-200 px-2.5 py-1 text-xs font-medium
+                         text-gray-800 dark:bg-white/10 dark:text-gray-200">
+              {{ video.get_event_type_display }}
+            </span>
+            <span class="text-xs text-gray-500">{% blocktrans with n=video.attempt_number %}№{{ n }}{% endblocktrans %}</span>
+          </div>
+
+          <div class="text-sm space-y-1 mb-2">
+            <div>
+              <span class="text-gray-500">🎯 {% trans "Результат:" %}</span>
+              <strong>{{ video.result }}</strong>
+              <span class="text-xs text-gray-400">
+                {% if video.event_type == 'run' %}{% trans "с" %}{% else %}{% trans "м" %}{% endif %}
+              </span>
+            </div>
+            {% if video.time %}
+              <div><span class="text-gray-500">⏱️</span> {{ video.time }}</div>
+            {% endif %}
+          </div>
+
+          {% if video.notes %}
+            <div style="font-size:.8rem;color:#6b7280;padding:7px 10px;border-radius:8px;
+                        background:rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.05);margin-bottom:8px;">
+              📝 <span class="font-medium">{% trans "Нотатки:" %}</span> {{ video.notes }}
+            </div>
+          {% endif %}
+        </div>
+
+        <div style="padding:0 14px 10px;">
+          <video controls class="w-full rounded-lg ring-1 ring-gray-200 dark:ring-white/10">
+            <source src="{{ video.video.url }}" type="video/mp4">
+          </video>
+          <div class="flex gap-2 mt-2">
+            <a href="{% url 'annotate_video' video.id %}?from=coach&cat={{ category.id }}"
+               class="btn btn-primary btn-sm">✏️ {% trans "Анотувати" %}</a>
+          </div>
+        </div>
+
+        <div class="comments-thread">
+          <div class="text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wide">
+            💬 {% trans "Коментарі тренерів" %}
+            {% if video.coach_comments.all %}
+              ({{ video.coach_comments.count }})
+            {% endif %}
+          </div>
+
+          {% for comment in video.coach_comments.all %}
+            <div class="comment-item">
+              <div class="comment-avatar">{{ comment.coach.username|first|upper }}</div>
+              <div class="flex-1 min-w-0">
+                <div class="comment-bubble">
+                  {{ comment.text }}
+                  <div class="comment-meta">
+                    {{ comment.coach.username }} · {{ comment.created_at|date:"d.m.Y H:i" }}
+                    {% if comment.coach == request.user %}
+                      <form method="post" style="display:inline;margin-left:6px;">
+                        {% csrf_token %}
+                        <input type="hidden" name="comment_id" value="{{ comment.id }}">
+                        <button name="delete_comment" type="submit"
+                          class="text-red-400 hover:text-red-600 text-xs"
+                          onclick="return confirm('{% trans "Видалити?" %}')">✕</button>
+                      </form>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% empty %}
+            <p class="text-xs text-gray-400 italic mb-2">{% trans "Коментарів ще немає." %}</p>
+          {% endfor %}
+
+          <form method="post" class="add-comment-form">
+            {% csrf_token %}
+            <input type="hidden" name="video_id" value="{{ video.id }}">
+            {{ comment_form.text }}
+            <button name="add_comment" type="submit" class="btn btn-primary btn-sm shrink-0">
+              {% trans "Надіслати" %}
+            </button>
+          </form>
+        </div>
+
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card">
+    <div class="card-body">
+      <p class="text-gray-500 italic">{% trans "У цій категорії немає відео." %}</p>
+    </div>
+  </div>
+{% endif %}
+
+<script>
+(function(){
+  const toggleBtn = document.getElementById('toggleGoalForm');
+  const cancelBtn = document.getElementById('cancelGoalForm');
+  const formWrap  = document.getElementById('goalFormWrap');
+
+  toggleBtn?.addEventListener('click', () => {
+    formWrap.style.display = formWrap.style.display === 'none' ? '' : 'none';
+  });
+  cancelBtn?.addEventListener('click', () => {
+    formWrap.style.display = 'none';
+  });
+
+  document.querySelectorAll('#goalFormWrap select, #goalFormWrap input, #goalFormWrap textarea')
+    .forEach(el => el.classList.add('form-ctrl'));
+})();
+</script>
+
+{% endblock %}

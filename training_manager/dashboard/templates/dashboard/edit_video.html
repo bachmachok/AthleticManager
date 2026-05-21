@@ -9,45 +9,59 @@
 <style>
   :root{
     --control-bg:#ffffff; --control-text:#0f172a; --control-border:rgba(15,23,42,.12);
-    --control-disabled-bg:#f1f5f9; --control-disabled-text:#64748b;
     --select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%235b6b92'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.25 8.29a.75.75 0 01-.02-1.08z' clip-rule='evenodd'/%3E%3C/svg%3E");
   }
   .dark{
     --control-bg:rgba(255,255,255,.06); --control-text:#e5e7eb; --control-border:rgba(255,255,255,.18);
-    --control-disabled-bg:rgba(255,255,255,.08); --control-disabled-text:#cbd5e1;
     --select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23cbd5e1'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.25 8.29a.75.75 0 01-.02-1.08z' clip-rule='evenodd'/%3E%3C/svg%3E");
     color-scheme:dark;
   }
 
+  /* Усі поля форми — повна ширина в своєму контейнері */
   .form-skin input[type="text"],
   .form-skin input[type="number"],
   .form-skin input[type="time"],
   .form-skin input[type="date"],
-  .form-skin input[type="file"],
   .form-skin select,
-  .form-skin textarea{
-    background:var(--control-bg); color:var(--control-text);
-    border:1px solid var(--control-border); border-radius:.625rem; padding:.5rem .625rem;
+  .form-skin textarea {
+    width: 100%;
+    background: var(--control-bg); color: var(--control-text);
+    border: 1px solid var(--control-border); border-radius: .625rem; padding: .5rem .625rem;
+    box-sizing: border-box;
   }
-  .form-skin input[disabled], .form-skin select[disabled], .form-skin textarea[disabled],
-  .form-skin input[readonly], .form-skin select[readonly], .form-skin textarea[readonly]{
-    background:var(--control-disabled-bg); color:var(--control-disabled-text); border-color:var(--control-border); opacity:1; cursor:not-allowed;
+  .form-skin select {
+    appearance: none; padding-right: 2.25rem;
+    background-image: var(--select-arrow);
+    background-repeat: no-repeat; background-position: right .6rem center; background-size: 16px 16px;
   }
-  .form-skin select{appearance:none; padding-right:2.25rem; background-image:var(--select-arrow); background-repeat:no-repeat; background-position:right .6rem center; background-size:16px 16px;}
-  .dark .form-skin select option, .dark .form-skin select optgroup{background:#0f172a; color:#e5e7eb;}
-  .dark .form-skin select option:checked{background:#1e49ff; color:#fff;}
+  .dark .form-skin select option { background: #0f172a; color: #e5e7eb; }
+  .dark .form-skin select option:checked { background: #1e49ff; }
 
-  .unit-badge{display:inline-block; margin-left:.375rem; padding:.125rem .5rem; font-size:11px; border-radius:999px; background:#eef2ff; color:#1e49ff;}
-  .dark .unit-badge{background:rgba(30,73,255,.22); color:#e0e7ff;}
-
-  .visually-hidden-input{
-    position:absolute !important; clip:rect(0 0 0 0) !important; clip-path:inset(50%) !important;
-    width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important;
-    overflow:hidden !important; border:0 !important; white-space:nowrap !important;
+  .unit-badge {
+    display: inline-block; margin-left: .375rem; padding: .125rem .5rem;
+    font-size: 11px; border-radius: 999px; background: #eef2ff; color: #1e49ff;
   }
+  .dark .unit-badge { background: rgba(30,73,255,.22); color: #e0e7ff; }
+
+  .visually-hidden-input {
+    position: absolute !important; clip: rect(0 0 0 0) !important;
+    clip-path: inset(50%) !important; width: 1px !important; height: 1px !important;
+    padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+    border: 0 !important; white-space: nowrap !important;
+  }
+
+  /* Зона вибору файлу */
+  .file-pick-zone {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 10px 14px; border-radius: .625rem;
+    border: 1px dashed var(--control-border); background: var(--control-bg);
+  }
+  .file-pick-name {
+    font-size: .85rem; color: #6b7280; min-width: 0; flex: 1;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .dark .file-pick-name { color: #9ca3af; }
 </style>
-
-<h1 class="hidden" aria-hidden="true">{% trans "Редагувати відео" %}</h1>
 
 <div class="mx-auto w-full max-w-[920px]">
   <article class="card form-skin">
@@ -68,127 +82,134 @@
         </div>
       {% endif %}
 
-      <div class="p-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="p-6 space-y-6">
 
+        <!-- Ряд 1: Категорія + Дисципліна -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label for="{{ form.category.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               {% trans "Категорія" %} <span class="text-red-600">*</span>
             </label>
             {{ form.category }}
             {% if form.category.errors %}
-              <ul class="mt-1 text-xs text-red-600 dark:text-red-400 space-y-0.5">
-                {% for err in form.category.errors %}<li>{{ err }}</li>{% endfor %}
-              </ul>
+              <ul class="mt-1 text-xs text-red-600">{% for e in form.category.errors %}<li>{{ e }}</li>{% endfor %}</ul>
             {% endif %}
           </div>
 
           <div>
-            <label for="{{ form.event_type.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               {% trans "Дисципліна" %} <span class="text-red-600">*</span>
             </label>
             {{ form.event_type }}
             {% if form.event_type.errors %}
-              <ul class="mt-1 text-xs text-red-600 dark:text-red-400 space-y-0.5">
-                {% for err in form.event_type.errors %}<li>{{ err }}</li>{% endfor %}
-              </ul>
+              <ul class="mt-1 text-xs text-red-600">{% for e in form.event_type.errors %}<li>{{ e }}</li>{% endfor %}</ul>
             {% endif %}
           </div>
+        </div>
 
+        <!-- Ряд 2: Результат + Спроба -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label for="{{ form.result.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               {% trans "Результат" %}
               <span id="unit-badge" class="unit-badge" data-unit-s="{{ UNIT_S }}" data-unit-m="{{ UNIT_M }}">—</span>
             </label>
             {{ form.result }}
             {% if form.result.errors %}
-              <ul class="mt-1 text-xs text-red-600 dark:text-red-400 space-y-0.5">
-                {% for err in form.result.errors %}<li>{{ err }}</li>{% endfor %}
-              </ul>
+              <ul class="mt-1 text-xs text-red-600">{% for e in form.result.errors %}<li>{{ e }}</li>{% endfor %}</ul>
             {% endif %}
           </div>
 
           <div>
-            <label for="{{ form.attempt_number.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               {% trans "Номер спроби" %}
             </label>
             {{ form.attempt_number }}
             {% if form.attempt_number.errors %}
-              <ul class="mt-1 text-xs text-red-600 dark:text-red-400 space-y-0.5">
-                {% for err in form.attempt_number.errors %}<li>{{ err }}</li>{% endfor %}
-              </ul>
+              <ul class="mt-1 text-xs text-red-600">{% for e in form.attempt_number.errors %}<li>{{ e }}</li>{% endfor %}</ul>
             {% endif %}
           </div>
+        </div>
 
+        <!-- Ряд 3: Місце в протоколі (тільки для змагань) + Час -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div id="pip-wrapper">
-            <label for="{{ form.place_in_protocol.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
-              {% trans "Місце в протоколі" %} <span id="pip-required" class="text-red-600" style="display:none">*</span>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+              {% trans "Місце в протоколі" %}
+              <span id="pip-required" class="text-red-600" style="display:none">*</span>
             </label>
             {{ form.place_in_protocol }}
             {% if form.place_in_protocol.errors %}
-              <ul class="mt-1 text-xs text-red-600 dark:text-red-400 space-y-0.5">
-                {% for err in form.place_in_protocol.errors %}<li>{{ err }}</li>{% endfor %}
-              </ul>
+              <ul class="mt-1 text-xs text-red-600">{% for e in form.place_in_protocol.errors %}<li>{{ e }}</li>{% endfor %}</ul>
             {% endif %}
           </div>
 
           <div>
-            <label for="{{ form.time.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               {% trans "Час спроби" %}
             </label>
             {{ form.time }}
             {% if form.time.errors %}
-              <ul class="mt-1 text-xs text-red-600 dark:text-red-400 space-y-0.5">
-                {% for err in form.time.errors %}<li>{{ err }}</li>{% endfor %}
-              </ul>
+              <ul class="mt-1 text-xs text-red-600">{% for e in form.time.errors %}<li>{{ e }}</li>{% endfor %}</ul>
             {% endif %}
           </div>
-
-          <div class="md:col-span-2">
-            <label for="{{ form.video.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
-              {% trans "Відео" %} <span class="text-red-600">*</span>
-            </label>
-
-            <input
-              type="file"
-              name="{{ form.video.html_name }}"
-              id="{{ form.video.id_for_label }}"
-              accept="video/*"
-              class="visually-hidden-input"
-              {% if form.video.field.required %}required{% endif %}
-            >
-
-            <div class="flex items-center gap-3">
-              <button type="button" id="pick-video-btn" class="btn btn-secondary btn-sm">
-                {% trans "Обрати файл" %}
-              </button>
-
-              <span id="picked-video-name"
-                    class="text-sm text-gray-600 dark:text-gray-300"
-                    data-empty="{% trans 'Файл не вибрано' %}"
-                    aria-live="polite">
-                {% if form.instance.pk and form.instance.video %}
-                  {% trans "Поточний файл" %}: <a href="{{ form.instance.video.url }}" class="underline" target="_blank" rel="noopener">
-                    {{ form.instance.video.name }}
-                  </a>
-                {% else %}
-                  {% trans "Файл не вибрано" %}
-                {% endif %}
-              </span>
-            </div>
-
-            {% if form.video.errors %}
-              <ul class="mt-1 text-xs text-red-600 dark:text-red-400 space-y-0.5">
-                {% for err in form.video.errors %}<li>{{ err }}</li>{% endfor %}
-              </ul>
-            {% endif %}
-          </div>
-
         </div>
-      </div>
 
-      <footer class="px-6 pb-6 pt-3 border-t border-gray-200 dark:border-white/10 flex items-center justify-end gap-3">
-        <a href="{% url 'upload' %}" class="btn btn-ghost btn-sm">{% trans "Відмінити" %}</a>
+        <!-- Нотатки — повна ширина -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+            💬 {% trans "Нотатки / Коментарі тренера" %}
+          </label>
+          {{ form.notes }}
+          {% if form.notes.help_text %}
+            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ form.notes.help_text }}</p>
+          {% endif %}
+          {% if form.notes.errors %}
+            <ul class="mt-1 text-xs text-red-600">{% for e in form.notes.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+          {% endif %}
+        </div>
+
+        <!-- Відео — повна ширина -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+            🎬 {% trans "Відео" %} <span class="text-red-600">*</span>
+          </label>
+
+          <input
+            type="file"
+            name="{{ form.video.html_name }}"
+            id="{{ form.video.id_for_label }}"
+            accept="video/*"
+            class="visually-hidden-input"
+            {% if form.video.field.required %}required{% endif %}
+          >
+
+          <div class="file-pick-zone">
+            <button type="button" id="pick-video-btn" class="btn btn-secondary btn-sm shrink-0">
+              📂 {% trans "Обрати файл" %}
+            </button>
+            <span id="picked-video-name" class="file-pick-name"
+                  data-empty="{% trans 'Файл не вибрано' %}" aria-live="polite">
+              {% if form.instance.pk and form.instance.video %}
+                <a href="{{ form.instance.video.url }}" class="underline text-brand-600"
+                   target="_blank" rel="noopener">
+                  {{ form.instance.video.name }}
+                </a>
+              {% else %}
+                {% trans "Файл не вибрано" %}
+              {% endif %}
+            </span>
+          </div>
+
+          {% if form.video.errors %}
+            <ul class="mt-1 text-xs text-red-600">{% for e in form.video.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+          {% endif %}
+        </div>
+
+      </div>{# /p-6 #}
+
+      <footer class="px-6 pb-6 pt-3 border-t border-gray-200 dark:border-white/10 flex items-center justify-between gap-3">
+        <a href="{% url 'upload' %}" class="btn btn-ghost btn-sm">← {% trans "Відмінити" %}</a>
         <button type="submit" class="btn btn-primary btn-sm">{% trans "Зберегти зміни" %}</button>
       </footer>
     </form>
@@ -198,47 +219,47 @@
 {% if categories_meta %}{{ categories_meta|json_script:"categories-meta" }}{% endif %}
 
 <script>
-  (function () {
-    // Одиниці «с/м» біля результату
-    const eventSel = document.getElementById('id_event_type');
-    const unit = document.getElementById('unit-badge');
-    function updateUnit(){
-      if (!unit) return;
-      const s = unit.dataset.unitS || 'с';
-      const m = unit.dataset.unitM || 'м';
-      unit.textContent = (eventSel?.value === 'run') ? s : m;
-    }
-    eventSel?.addEventListener('change', updateUnit); updateUnit();
+(function(){
+  // Одиниці виміру
+  const eventSel = document.getElementById('id_event_type');
+  const unit     = document.getElementById('unit-badge');
+  function updateUnit(){
+    if(!unit) return;
+    unit.textContent = (eventSel?.value === 'run') ? unit.dataset.unitS : unit.dataset.unitM;
+  }
+  eventSel?.addEventListener('change', updateUnit);
+  updateUnit();
 
-    // «Місце в протоколі» — тільки для змагань
-    const catSel = document.getElementById('id_category');
-    const pipWrap = document.getElementById('pip-wrapper');
-    const pipInp  = document.getElementById('id_place_in_protocol');
-    const pipReq  = document.getElementById('pip-required');
+  // Місце в протоколі — тільки для змагань
+  const catSel  = document.getElementById('id_category');
+  const pipWrap = document.getElementById('pip-wrapper');
+  const pipInp  = document.getElementById('id_place_in_protocol');
+  const pipReq  = document.getElementById('pip-required');
+  let typeById  = {};
+  const meta    = document.getElementById('categories-meta');
+  if(meta){
+    try{ JSON.parse(meta.textContent).forEach(x => typeById[String(x.id)] = x.attempt_type); }catch(e){}
+  }
+  function togglePip(){
+    const isComp = typeById[String(catSel?.value || '')] === 'competition';
+    if(pipWrap) pipWrap.style.display = isComp ? '' : 'none';
+    if(pipInp)  isComp ? pipInp.setAttribute('required','required') : pipInp.removeAttribute('required');
+    if(pipReq)  pipReq.style.display = isComp ? '' : 'none';
+  }
+  catSel?.addEventListener('change', togglePip);
+  togglePip();
 
-    let typeById = {};
-    const meta = document.getElementById('categories-meta');
-    if (meta) { try { JSON.parse(meta.textContent).forEach(x => typeById[String(x.id)] = x.attempt_type); } catch (e) {} }
-
-    function togglePip(){
-      const isComp = typeById[String(catSel?.value || '')] === 'competition';
-      if (pipWrap) pipWrap.style.display = isComp ? '' : 'none';
-      if (pipInp)  isComp ? pipInp.setAttribute('required','required') : pipInp.removeAttribute('required');
-      if (pipReq)  pipReq.style.display = isComp ? '' : 'none';
-    }
-    catSel?.addEventListener('change', togglePip); togglePip();
-
-    // Кнопка вибору файлу
-    const fileInput = document.getElementById('{{ form.video.id_for_label }}');
-    const pickBtn   = document.getElementById('pick-video-btn');
-    const fileName  = document.getElementById('picked-video-name');
-    pickBtn?.addEventListener('click', () => fileInput?.click());
-    fileInput?.addEventListener('change', () => {
-      if (!fileName) return;
-      fileName.textContent = (fileInput.files && fileInput.files.length)
-        ? fileInput.files[0].name
-        : (fileName.dataset.empty || '');
-    });
-  })();
+  // Кнопка вибору файлу
+  const fileInput = document.getElementById('{{ form.video.id_for_label }}');
+  const pickBtn   = document.getElementById('pick-video-btn');
+  const fileName  = document.getElementById('picked-video-name');
+  pickBtn?.addEventListener('click', () => fileInput?.click());
+  fileInput?.addEventListener('change', () => {
+    if(!fileName) return;
+    fileName.textContent = (fileInput.files && fileInput.files.length)
+      ? fileInput.files[0].name
+      : (fileName.dataset.empty || '');
+  });
+})();
 </script>
 {% endblock %}

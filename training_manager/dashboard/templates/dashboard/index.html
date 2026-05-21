@@ -1,187 +1,309 @@
+{# training_manager/dashboard/templates/dashboard/home.html #}
 {% extends "dashboard/base.html" %}
 {% load static i18n %}
 
 {% block title %}{% trans "Головна" %} — Athletic Manager{% endblock %}
 
 {% block content %}
-  <h2 class="page-title">🏋️ {% trans "Вітаю у системі аналізу тренувань!" %}</h2>
+<style>
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px; margin-bottom: 2rem;
+  }
+  .feature-card {
+    padding: 18px 20px; border-radius: 14px;
+    border: 1px solid rgba(15,23,42,.07); background: #fff;
+    transition: box-shadow .15s, transform .1s;
+  }
+  .dark .feature-card { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.09); }
+  .feature-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .feature-icon  { font-size: 1.8rem; margin-bottom: 10px; }
+  .feature-title { font-weight: 700; font-size: .95rem; margin-bottom: 4px; }
+  .feature-desc  { font-size: .82rem; color: #6b7280; line-height: 1.55; }
+  .dark .feature-desc { color: #9ca3af; }
 
-  <!-- 🎥 Відео-грид -->
-  <section class="section">
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-      <!-- Card 1 -->
-      <article class="card">
-        <div class="card-body">
-          <h3 class="text-lg font-semibold mb-2">{% trans "Біг 100м" %}</h3>
-          <video controls class="w-full rounded-lg">
-            <source src="{% static 'dashboard/videos/sprint.mp4' %}" type="video/mp4">
-          </video>
-        </div>
-      </article>
+  .coach-hero {
+    padding: 28px; border-radius: 18px; margin-bottom: 2rem;
+    background: linear-gradient(135deg, #1e40af 0%, #4f46e5 60%, #7c3aed 100%);
+    color: #fff; position: relative; overflow: hidden;
+  }
+  .coach-hero::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,.06); pointer-events: none;
+  }
+  .coach-hero::after {
+    content: '';
+    position: absolute; bottom: -60px; right: 60px;
+    width: 150px; height: 150px; border-radius: 50%;
+    background: rgba(255,255,255,.04); pointer-events: none;
+  }
+  .coach-hero h2 {
+    font-size: 1.6rem; font-weight: 800; margin-bottom: 8px;
+    text-shadow: 0 1px 3px rgba(0,0,0,.2);
+  }
+  .coach-hero p {
+    font-size: .92rem;
+    color: rgba(255,255,255,.88);
+    margin-bottom: 18px; max-width: 480px; line-height: 1.55;
+  }
+  .coach-hero-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: #3730a3;
+    font-weight: 700; font-size: .9rem;
+    padding: 10px 22px; border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0,0,0,.18);
+    transition: background .15s, transform .1s, box-shadow .15s;
+  }
+  .coach-hero-btn:hover {
+    background: #eef2ff; transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0,0,0,.22);
+  }
+</style>
 
-      <!-- Card 2 -->
-      <article class="card">
-        <div class="card-body">
-          <h3 class="text-lg font-semibold mb-2">{% trans "Стрибки у висоту" %}</h3>
-          <video controls class="w-full rounded-lg">
-            <source src="{% static 'dashboard/videos/high_jump.mp4' %}" type="video/mp4">
-          </video>
-        </div>
-      </article>
+{% if request.user.is_authenticated %}
+  {% with profile=request.user.profile %}
+    {% if profile.is_coach %}
 
-      <!-- Card 3 -->
-      <article class="card">
-        <div class="card-body">
-          <h3 class="text-lg font-semibold mb-2">{% trans "Метання ядра" %}</h3>
-          <video controls class="w-full rounded-lg">
-            <source src="{% static 'dashboard/videos/shot_put.mp4' %}" type="video/mp4">
-          </video>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- 📊 Найвидатніші результати -->
-  <section class="section card">
-    <div class="card-body pb-3 border-b border-gray-200 dark:border-white/10">
-      <div class="flex items-center justify-between">
-        <h2 class="text-base md:text-lg font-semibold flex items-center gap-2">
-          <span class="text-xl">🏆</span>
-          {% trans "Найвидатніші результати" %}
-        </h2>
-        <span class="text-xs text-gray-500">{% trans "Добірка • класика на всі часи" %}</span>
-      </div>
-    </div>
-
-    <div class="card-body pt-3">
-      <div class="overflow-x-auto">
-        <table class="table text-[13px]">
-          <thead>
-            <tr>
-              <th class="whitespace-nowrap">{% trans "Дисципліна" %}</th>
-              <th class="whitespace-nowrap">{% trans "Спортсмен" %}</th>
-              <th class="whitespace-nowrap">{% trans "Країна" %}</th>
-              <th class="whitespace-nowrap">{% trans "Результат" %}</th>
-              <th class="whitespace-nowrap">{% trans "Дата / Місце" %}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>{% trans "100 м (чоловіки)" %}</td>
-              <td class="font-medium">Usain Bolt</td>
-              <td class="flex items-center gap-1"><img src="https://flagcdn.com/w20/jm.png" class="w-5 h-3" alt="JAM"> JAM</td>
-              <td><span class="badge">9.58</span></td>
-              <td class="text-gray-600">16.08.2009 • Berlin</td>
-            </tr>
-            <tr>
-              <td>{% trans "200 м (чоловіки)" %}</td>
-              <td class="font-medium">Usain Bolt</td>
-              <td class="flex items-center gap-1"><img src="https://flagcdn.com/w20/jm.png" class="w-5 h-3" alt="JAM"> JAM</td>
-              <td><span class="badge">19.19</span></td>
-              <td class="text-gray-600">20.08.2009 • Berlin</td>
-            </tr>
-            <tr>
-              <td>{% trans "400 м (чоловіки)" %}</td>
-              <td class="font-medium">Wayde van Niekerk</td>
-              <td class="flex items-center gap-1"><img src="https://flagcdn.com/w20/za.png" class="w-5 h-3" alt="RSA"> RSA</td>
-              <td><span class="badge">43.03</span></td>
-              <td class="text-gray-600">14.08.2016 • Rio</td>
-            </tr>
-            <tr>
-              <td>{% trans "Марафон (чоловіки)" %}</td>
-              <td class="font-medium">Eliud Kipchoge</td>
-              <td class="flex items-center gap-1"><img src="https://flagcdn.com/w20/ke.png" class="w-5 h-3" alt="KEN"> KEN</td>
-              <td><span class="badge">2:01:09</span></td>
-              <td class="text-gray-600">25.09.2022 • Berlin</td>
-            </tr>
-            <tr>
-              <td>{% trans "Стрибки у висоту (чоловіки)" %}</td>
-              <td class="font-medium">Javier Sotomayor</td>
-              <td class="flex items-center gap-1"><img src="https://flagcdn.com/w20/cu.png" class="w-5 h-3" alt="CUB"> CUB</td>
-              <td><span class="badge">2.45</span></td>
-              <td class="text-gray-600">27.07.1993 • Salamanca</td>
-            </tr>
-            <tr>
-              <td>{% trans "Стрибки з жердиною (чоловіки)" %}</td>
-              <td class="font-medium">Armand Duplantis</td>
-              <td class="flex items-center gap-1"><img src="https://flagcdn.com/w20/se.png" class="w-5 h-3" alt="SWE"> SWE</td>
-              <td><span class="badge">6.23</span></td>
-              <td class="text-gray-600">17.09.2023 • Eugene</td>
-            </tr>
-            <tr>
-              <td>{% trans "Стрибки у довжину (чоловіки)" %}</td>
-              <td class="font-medium">Mike Powell</td>
-              <td class="flex items-center gap-1"><img src="https://flagcdn.com/w20/us.png" class="w-5 h-3" alt="USA"> USA</td>
-              <td><span class="badge">8.95</span></td>
-              <td class="text-gray-600">30.08.1991 • Tokyo</td>
-            </tr>
-            <tr>
-              <td>{% trans "Штовхання ядра (чоловіки)" %}</td>
-              <td class="font-medium">Ryan Crouser</td>
-              <td class="flex items-center gap-1"><img src="https://flagcdn.com/w20/us.png" class="w-5 h-3" alt="USA"> USA</td>
-              <td><span class="badge">23.56</span></td>
-              <td class="text-gray-600">27.05.2023 • Los Angeles</td>
-            </tr>
-            <tr>
-              <td>{% trans "Метання списа (чоловіки)" %}</td>
-              <td class="font-medium">Jan Železný</td>
-              <td class="flex items-center gap-1"><img src="https://flagcdn.com/w20/cz.png" class="w-5 h-3" alt="CZE"> CZE</td>
-              <td><span class="badge">98.48</span></td>
-              <td class="text-gray-600">25.05.1996 • Jena</td>
-            </tr>
-            <tr>
-              <td>{% trans "Метання диска (чоловіки)" %}</td>
-              <td class="font-medium">Jürgen Schult</td>
-              <td class="flex items-center gap-1"><img src="https://flagcdn.com/w20/de.png" class="w-5 h-3" alt="GER"> GER</td>
-              <td><span class="badge">74.08</span></td>
-              <td class="text-gray-600">06.06.1986 • Neubrandenburg</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 📰 Новини спорту -->
-  <section class="section">
-    <div class="card">
-      <div class="card-body pb-4 border-b border-gray-200 dark:border-white/10">
-        <h2 class="text-lg font-semibold">📰 {% trans "Останні новини спорту" %}</h2>
+      <div class="coach-hero">
+        <h2>🎽 {% trans "Вітаємо, тренере!" %}</h2>
+        <p>{% trans "Тут ви можете переглядати прогрес своїх спортсменів, залишати коментарі та анотації до відео." %}</p>
+        <a href="{% url 'coach_dashboard' %}" class="coach-hero-btn">
+          📋 {% trans "Перейти до тренерської панелі" %} →
+        </a>
       </div>
 
-      <div class="card-body">
-        {% if news and news|length %}
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {% for n in news|slice:":8" %}
-              <article class="card overflow-hidden">
-                {% if n.image %}
-                  <img src="{{ n.image }}" alt="{% trans 'Зображення до новини' %}" class="w-full h-36 object-cover">
-                {% else %}
-                  <img src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?q=80&w=1600&auto=format&fit=crop" alt="{% trans 'Зображення до новини' %}" class="w-full h-36 object-cover">
-                {% endif %}
-                <div class="card-body">
-                  <h3 class="font-medium leading-snug text-sm">
-                    <a href="{{ n.link }}" target="_blank" rel="noopener" class="hover:underline">
-                      {{ n.title }}
-                    </a>
-                  </h3>
-                  {% if n.summary %}
-                    <p class="mt-2 text-xs text-gray-600 dark:text-gray-300 line-clamp-2">{{ n.summary }}</p>
-                  {% endif %}
-                  <div class="mt-3 flex items-center justify-between text-xs text-gray-500">
-                    <span>{{ n.source }}</span>
-                    <time>{{ n.date|date:"d.m.Y" }}</time>
-                  </div>
-                </div>
-              </article>
-            {% endfor %}
+      <section class="mb-8">
+        <h3 class="text-lg font-semibold mb-4">✨ {% trans "Ваші можливості як тренера" %}</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">👥</div>
+            <div class="feature-title">{% trans "Спортсмени" %}</div>
+            <div class="feature-desc">{% trans "Переглядай список спортсменів, які надали тобі доступ до своїх категорій." %}</div>
           </div>
-        {% else %}
-          <div class="p-4 rounded border bg-gray-50 text-gray-700 dark:border-white/10 dark:bg-white/5">
-            {% trans "Не вдалося завантажити новини. Спробуй пізніше." %}
+          <div class="feature-card">
+            <div class="feature-icon">🎥</div>
+            <div class="feature-title">{% trans "Відео спроб" %}</div>
+            <div class="feature-desc">{% trans "Переглядай відео, аналізуй техніку, залишай коментарі до кожної спроби." %}</div>
           </div>
-        {% endif %}
+          <div class="feature-card">
+            <div class="feature-icon">✏️</div>
+            <div class="feature-title">{% trans "Анотації" %}</div>
+            <div class="feature-desc">{% trans "Малюй лінії, кути та стрілки прямо на відео для наочного аналізу техніки." %}</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-title">{% trans "Цілі та підсумки" %}</div>
+            <div class="feature-desc">{% trans "Додавай технічні цілі перед сесіями та підсумки після — спортсмен бачить їх одразу." %}</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <div class="feature-title">{% trans "Коментарі" %}</div>
+            <div class="feature-desc">{% trans "Залишай детальні технічні коментарі до кожного відео спроби." %}</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔔</div>
+            <div class="feature-title">{% trans "Запрошення" %}</div>
+            <div class="feature-desc">{% trans "Отримуй запрошення від спортсменів на email та приймай або відхиляй доступ." %}</div>
+          </div>
+        </div>
+      </section>
+
+    {% else %}
+
+      <h2 class="text-2xl font-semibold mb-2">🏋️ {% trans "Вітаю у Athletic Manager!" %}</h2>
+      <p class="text-gray-600 dark:text-gray-400 mb-6 max-w-2xl">
+        {% trans "Система для зберігання, аналізу та вдосконалення відеозаписів легкоатлетичних спроб — для тренерів і спортсменів." %}
+      </p>
+
+      <section class="mb-8">
+        <h3 class="text-lg font-semibold mb-4">✨ {% trans "Що вміє система" %}</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📁</div>
+            <div class="feature-title">{% trans "Категорії сесій" %}</div>
+            <div class="feature-desc">{% trans "Створюй категорії для тренувань та змагань. Вказуй місце, дату, погоду й температуру." %}</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎥</div>
+            <div class="feature-title">{% trans "Відео спроб" %}</div>
+            <div class="feature-desc">{% trans "Завантажуй відео для кожної спроби. Зберігай результат, дисципліну, номер і час виконання." %}</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">✏️</div>
+            <div class="feature-title">{% trans "Анотації відео" %}</div>
+            <div class="feature-desc">{% trans "Малюй лінії, кути, стрілки та фігури прямо на відео. Відмічай технічні деталі та кути вильоту." %}</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <div class="feature-title">{% trans "Нотатки та коментарі" %}</div>
+            <div class="feature-desc">{% trans "Додавай нотатки до кожного відео та сесії. Тренер може залишати технічні спостереження." %}</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-title">{% trans "Цілі та підсумки" %}</div>
+            <div class="feature-desc">{% trans "Ставь цілі перед тренуванням і пиши підсумки після. Слідкуй за технічним прогресом." %}</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌤️</div>
+            <div class="feature-title">{% trans "Умови проведення" %}</div>
+            <div class="feature-desc">{% trans "Фіксуй погодні умови та температуру для кожної сесії — це важливо для аналізу результатов." %}</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <div class="feature-title">{% trans "Бібліотека" %}</div>
+            <div class="feature-desc">{% trans "Переглядай усі категорії з фільтрами та сортуванням. Швидко знаходь потрібну сесію." %}</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎽</div>
+            <div class="feature-title">{% trans "Тренер" %}</div>
+            <div class="feature-desc">{% trans "Запроси тренера до своїх категорій — він зможе переглядати відео і залишати коментарі." %}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <article class="card">
+            <div class="card-body">
+              <h3 class="text-lg font-semibold mb-2">{% trans "Біг 100м" %}</h3>
+              <video controls class="w-full rounded-lg">
+                <source src="{% static 'dashboard/videos/sprint.mp4' %}" type="video/mp4">
+              </video>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <h3 class="text-lg font-semibold mb-2">{% trans "Стрибки у висоту" %}</h3>
+              <video controls class="w-full rounded-lg">
+                <source src="{% static 'dashboard/videos/high_jump.mp4' %}" type="video/mp4">
+              </video>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <h3 class="text-lg font-semibold mb-2">{% trans "Метання ядра" %}</h3>
+              <video controls class="w-full rounded-lg">
+                <source src="{% static 'dashboard/videos/shot_put.mp4' %}" type="video/mp4">
+              </video>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    {% endif %}
+  {% endwith %}
+
+{% else %}
+
+  <h2 class="text-2xl font-semibold mb-2">🏋️ {% trans "Вітаю у Athletic Manager!" %}</h2>
+  <p class="text-gray-600 dark:text-gray-400 mb-6 max-w-2xl">
+    {% trans "Система для зберігання, аналізу та вдосконалення відеозаписів легкоатлетичних спроб — для тренерів і спортсменів." %}
+  </p>
+  <div class="flex gap-3 mb-8 flex-wrap">
+    <a href="{% url 'login' %}" class="btn btn-primary">🔐 {% trans "Увійти" %}</a>
+  </div>
+
+  <section class="mb-8">
+    <h3 class="text-lg font-semibold mb-4">✨ {% trans "Що вміє система" %}</h3>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📁</div>
+        <div class="feature-title">{% trans "Категорії сесій" %}</div>
+        <div class="feature-desc">{% trans "Створюй категорії для тренувань та змагань. Вказуй місце, дату, погоду й температуру." %}</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎥</div>
+        <div class="feature-title">{% trans "Відео спроб" %}</div>
+        <div class="feature-desc">{% trans "Завантажуй відео для кожної спроби. Зберігай результат, дисципліну, номер і час виконання." %}</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✏️</div>
+        <div class="feature-title">{% trans "Анотації відео" %}</div>
+        <div class="feature-desc">{% trans "Малюй лінії, кути, стрілки та фігури прямо на відео." %}</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎽</div>
+        <div class="feature-title">{% trans "Тренерський доступ" %}</div>
+        <div class="feature-desc">{% trans "Запрошуй тренера до своїх категорій — він аналізує техніку і залишає коментарі." %}</div>
       </div>
     </div>
   </section>
+
+{% endif %}
+
+<section class="card mb-6">
+  <div class="card-body pb-3 border-b border-gray-200 dark:border-white/10">
+    <div class="flex items-center justify-between">
+      <h2 class="text-base md:text-lg font-semibold flex items-center gap-2">
+        🏆 {% trans "Найвидатніші результати" %}
+      </h2>
+      <span class="text-xs text-gray-500">{% trans "Світові рекорди" %}</span>
+    </div>
+  </div>
+  <div class="card-body pt-3">
+    <div class="overflow-x-auto">
+      <table class="table text-[13px]">
+        <thead>
+          <tr>
+            <th>{% trans "Дисципліна" %}</th>
+            <th>{% trans "Спортсмен" %}</th>
+            <th class="hidden sm:table-cell">{% trans "Країна" %}</th>
+            <th>{% trans "Результат" %}</th>
+            <th class="hidden md:table-cell">{% trans "Дата / Місце" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>{% trans "100 м (ч)" %}</td><td class="font-medium">Usain Bolt</td><td class="hidden sm:table-cell">🇯🇲 JAM</td><td><span class="badge">9.58</span></td><td class="hidden md:table-cell text-gray-500">16.08.2009 • Berlin</td></tr>
+          <tr><td>{% trans "200 м (ч)" %}</td><td class="font-medium">Usain Bolt</td><td class="hidden sm:table-cell">🇯🇲 JAM</td><td><span class="badge">19.19</span></td><td class="hidden md:table-cell text-gray-500">20.08.2009 • Berlin</td></tr>
+          <tr><td>{% trans "400 м (ч)" %}</td><td class="font-medium">Wayde van Niekerk</td><td class="hidden sm:table-cell">🇿🇦 RSA</td><td><span class="badge">43.03</span></td><td class="hidden md:table-cell text-gray-500">14.08.2016 • Rio</td></tr>
+          <tr><td>{% trans "Марафон (ч)" %}</td><td class="font-medium">Eliud Kipchoge</td><td class="hidden sm:table-cell">🇰🇪 KEN</td><td><span class="badge">2:01:09</span></td><td class="hidden md:table-cell text-gray-500">25.09.2022 • Berlin</td></tr>
+          <tr><td>{% trans "Висота (ч)" %}</td><td class="font-medium">Javier Sotomayor</td><td class="hidden sm:table-cell">🇨🇺 CUB</td><td><span class="badge">2.45 м</span></td><td class="hidden md:table-cell text-gray-500">27.07.1993 • Salamanca</td></tr>
+          <tr><td>{% trans "Жердина (ч)" %}</td><td class="font-medium">Armand Duplantis</td><td class="hidden sm:table-cell">🇸🇪 SWE</td><td><span class="badge">6.23 м</span></td><td class="hidden md:table-cell text-gray-500">17.09.2023 • Eugene</td></tr>
+          <tr><td>{% trans "Ядро (ч)" %}</td><td class="font-medium">Ryan Crouser</td><td class="hidden sm:table-cell">🇺🇸 USA</td><td><span class="badge">23.56 м</span></td><td class="hidden md:table-cell text-gray-500">27.05.2023 • LA</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% if news and news|length %}
+<section>
+  <div class="card">
+    <div class="card-body pb-4 border-b border-gray-200 dark:border-white/10">
+      <h2 class="text-lg font-semibold">📰 {% trans "Останні новини спорту" %}</h2>
+    </div>
+    <div class="card-body">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {% for n in news|slice:":8" %}
+          <article class="card overflow-hidden">
+            {% if n.image %}
+              <img src="{{ n.image }}" alt="" class="w-full h-36 object-cover">
+            {% else %}
+              <img src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?q=80&w=800&auto=format&fit=crop"
+                   alt="" class="w-full h-36 object-cover">
+            {% endif %}
+            <div class="card-body">
+              <h3 class="font-medium leading-snug text-sm">
+                <a href="{{ n.link }}" target="_blank" rel="noopener" class="hover:underline">{{ n.title }}</a>
+              </h3>
+              {% if n.summary %}
+                <p class="mt-2 text-xs text-gray-500 line-clamp-2">{{ n.summary }}</p>
+              {% endif %}
+              <div class="mt-3 flex items-center justify-between text-xs text-gray-400">
+                <span>{{ n.source }}</span>
+                <time>{{ n.date|date:"d.m.Y" }}</time>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
 {% endblock %}

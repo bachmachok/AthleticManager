@@ -1,13 +1,9 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# Athletic Manager — English translations
 msgid ""
 msgstr ""
 "Project-Id-Version: Athletic Manager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-28 21:31-0500\n"
+"POT-Creation-Date: 2026-05-20 15:50-0500\n"
 "PO-Revision-Date: 2025-08-28 10:30-0500\n"
 "Last-Translator: \n"
 "Language-Team: English\n"
@@ -17,637 +13,1082 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: .\dashboard\forms.py:14
-msgid "dd.mm.yyyy"
-msgstr "dd.mm.yyyy"
+#: .\dashboard\admin.py:55 .\dashboard\admin.py:68
+msgid "Ownership"
+msgstr "Ownership"
 
-#: .\dashboard\forms.py:18 .\dashboard\models.py:20
+#: .\dashboard\admin.py:80
+msgid "Meta"
+msgstr "Meta"
+
+#: .\dashboard\forms.py:19
+msgid "General notes…"
+msgstr "General notes…"
+
+#: .\dashboard\forms.py:22 .\dashboard\models.py:174
 msgid "Attempt type"
 msgstr "Attempt type"
 
-#: .\dashboard\forms.py:19 .\dashboard\models.py:25
+#: .\dashboard\forms.py:23 .\dashboard\models.py:176
 msgid "Place"
 msgstr "Place"
 
-#: .\dashboard\forms.py:20 .\dashboard\models.py:28
+#: .\dashboard\forms.py:24 .\dashboard\models.py:177
 msgid "Date"
 msgstr "Date"
 
-#: .\dashboard\forms.py:21 .\dashboard\models.py:36
+#: .\dashboard\forms.py:25 .\dashboard\models.py:180
 msgid "Rank in protocol"
 msgstr "Rank in protocol"
 
-#: .\dashboard\forms.py:29 .\dashboard\forms.py:73
+#: .\dashboard\forms.py:26 .\dashboard\models.py:184
+msgid "Weather / Conditions"
+msgstr "Weather / Conditions"
+
+#: .\dashboard\forms.py:27 .\dashboard\models.py:189
+msgid "Temperature (°C)"
+msgstr "Temperature (°C)"
+
+#: .\dashboard\forms.py:28 .\dashboard\models.py:194 .\dashboard\models.py:264
+msgid "Notes"
+msgstr "Notes"
+
+#: .\dashboard\forms.py:31
+msgid "Conditions during the session"
+msgstr "Conditions during the session"
+
+#: .\dashboard\forms.py:32 .\dashboard\models.py:190
+msgid "Approximate air temperature"
+msgstr "Approximate air temperature"
+
+#: .\dashboard\forms.py:40 .\dashboard\forms.py:63
 msgid "---------"
 msgstr "---------"
 
-#: .\dashboard\forms.py:37
-msgid "Fill in “Rank in protocol” for competition categories."
-msgstr "Fill in “Rank in protocol” for competition categories."
+#: .\dashboard\forms.py:47
+msgid "Fill in 'Rank in protocol' for competition categories."
+msgstr "Fill in 'Rank in protocol' for competition categories."
 
-#: .\dashboard\forms.py:52
-msgid "hh:mm"
-msgstr "hh:mm"
+#: .\dashboard\forms.py:75
+msgid "Coach comments, technical observations…"
+msgstr "Coach comments, technical observations…"
 
-#: .\dashboard\forms.py:55 .\dashboard\models.py:58
+#: .\dashboard\forms.py:79 .\dashboard\models.py:236 .\dashboard\models.py:324
 msgid "Category"
 msgstr "Category"
 
-#: .\dashboard\forms.py:56 .\dashboard\models.py:64 .\dashboard\models.py:121
+#: .\dashboard\forms.py:80 .\dashboard\models.py:115 .\dashboard\models.py:242
+#: .\dashboard\models.py:296
 msgid "Video"
 msgstr "Video"
 
-#: .\dashboard\forms.py:57 .\dashboard\models.py:69
+#: .\dashboard\forms.py:81 .\dashboard\models.py:246
 msgid "Discipline"
 msgstr "Discipline"
 
-#: .\dashboard\forms.py:58 .\dashboard\models.py:77
+#: .\dashboard\forms.py:82 .\dashboard\models.py:249
 msgid "Result"
 msgstr "Result"
 
-#: .\dashboard\forms.py:59 .\dashboard\models.py:82
+#: .\dashboard\forms.py:83 .\dashboard\models.py:252
 msgid "Attempt number"
 msgstr "Attempt number"
 
-#: .\dashboard\forms.py:60
+#: .\dashboard\forms.py:84
 msgid "Place in protocol"
 msgstr "Place in protocol"
 
-#: .\dashboard\forms.py:61 .\dashboard\models.py:97
+#: .\dashboard\forms.py:85 .\dashboard\models.py:260
 msgid "Attempt time"
 msgstr "Attempt time"
 
-#: .\dashboard\forms.py:64
+#: .\dashboard\forms.py:86
+msgid "Notes / Comments"
+msgstr "Notes / Comments"
+
+#: .\dashboard\forms.py:89
 msgid "For runs — seconds (s); for jumps/throws — meters (m)."
 msgstr "For running — seconds (s); for jumps/throws — meters (m)."
 
-#: .\dashboard\forms.py:81
+#: .\dashboard\forms.py:90
+msgid "Optional. Visible to coaches who have access to this category."
+msgstr "Optional. Visible to coaches who have access to this category."
+
+#: .\dashboard\forms.py:100
 msgid "Required for competition categories."
 msgstr "Required for competition categories."
 
-#: .\dashboard\forms.py:90
+#: .\dashboard\forms.py:104
+msgid "You cannot use a category that is not yours."
+msgstr "You cannot use a category that is not yours."
+
+#: .\dashboard\forms.py:116
+msgid "Describe your goals or summarise the session…"
+msgstr "Describe your goals or summarise the session…"
+
+#: .\dashboard\forms.py:119
+msgid "e.g. arm position at take-off"
+msgstr "e.g. arm position at take-off"
+
+#: .\dashboard\forms.py:123 .\dashboard\models.py:334
+msgid "Type"
+msgstr "Type"
+
+#: .\dashboard\forms.py:124 .\dashboard\models.py:336
+msgid "Text"
+msgstr "Text"
+
+#: .\dashboard\forms.py:125 .\dashboard\models.py:339
+msgid "Technique focus"
+msgstr "Technique focus"
+
+#: .\dashboard\forms.py:132
+msgid "Coach email"
+msgstr "Coach email"
+
+#: .\dashboard\forms.py:134
+msgid "trainer@example.com"
+msgstr "trainer@example.com"
+
+#: .\dashboard\forms.py:137
+msgid "The coach must be registered or will receive an invitation link."
+msgstr "The coach must be registered or will receive an invitation link."
+
+#: .\dashboard\forms.py:149
+msgid "Technical observation or recommendation…"
+msgstr "Technical observation or recommendation…"
+
+#: .\dashboard\forms.py:152 .\dashboard\models.py:128
+msgid "Coach comment"
+msgstr "Coach comment"
+
+#: .\dashboard\forms.py:157
 msgid "Email"
 msgstr "Email"
 
-#: .\dashboard\forms.py:96
+#: .\dashboard\forms.py:163
 msgid "Verification code"
 msgstr "Verification code"
 
-#: .\dashboard\forms.py:97
+#: .\dashboard\forms.py:164
 msgid "The code must consist of 6 digits."
 msgstr "The code must consist of 6 digits."
 
-#: .\dashboard\forms.py:99
+#: .\dashboard\forms.py:166
 msgid "Enter the 6-digit code"
 msgstr "Enter the 6-digit code"
 
-#: .\dashboard\models.py:13
-msgid "Training"
-msgstr "Training"
-
-#: .\dashboard\models.py:14
-msgid "Competition"
-msgstr "Competition"
-
-#: .\dashboard\models.py:40
-msgid "Attempt category"
-msgstr "Attempt category"
-
-#: .\dashboard\models.py:41
-msgid "Attempt categories"
-msgstr "Attempt categories"
-
-#: .\dashboard\models.py:50
-msgid "Jumps"
-msgstr "Jumps"
-
-#: .\dashboard\models.py:51
-msgid "Throw/Shot put"
-msgstr "Throws / Shot put"
-
-#: .\dashboard\models.py:52
-msgid "Run"
-msgstr "Run"
-
-#: .\dashboard\models.py:76
-msgid "Result (m or s)"
-msgstr "Result (m or s)"
-
-#: .\dashboard\models.py:89
-msgid "Place (protocol)"
-msgstr "Place (protocol)"
-
-#: .\dashboard\models.py:96
-msgid "Attempt time (optional)"
-msgstr "Attempt time (optional)"
-
-#: .\dashboard\models.py:100 .\dashboard\models.py:152
-msgid "Created"
-msgstr "Created"
-
-#: .\dashboard\models.py:101 .\dashboard\models.py:130
-msgid "Updated"
-msgstr "Updated"
-
-#: .\dashboard\models.py:104
-msgid "Attempt video"
-msgstr "Attempt video"
-
-#: .\dashboard\models.py:105
-msgid "Attempt videos"
-msgstr "Attempt videos"
-
-#: .\dashboard\models.py:123
-msgid "Annotation data"
-msgstr "Annotation data"
-
-#: .\dashboard\models.py:128
-msgid "Updated by"
-msgstr "Updated by"
-
-#: .\dashboard\models.py:133 .\dashboard\models.py:134
-msgid "Video annotations"
-msgstr "Video annotations"
-
-#: .\dashboard\models.py:145
+#: .\dashboard\models.py:17 .\dashboard\models.py:359
 msgid "User"
 msgstr "User"
 
-#: .\dashboard\models.py:149
+#: .\dashboard\models.py:21
+msgid "Is coach"
+msgstr "Is coach"
+
+#: .\dashboard\models.py:22
+msgid "If checked, this user has a coach interface"
+msgstr "If checked, this user has a coach interface"
+
+#: .\dashboard\models.py:27
+msgid "Display name"
+msgstr "Display name"
+
+#: .\dashboard\models.py:31
+msgid "User profile"
+msgstr "User profile"
+
+#: .\dashboard\models.py:32
+msgid "User profiles"
+msgstr "User profiles"
+
+#: .\dashboard\models.py:35 .\dashboard\models.py:61 .\dashboard\models.py:121
+msgid "Coach"
+msgstr "Coach"
+
+#: .\dashboard\models.py:35 .\dashboard\models.py:55
+msgid "Athlete"
+msgstr "Athlete"
+
+#: .\dashboard\models.py:47
+msgid "Pending"
+msgstr "Pending"
+
+#: .\dashboard\models.py:48
+msgid "Accepted"
+msgstr "Accepted"
+
+#: .\dashboard\models.py:49
+msgid "Declined"
+msgstr "Declined"
+
+#: .\dashboard\models.py:70
+msgid "Category (optional)"
+msgstr "Category (optional)"
+
+#: .\dashboard\models.py:71
+msgid "Leave blank to grant access to all categories"
+msgstr "Leave blank to grant access to all categories"
+
+#: .\dashboard\models.py:77
+msgid "Status"
+msgstr "Status"
+
+#: .\dashboard\models.py:80
+msgid "Invited at"
+msgstr "Invited at"
+
+#: .\dashboard\models.py:81
+msgid "Responded at"
+msgstr "Responded at"
+
+#: .\dashboard\models.py:84
+msgid "Coach access"
+msgstr "Coach access"
+
+#: .\dashboard\models.py:85
+msgid "Coach accesses"
+msgstr "Coach accesses"
+
+#: .\dashboard\models.py:91
+msgid "all categories"
+msgstr "all categories"
+
+#: .\dashboard\models.py:123
+msgid "Comment"
+msgstr "Comment"
+
+#: .\dashboard\models.py:124 .\dashboard\models.py:267
+#: .\dashboard\models.py:342 .\dashboard\models.py:366
+msgid "Created"
+msgstr "Created"
+
+#: .\dashboard\models.py:125 .\dashboard\models.py:268
+#: .\dashboard\models.py:305 .\dashboard\models.py:343
+msgid "Updated"
+msgstr "Updated"
+
+#: .\dashboard\models.py:129
+msgid "Coach comments"
+msgstr "Coach comments"
+
+#: .\dashboard\models.py:151
+msgid "Training"
+msgstr "Training"
+
+#: .\dashboard\models.py:152
+msgid "Competition"
+msgstr "Competition"
+
+#: .\dashboard\models.py:155
+msgid "Sunny"
+msgstr "Sunny"
+
+#: .\dashboard\models.py:156
+msgid "Cloudy"
+msgstr "Cloudy"
+
+#: .\dashboard\models.py:157
+msgid "Overcast"
+msgstr "Overcast"
+
+#: .\dashboard\models.py:158
+msgid "Rainy"
+msgstr "Rainy"
+
+#: .\dashboard\models.py:159
+msgid "Windy"
+msgstr "Windy"
+
+#: .\dashboard\models.py:160
+msgid "Cold"
+msgstr "Cold"
+
+#: .\dashboard\models.py:161
+msgid "Hot"
+msgstr "Hot"
+
+#: .\dashboard\models.py:162
+msgid "Indoor"
+msgstr "Indoor"
+
+#: .\dashboard\models.py:169 .\dashboard\models.py:229
+msgid "Owner"
+msgstr "Owner"
+
+#: .\dashboard\models.py:185
+msgid "Environmental conditions during the session"
+msgstr "Environmental conditions during the session"
+
+#: .\dashboard\models.py:195
+msgid "General notes about this session or competition"
+msgstr "General notes about this session or competition"
+
+#: .\dashboard\models.py:201
+msgid "Attempt category"
+msgstr "Attempt category"
+
+#: .\dashboard\models.py:202
+msgid "Attempt categories"
+msgstr "Attempt categories"
+
+#: .\dashboard\models.py:220
+msgid "Jumps"
+msgstr "Jumps"
+
+#: .\dashboard\models.py:221
+msgid "Throw/Shot put"
+msgstr "Throws / Shot put"
+
+#: .\dashboard\models.py:222
+msgid "Run"
+msgstr "Run"
+
+#: .\dashboard\models.py:249
+msgid "Result (m or s)"
+msgstr "Result (m or s)"
+
+#: .\dashboard\models.py:256
+msgid "Place (protocol)"
+msgstr "Place (protocol)"
+
+#: .\dashboard\models.py:260
+msgid "Attempt time (optional)"
+msgstr "Attempt time (optional)"
+
+#: .\dashboard\models.py:265
+msgid "Technical observations, coach comments, etc."
+msgstr "Technical observations, coach comments, etc."
+
+#: .\dashboard\models.py:273
+msgid "Attempt video"
+msgstr "Attempt video"
+
+#: .\dashboard\models.py:274
+msgid "Attempt videos"
+msgstr "Attempt videos"
+
+#: .\dashboard\models.py:298
+msgid "Annotation data"
+msgstr "Annotation data"
+
+#: .\dashboard\models.py:303
+msgid "Updated by"
+msgstr "Updated by"
+
+#: .\dashboard\models.py:308 .\dashboard\models.py:309
+msgid "Video annotations"
+msgstr "Video annotations"
+
+#: .\dashboard\models.py:317
+msgid "Before session — goals"
+msgstr "Before session — goals"
+
+#: .\dashboard\models.py:318
+msgid "After session — summary"
+msgstr "After session — summary"
+
+#: .\dashboard\models.py:330
+msgid "Author"
+msgstr "Author"
+
+#: .\dashboard\models.py:340
+msgid "Key technical aspect to work on"
+msgstr "Key technical aspect to work on"
+
+#: .\dashboard\models.py:346
+msgid "Session goal / summary"
+msgstr "Session goal / summary"
+
+#: .\dashboard\models.py:347
+msgid "Session goals / summaries"
+msgstr "Session goals / summaries"
+
+#: .\dashboard\models.py:363
 msgid "Code must contain 6 digits."
 msgstr "Code must contain 6 digits."
 
-#: .\dashboard\models.py:150
+#: .\dashboard\models.py:364
 msgid "Code"
 msgstr "Code"
 
-#: .\dashboard\models.py:155
+#: .\dashboard\models.py:369
 msgid "One-time code"
 msgstr "One-time code"
 
-#: .\dashboard\models.py:156
+#: .\dashboard\models.py:370
 msgid "One-time codes"
 msgstr "One-time codes"
+
+# ── Шаблони ──
 
 #: .\dashboard\templates\dashboard\annotate_video.html:3
 #, python-format
 msgid "Анотації — %(v)s"
 msgstr "Annotations — %(v)s"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:165
-msgid "Анотації:"
-msgstr "Annotations:"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:170
+#: .\dashboard\templates\dashboard\annotate_video.html:104
 msgid "Зберегти"
 msgstr "Save"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:172
-msgid "Збережено ✓"
-msgstr "Saved ✓"
+#: .\dashboard\templates\dashboard\annotate_video.html:105
+msgid "Збережено"
+msgstr "Saved"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:177
-#: .\dashboard\templates\dashboard\annotate_video.html:182
-#: .\dashboard\templates\dashboard\category_detail.html:226
-#: .\dashboard\templates\dashboard\category_detail.html:229
-#: .\dashboard\templates\dashboard\library.html:182
-#: .\dashboard\templates\dashboard\library.html:185
+#: .\dashboard\templates\dashboard\annotate_video.html:106
 msgid "Назад"
 msgstr "Back"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:195
-#: .\dashboard\templates\dashboard\library.html:140
-#: .\dashboard\templates\dashboard\upload.html:172
-#: .\dashboard\templates\dashboard\upload.html:300
-msgid "Дії"
-msgstr "Actions"
+#: .\dashboard\templates\dashboard\annotate_video.html:115
+msgid "Режим малювання / перегляду (M)"
+msgstr "Draw / view mode (M)"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:197
-msgid "Скасувати (Ctrl+Z)"
-msgstr "Undo (Ctrl+Z)"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:198
-msgid "Скасувати"
-msgstr "Undo"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:200
-msgid "Відновити (Ctrl+Y)"
-msgstr "Redo (Ctrl+Y)"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:201
-msgid "Відновити"
-msgstr "Redo"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:203
-msgid "Очистити все"
-msgstr "Clear all"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:204
-msgid "Очистити"
-msgstr "Clear"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:208
-msgid "Перемкнути режим"
-msgstr "Toggle mode"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:209
-msgid "Редагування"
-msgstr "Edit"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:211
-msgid "Перегляд"
-msgstr "View"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:214
-msgid "Показувати градуси"
-msgstr "Show degrees"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:215
-msgid "Градуси"
-msgstr "Degrees"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:219
-msgid "Інструменти"
-msgstr "Tools"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:221
+#: .\dashboard\templates\dashboard\annotate_video.html:123
 msgid "Лінія (L)"
 msgstr "Line (L)"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:222
-msgid "Лінія"
-msgstr "Line"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:224
+#: .\dashboard\templates\dashboard\annotate_video.html:124
 msgid "Кут (K)"
 msgstr "Angle (K)"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:225
-msgid "Кут"
-msgstr "Angle"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:227
+#: .\dashboard\templates\dashboard\annotate_video.html:125
 msgid "Олівець (P)"
 msgstr "Pencil (P)"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:228
-msgid "Олівець"
-msgstr "Pencil"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:230
+#: .\dashboard\templates\dashboard\annotate_video.html:126
 msgid "Стрілка (A)"
 msgstr "Arrow (A)"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:231
-msgid "Стрілка"
-msgstr "Arrow"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:233
+#: .\dashboard\templates\dashboard\annotate_video.html:127
 msgid "Прямокутник (R)"
 msgstr "Rectangle (R)"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:234
-msgid "Прямокутник"
-msgstr "Rectangle"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:236
+#: .\dashboard\templates\dashboard\annotate_video.html:128
 msgid "Коло (C)"
 msgstr "Circle (C)"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:237
-msgid "Коло"
-msgstr "Circle"
+#: .\dashboard\templates\dashboard\annotate_video.html:133
+msgid "Вперед"
+msgstr "Next"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:244
-msgid "Товщина"
-msgstr "Thickness"
+#: .\dashboard\templates\dashboard\annotate_video.html:134
+msgid "Очистити все"
+msgstr "Clear all"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:246
-msgid "Товщина:"
-msgstr "Thickness:"
+#: .\dashboard\templates\dashboard\annotate_video.html:135
+msgid "Показувати значення кутів"
+msgstr "Show angle values"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:248
-msgid "Збільшення"
-msgstr "Zoom"
+#: .\dashboard\templates\dashboard\annotate_video.html:139
+msgid "Товщина ліній"
+msgstr "Line thickness"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:251
-msgid "Швидкість"
-msgstr "Speed"
+#: .\dashboard\templates\dashboard\annotate_video.html:145
+msgid "Масштаб (Ctrl + Колесо миші)"
+msgstr "Zoom (Ctrl + Mouse wheel)"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:258
-msgid "Колір"
-msgstr "Color"
+#: .\dashboard\templates\dashboard\annotate_video.html:151
+msgid "Швидкість відео"
+msgstr "Video speed"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:260
-msgid "Поточний"
-msgstr "Current"
+#: .\dashboard\templates\dashboard\annotate_video.html:159
+msgid "Вибрати колір"
+msgstr "Choose color"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:261
-msgid "Піпетка"
-msgstr "Eyedropper"
+#: .\dashboard\templates\dashboard\annotate_video.html:164
+msgid "Палітра кольорів"
+msgstr "Color palette"
 
-#: .\dashboard\templates\dashboard\annotate_video.html:264
-msgid "Палітра"
-msgstr "Palette"
-
-#: .\dashboard\templates\dashboard\annotate_video.html:311
+#: .\dashboard\templates\dashboard\annotate_video.html:187
 msgid "Твій браузер не підтримує відео."
 msgstr "Your browser does not support video."
 
-#: .\dashboard\templates\dashboard\annotate_video.html:318
-msgid ""
-"Режим: Лінія — клікни початок і кінець. Для керування відео — увімкни "
-"«Перегляд». Зум: слайдер або Ctrl/Alt + колесо."
-msgstr ""
-"Mode: Line — click start and end. To control the video, switch to “View”. "
-"Zoom: slider or Ctrl/Alt + mouse wheel."
+#: .\dashboard\templates\dashboard\annotate_video.html:194
+msgid "Лінія: клікни початок і кінець. Зум: Ctrl + колесо миші. Видалення останньої фігури: Delete."
+msgstr "Line: click start and end. Zoom: Ctrl + mouse wheel. Delete last shape: Delete."
 
-#: .\dashboard\templates\dashboard\annotations_list.html:4
-#: .\dashboard\templates\dashboard\annotations_list.html:7
-#: .\dashboard\templates\dashboard\base.html:136
-#: .\dashboard\templates\dashboard\base.html:137
+#: .\dashboard\templates\dashboard\annotations_list.html:5
 msgid "Анотації"
 msgstr "Annotations"
 
-#: .\dashboard\templates\dashboard\annotations_list.html:12
-#: .\dashboard\templates\dashboard\edit_category.html:88
-#: .\dashboard\templates\dashboard\library.html:138
-#: .\dashboard\templates\dashboard\upload.html:170
+#: .\dashboard\templates\dashboard\annotations_list.html:103
+msgid "Тренерський режим"
+msgstr "Coach mode"
+
+#: .\dashboard\templates\dashboard\annotations_list.html:113
 msgid "Дата"
 msgstr "Date"
 
-#: .\dashboard\templates\dashboard\annotations_list.html:13
-#: .\dashboard\templates\dashboard\library.html:137
-#: .\dashboard\templates\dashboard\upload.html:169
+#: .\dashboard\templates\dashboard\annotations_list.html:114
 msgid "Місце"
 msgstr "Place"
 
-#: .\dashboard\templates\dashboard\annotations_list.html:14
-#: .\dashboard\templates\dashboard\category_detail.html:94
-#: .\dashboard\templates\dashboard\edit_video.html:88
-#: .\dashboard\templates\dashboard\index.html:61
+#: .\dashboard\templates\dashboard\annotations_list.html:115
 msgid "Дисципліна"
 msgstr "Discipline"
 
-#: .\dashboard\templates\dashboard\annotations_list.html:15
+#: .\dashboard\templates\dashboard\annotations_list.html:116
 msgid "Спроба"
 msgstr "Attempt"
 
-#: .\dashboard\templates\dashboard\annotations_list.html:16
+#: .\dashboard\templates\dashboard\annotations_list.html:117
+msgid "Результат"
+msgstr "Result"
+
+#: .\dashboard\templates\dashboard\annotations_list.html:119
 msgid "Дія"
 msgstr "Action"
 
-#: .\dashboard\templates\dashboard\annotations_list.html:25
+#: .\dashboard\templates\dashboard\annotations_list.html:151
 #, python-format
 msgid "#%(n)s"
 msgstr "#%(n)s"
 
-#: .\dashboard\templates\dashboard\annotations_list.html:27
-#: .\dashboard\templates\dashboard\category_detail.html:213
+#: .\dashboard\templates\dashboard\annotations_list.html:159
+msgid "с"
+msgstr "s"
+
+#: .\dashboard\templates\dashboard\annotations_list.html:159
+msgid "м"
+msgstr "m"
+
+#: .\dashboard\templates\dashboard\annotations_list.html:167
+#, python-format
+msgid "%(n)s фігур"
+msgstr "%(n)s shapes"
+
+#: .\dashboard\templates\dashboard\annotations_list.html:180
 msgid "Анотувати"
 msgstr "Annotate"
 
-#: .\dashboard\templates\dashboard\annotations_list.html:32
-msgid "Поки що немає відео."
-msgstr "There are no videos yet."
+#: .\dashboard\templates\dashboard\annotations_list.html:185
+msgid "Переглянути"
+msgstr "View"
 
-#: .\dashboard\templates\dashboard\base.html:80
-msgid "Розгорнути/згорнути"
-msgstr "Expand/Collapse"
+#: .\dashboard\templates\dashboard\annotations_list.html:201
+msgid "Анотацій ще немає"
+msgstr "No annotations yet"
 
-#: .\dashboard\templates\dashboard\base.html:89
+#: .\dashboard\templates\dashboard\annotations_list.html:204
+msgid "У спортсменів, до яких у вас є доступ, ще немає відео з анотаціями."
+msgstr "Athletes you have access to don't have annotated videos yet."
+
+#: .\dashboard\templates\dashboard\annotations_list.html:206
+msgid "Завантаж відео та додай анотації — лінії, кути та фігури прямо на кадрі."
+msgstr "Upload a video and add annotations — lines, angles and shapes directly on the frame."
+
+#: .\dashboard\templates\dashboard\annotations_list.html:211
+msgid "Завантажити відео"
+msgstr "Upload video"
+
+#: .\dashboard\templates\dashboard\base.html:128
+msgid "Розгорнути або згорнути"
+msgstr "Expand or collapse"
+
+#: .\dashboard\templates\dashboard\base.html:138
 msgid "Згорнути меню"
 msgstr "Collapse menu"
 
-#: .\dashboard\templates\dashboard\base.html:100
-msgid "Вітаю!"
-msgstr "Welcome!"
+#: .\dashboard\templates\dashboard\base.html:158
+msgid "Тренер"
+msgstr "Coach"
 
-#: .\dashboard\templates\dashboard\base.html:102
+#: .\dashboard\templates\dashboard\base.html:160
+msgid "Спортсмен"
+msgstr "Athlete"
+
+#: .\dashboard\templates\dashboard\base.html:164
 msgid "Гість"
 msgstr "Guest"
 
-#: .\dashboard\templates\dashboard\base.html:103
-msgid "Увійдіть, щоб зберігати прогрес"
-msgstr "Sign in to save your progress"
+#: .\dashboard\templates\dashboard\base.html:165
+msgid "Увійдіть, щоб почати"
+msgstr "Sign in to get started"
 
-#: .\dashboard\templates\dashboard\base.html:109
+#: .\dashboard\templates\dashboard\base.html:172
 msgid "Вихід"
 msgstr "Log out"
 
-#: .\dashboard\templates\dashboard\base.html:111
-#: .\dashboard\templates\dashboard\login.html:5
-#: .\dashboard\templates\dashboard\request_code.html:5
+#: .\dashboard\templates\dashboard\base.html:176
 msgid "Вхід"
 msgstr "Log in"
 
-#: .\dashboard\templates\dashboard\base.html:121
-#: .\dashboard\templates\dashboard\base.html:122
-#: .\dashboard\templates\dashboard\index.html:4
+#: .\dashboard\templates\dashboard\base.html:193
 msgid "Головна"
 msgstr "Home"
 
-#: .\dashboard\templates\dashboard\base.html:126
-#: .\dashboard\templates\dashboard\base.html:127
-#: .\dashboard\templates\dashboard\library.html:5
+#: .\dashboard\templates\dashboard\base.html:199
+msgid "Мої спортсмени"
+msgstr "My athletes"
+
+#: .\dashboard\templates\dashboard\base.html:200
+msgid "Спортсмени"
+msgstr "Athletes"
+
+#: .\dashboard\templates\dashboard\base.html:220
 msgid "Бібліотека"
 msgstr "Library"
 
-#: .\dashboard\templates\dashboard\base.html:131
-#: .\dashboard\templates\dashboard\base.html:132
+#: .\dashboard\templates\dashboard\base.html:226
 msgid "Завантаження"
 msgstr "Upload"
 
-#: .\dashboard\templates\dashboard\base.html:145
+#: .\dashboard\templates\dashboard\base.html:238
+msgid "Тренери"
+msgstr "Coaches"
+
+#: .\dashboard\templates\dashboard\base.html:266
 msgid "Налаштування"
 msgstr "Settings"
 
-#: .\dashboard\templates\dashboard\base.html:151
+#: .\dashboard\templates\dashboard\base.html:271
+msgid "Світла тема"
+msgstr "Light theme"
+
+#: .\dashboard\templates\dashboard\base.html:273
 msgid "Світла"
 msgstr "Light"
 
-#: .\dashboard\templates\dashboard\base.html:152
+#: .\dashboard\templates\dashboard\base.html:275
+msgid "Темна тема"
+msgstr "Dark theme"
+
+#: .\dashboard\templates\dashboard\base.html:277
 msgid "Темна"
 msgstr "Dark"
 
-#: .\dashboard\templates\dashboard\base.html:169
+#: .\dashboard\templates\dashboard\base.html:297
 msgid "Оберіть мову"
 msgstr "Choose a language"
 
 #: .\dashboard\templates\dashboard\category_detail.html:6
 #, python-format
-msgid ""
-"\n"
-"    Категорія — %(t)s (%(p)s, %(d)s)\n"
-"  "
-msgstr ""
-"\n"
-"    Category — %(t)s (%(p)s, %(d)s)\n"
-"  "
+#: .\dashboard\templates\dashboard\category_detail.html:162
+#, python-format
+#: .\dashboard\templates\dashboard\category_detail.html:166
+msgid "До бібліотеки"
+msgstr "Back to Library"
 
-#: .\dashboard\templates\dashboard\category_detail.html:84
+#: .\dashboard\templates\dashboard\category_detail.html:178
+#, python-format
+msgid "Місце: %(r)s"
+msgstr "Place: %(r)s"
+
+#: .\dashboard\templates\dashboard\category_detail.html:184
+msgid "Редагувати"
+msgstr "Edit"
+
+#: .\dashboard\templates\dashboard\category_detail.html:189
+msgid "Нотатки сесії:"
+msgstr "Session notes:"
+
+#: .\dashboard\templates\dashboard\category_detail.html:196
+msgid "Цілі та підсумки"
+msgstr "Goals & Summaries"
+
+#: .\dashboard\templates\dashboard\category_detail.html:198
+msgid "Додати"
+msgstr "Add"
+
+#: .\dashboard\templates\dashboard\category_detail.html:207
+msgid "Тип"
+msgstr "Type"
+
+#: .\dashboard\templates\dashboard\category_detail.html:211
+msgid "Фокус техніки"
+msgstr "Technique focus"
+
+#: .\dashboard\templates\dashboard\category_detail.html:216
+msgid "Текст"
+msgstr "Text"
+
+#: .\dashboard\templates\dashboard\category_detail.html:221
+msgid "Скасувати"
+msgstr "Cancel"
+
+#: .\dashboard\templates\dashboard\category_detail.html:235
+msgid "До сесії"
+msgstr "Before session"
+
+#: .\dashboard\templates\dashboard\category_detail.html:236
+msgid "Після сесії"
+msgstr "After session"
+
+#: .\dashboard\templates\dashboard\category_detail.html:244
+msgid "Видалити?"
+msgstr "Delete?"
+
+#: .\dashboard\templates\dashboard\category_detail.html:256
+msgid "тренер"
+msgstr "coach"
+
+#: .\dashboard\templates\dashboard\category_detail.html:266
+msgid "Ще немає цілей. Додай цілі перед сесією або підсумок після."
+msgstr "No goals yet. Add goals before the session or a summary after."
+
+#: .\dashboard\templates\dashboard\category_detail.html:284
+msgid "Запрошені тренери можуть переглядати відео, залишати коментарі та анотації."
+msgstr "Invited coaches can view videos, leave comments and annotations."
+
+#: .\dashboard\templates\dashboard\category_detail.html:289
+msgid "Запросити тренера"
+msgstr "Invite coach"
+
+#: .\dashboard\templates\dashboard\category_detail.html:304
+msgid "Ця категорія"
+msgstr "This category"
+
+#: .\dashboard\templates\dashboard\category_detail.html:306
+msgid "Усі категорії"
+msgstr "All categories"
+
+#: .\dashboard\templates\dashboard\category_detail.html:316
+msgid "Прийнято"
+msgstr "Accepted"
+
+#: .\dashboard\templates\dashboard\category_detail.html:317
+msgid "Очікує"
+msgstr "Pending"
+
+#: .\dashboard\templates\dashboard\category_detail.html:318
+msgid "Відхилено"
+msgstr "Declined"
+
+#: .\dashboard\templates\dashboard\category_detail.html:326
+msgid "Відкликати доступ тренера?"
+msgstr "Revoke coach access?"
+
+#: .\dashboard\templates\dashboard\category_detail.html:327
+msgid "Відкликати"
+msgstr "Revoke"
+
+#: .\dashboard\templates\dashboard\category_detail.html:336
+msgid "Тренерів ще немає. Запроси тренера нижче — він отримає email із посиланням."
+msgstr "No coaches yet. Invite one below — they will receive an email with a link."
+
+#: .\dashboard\templates\dashboard\category_detail.html:344
+msgid "Введи email тренера. Якщо він ще не зареєстрований — отримає запрошення і після входу побачить доступ."
+msgstr "Enter the coach's email. If not registered yet, they will receive an invitation and see access after signing in."
+
+#: .\dashboard\templates\dashboard\category_detail.html:358
+msgid "Надіслати запрошення"
+msgstr "Send invitation"
+
+#: .\dashboard\templates\dashboard\category_detail.html:382
+msgid "Усі"
+msgstr "All"
+
+#: .\dashboard\templates\dashboard\category_detail.html:386
+msgid "Біг"
+msgstr "Running"
+
+#: .\dashboard\templates\dashboard\category_detail.html:390
+msgid "Стрибки"
+msgstr "Jumps"
+
+#: .\dashboard\templates\dashboard\category_detail.html:394
+msgid "Метання"
+msgstr "Throws"
+
+#: .\dashboard\templates\dashboard\category_detail.html:401
+msgid "Сортування"
+msgstr "Sorting"
+
+#: .\dashboard\templates\dashboard\category_detail.html:404
+msgid "Спроба ↑"
+msgstr "Attempt ↑"
+
+#: .\dashboard\templates\dashboard\category_detail.html:408
+msgid "Спроба ↓"
+msgstr "Attempt ↓"
+
+#: .\dashboard\templates\dashboard\category_detail.html:412
+msgid "Час ↑"
+msgstr "Time ↑"
+
+#: .\dashboard\templates\dashboard\category_detail.html:416
+msgid "Час ↓"
+msgstr "Time ↓"
+
+#: .\dashboard\templates\dashboard\category_detail.html:420
+msgid "Кращий"
+msgstr "Best"
+
+#: .\dashboard\templates\dashboard\category_detail.html:426
+msgid "Гірший"
+msgstr "Worst"
+
+#: .\dashboard\templates\dashboard\category_detail.html:432
+msgid "Нові"
+msgstr "Newest"
+
+#: .\dashboard\templates\dashboard\category_detail.html:439
+msgid "Застосувати"
+msgstr "Apply"
+
+#: .\dashboard\templates\dashboard\category_detail.html:440
+msgid "Скинути"
+msgstr "Reset"
+
+#: .\dashboard\templates\dashboard\category_detail.html:461
+#, python-format
+msgid "№%(n)s"
+msgstr "#%(n)s"
+
+#: .\dashboard\templates\dashboard\category_detail.html:468
+msgid "Результат:"
+msgstr "Result:"
+
+#: .\dashboard\templates\dashboard\category_detail.html:475
+msgid "Час:"
+msgstr "Time:"
+
+#: .\dashboard\templates\dashboard\category_detail.html:478
+msgid "Місце:"
+msgstr "Place:"
+
+#: .\dashboard\templates\dashboard\category_detail.html:490
+msgid "Коментарі тренерів:"
+msgstr "Coach comments:"
+
+#: .\dashboard\templates\dashboard\category_detail.html:499
+#, python-format
+msgid "+ ще %(n)s…"
+msgstr "+ %(n)s more…"
+
+#: .\dashboard\templates\dashboard\category_detail.html:527
+msgid "У цій категорії немає відео за обраними фільтрами."
+msgstr "No videos in this category for the selected filters."
+
+#: .\dashboard\templates\dashboard\coach\athlete_library.html:5
+#, python-format
+msgid "Бібліотека — %(u)s"
+msgstr "Library — %(u)s"
+
+#: .\dashboard\templates\dashboard\coach\athlete_library.html:42
+msgid "Тренерська панель"
+msgstr "Coach dashboard"
+
+#: .\dashboard\templates\dashboard\coach\athlete_library.html:48
+#, python-format
+msgid "Бібліотека спортсмена %(u)s"
+msgstr "%(u)s's library"
+
+#: .\dashboard\templates\dashboard\coach\athlete_library.html:88
+#, python-format
+msgid "%(n)s відео"
+msgstr "%(n)s videos"
+
+#: .\dashboard\templates\dashboard\coach\athlete_library.html:89
+msgid "Відкрити"
+msgstr "Open"
+
+#: .\dashboard\templates\dashboard\coach\athlete_library.html:98
+msgid "Немає доступних категорій."
+msgstr "No categories available."
+
+#: .\dashboard\templates\dashboard\coach\category_detail.html:5
+#, python-format
+msgid "Тренер — %(t)s (%(p)s)"
+msgstr "Coach — %(t)s (%(p)s)"
+
+#: .\dashboard\templates\dashboard\coach\category_detail.html:127
+msgid "Режим тренера — ви переглядаєте матеріали спортсмена"
+msgstr "Coach mode — you are viewing an athlete's content"
+
+#: .\dashboard\templates\dashboard\coach\category_detail.html:132
 #, python-format
 msgid "%(t)s — %(p)s — %(d)s"
 msgstr "%(t)s — %(p)s — %(d)s"
 
-#: .\dashboard\templates\dashboard\category_detail.html:86
-msgid "До бібліотеки"
-msgstr "Back to Library"
+#: .\dashboard\templates\dashboard\coach\category_detail.html:156
+msgid "Нотатки спортсмена:"
+msgstr "Athlete's notes:"
 
-#: .\dashboard\templates\dashboard\category_detail.html:98
-#: .\dashboard\templates\dashboard\library.html:85
-msgid "Усі"
-msgstr "All"
+#: .\dashboard\templates\dashboard\coach\category_detail.html:164
+msgid "Додати ціль"
+msgstr "Add goal"
 
-#: .\dashboard\templates\dashboard\category_detail.html:103
-msgid "Біг"
-msgstr "Running"
+#: .\dashboard\templates\dashboard\coach\category_detail.html:230
+msgid "Ще немає цілей. Додай технічну ціль або підсумок для спортсмена."
+msgstr "No goals yet. Add a technical goal or summary for the athlete."
 
-#: .\dashboard\templates\dashboard\category_detail.html:108
-msgid "Стрибки"
-msgstr "Jumps"
+#: .\dashboard\templates\dashboard\coach\category_detail.html:236
+msgid "Відео спроб"
+msgstr "Attempt videos"
 
-#: .\dashboard\templates\dashboard\category_detail.html:113
-msgid "Метання/Штовхання"
-msgstr "Throws"
+#: .\dashboard\templates\dashboard\coach\category_detail.html:267
+msgid "Нотатки:"
+msgstr "Notes:"
 
-#: .\dashboard\templates\dashboard\category_detail.html:121
-#: .\dashboard\templates\dashboard\library.html:101
-msgid "Сортування"
-msgstr "Sorting"
+#: .\dashboard\templates\dashboard\coach\category_detail.html:284
+msgid "Коментарі тренерів"
+msgstr "Coach comments"
 
-#: .\dashboard\templates\dashboard\category_detail.html:124
-#: .\dashboard\templates\dashboard\category_detail.html:128
-msgid "№ спроби"
-msgstr "Attempt #"
+#: .\dashboard\templates\dashboard\coach\category_detail.html:312
+msgid "Коментарів ще немає."
+msgstr "No comments yet."
 
-#: .\dashboard\templates\dashboard\category_detail.html:133
-#: .\dashboard\templates\dashboard\category_detail.html:137
-#: .\dashboard\templates\dashboard\upload.html:299
-msgid "Час"
-msgstr "Time"
+#: .\dashboard\templates\dashboard\coach\category_detail.html:320
+msgid "Надіслати"
+msgstr "Send"
 
-#: .\dashboard\templates\dashboard\category_detail.html:143
-msgid "Результат (кращий)"
-msgstr "Result (best)"
+#: .\dashboard\templates\dashboard\coach\category_detail.html:331
+msgid "У цій категорії немає відео."
+msgstr "No videos in this category."
 
-#: .\dashboard\templates\dashboard\category_detail.html:147
-msgid "Результат (гірший)"
-msgstr "Result (worst)"
+#: .\dashboard\templates\dashboard\coach\dashboard.html:82
+msgid "Переглядай прогрес своїх спортсменів, залишай коментарі та анотації до відео."
+msgstr "Review your athletes' progress, leave comments and video annotations."
 
-#: .\dashboard\templates\dashboard\category_detail.html:153
-msgid "Додані — новіші"
-msgstr "Added — newest"
+#: .\dashboard\templates\dashboard\coach\dashboard.html:89
+msgid "Очікують вашої відповіді"
+msgstr "Awaiting your response"
 
-#: .\dashboard\templates\dashboard\category_detail.html:157
-msgid "Додані — старіші"
-msgstr "Added — oldest"
+#: .\dashboard\templates\dashboard\coach\dashboard.html:110
+msgid "Прийняти"
+msgstr "Accept"
 
-#: .\dashboard\templates\dashboard\category_detail.html:164
-msgid "Щоб увімкнути сортування за результатом, спочатку оберіть дисципліну."
-msgstr "To sort by result, choose a discipline first."
+#: .\dashboard\templates\dashboard\coach\dashboard.html:113
+msgid "Відхилити"
+msgstr "Decline"
 
-#: .\dashboard\templates\dashboard\category_detail.html:170
-#: .\dashboard\templates\dashboard\library.html:124
-msgid "Застосувати"
-msgstr "Apply"
-
-#: .\dashboard\templates\dashboard\category_detail.html:171
-#: .\dashboard\templates\dashboard\library.html:125
-#: .\dashboard\templates\dashboard\upload.html:156
-#: .\dashboard\templates\dashboard\upload.html:282
-msgid "Скинути"
-msgstr "Reset"
-
-#: .\dashboard\templates\dashboard\category_detail.html:186
+#: .\dashboard\templates\dashboard\coach\dashboard.html:124
+#: .\dashboard\templates\dashboard\coach\dashboard.html:132
 #, python-format
-msgid "Спроба № %(n)s"
-msgstr "Attempt # %(n)s"
+msgid "%(n)s категорій"
+msgstr "%(n)s categories"
 
-#: .\dashboard\templates\dashboard\category_detail.html:192
-msgid "Результат:"
-msgstr "Result:"
+#: .\dashboard\templates\dashboard\coach\dashboard.html:136
+#: .\dashboard\templates\dashboard\coach\dashboard.html:164
+msgid "Поки немає спортсменів"
+msgstr "No athletes yet"
 
-#: .\dashboard\templates\dashboard\category_detail.html:195
-#: .\dashboard\templates\dashboard\edit_video.html:6
-#: .\dashboard\templates\dashboard\upload.html:14
-msgid "с"
-msgstr "s"
+#: .\dashboard\templates\dashboard\coach\dashboard.html:166
+msgid "Спортсмени запрошують вас зі сторінки своєї категорії. Після прийняття запрошення ви побачите їх тут."
+msgstr "Athletes invite you from their category page. Once you accept, they will appear here."
 
-#: .\dashboard\templates\dashboard\category_detail.html:195
-#: .\dashboard\templates\dashboard\edit_video.html:7
-#: .\dashboard\templates\dashboard\upload.html:15
-msgid "м"
-msgstr "m"
+#: .\dashboard\templates\dashboard\coach_invite_mismatch.html:5
+msgid "Неправильний акаунт"
+msgstr "Wrong account"
 
-#: .\dashboard\templates\dashboard\category_detail.html:199
-msgid "Час:"
-msgstr "Time:"
+#: .\dashboard\templates\dashboard\coach_invite_mismatch.html:24
+msgid "Ви залогінені під іншим акаунтом"
+msgstr "You are signed in with a different account"
 
-#: .\dashboard\templates\dashboard\category_detail.html:211
-msgid "Переглянути"
-msgstr "View"
+#: .\dashboard\templates\dashboard\coach_invite_mismatch.html:27
+msgid "Це запрошення призначене для:"
+msgstr "This invitation is intended for:"
 
-#: .\dashboard\templates\dashboard\category_detail.html:225
-#: .\dashboard\templates\dashboard\category_detail.html:228
-#: .\dashboard\templates\dashboard\library.html:181
-#: .\dashboard\templates\dashboard\library.html:184
-msgid "Перша"
-msgstr "First"
+#: .\dashboard\templates\dashboard\coach_invite_mismatch.html:34
+msgid "Але зараз ви залогінені як:"
+msgstr "But you are currently signed in as:"
 
-#: .\dashboard\templates\dashboard\category_detail.html:233
-#, python-format
-msgid "Стор. <strong>%(n)s</strong> з %(total)s"
-msgstr "Page <strong>%(n)s</strong> of %(total)s"
+#: .\dashboard\templates\dashboard\coach_invite_mismatch.html:41
+msgid "Щоб прийняти запрошення — вийдіть і увійдіть з правильного акаунту."
+msgstr "To accept the invitation, sign out and sign in with the correct account."
 
-#: .\dashboard\templates\dashboard\category_detail.html:237
-#: .\dashboard\templates\dashboard\category_detail.html:240
-#: .\dashboard\templates\dashboard\library.html:193
-#: .\dashboard\templates\dashboard\library.html:196
-msgid "Вперед"
-msgstr "Next"
+#: .\dashboard\templates\dashboard\coach_invite_mismatch.html:44
+msgid "Вийти і увійти з правильного акаунту"
+msgstr "Sign out and sign in with the correct account"
 
-#: .\dashboard\templates\dashboard\category_detail.html:238
-#: .\dashboard\templates\dashboard\category_detail.html:241
-#: .\dashboard\templates\dashboard\library.html:194
-#: .\dashboard\templates\dashboard\library.html:197
-msgid "Остання"
-msgstr "Last"
+#: .\dashboard\templates\dashboard\coach_invite_mismatch.html:48
+msgid "Залишитись у поточному акаунті"
+msgstr "Stay in the current account"
 
-#: .\dashboard\templates\dashboard\category_detail.html:251
-msgid "У цій категорії немає відео за обраними фільтрами."
-msgstr "No videos in this category for the selected filters."
+#: .\dashboard\templates\dashboard\coaches_manage.html:5
+msgid "Управління тренерами"
+msgstr "Manage coaches"
+
+#: .\dashboard\templates\dashboard\coaches_manage.html:138
+msgid "Доступ до всіх категорій"
+msgstr "Access to all categories"
+
+#: .\dashboard\templates\dashboard\coaches_manage.html:139
+msgid "Тренер бачить усі твої категорії та відео — теперішні і майбутні."
+msgstr "The coach can see all your categories and videos — current and future."
+
+#: .\dashboard\templates\dashboard\coaches_manage.html:141
+msgid "Запросити"
+msgstr "Invite"
+
+#: .\dashboard\templates\dashboard\coaches_manage.html:152
+msgid "Всі категорії"
+msgstr "All categories"
+
+#: .\dashboard\templates\dashboard\coaches_manage.html:175
+msgid "Немає тренерів з глобальним доступом."
+msgstr "No coaches with global access."
+
+#: .\dashboard\templates\dashboard\coaches_manage.html:179
+msgid "Тренер отримає доступ до всіх твоїх категорій — теперішніх і тих що додаси в майбутньому."
+msgstr "The coach will have access to all your categories — current and any you add in the future."
+
+#: .\dashboard\templates\dashboard\coaches_manage.html:194
+msgid "Доступ до конкретної категорії"
+msgstr "Access to a specific category"
+
+#: .\dashboard\templates\dashboard\coaches_manage.html:195
+msgid "Тренер бачить тільки обрану категорію. Різні тренери можуть мати доступ до різних категорій."
+msgstr "The coach can see only the chosen category. Different coaches can have access to different categories."
+
+#: .\dashboard\templates\dashboard\coaches_manage.html:232
+msgid "Немає тренерів з доступом до конкретних категорій."
+msgstr "No coaches with access to specific categories."
+
+#: .\dashboard\templates\dashboard\coaches_manage.html:237
+msgid "Обери категорію — тренер бачитиме тільки її."
+msgstr "Choose a category — the coach will see only that one."
+
+#: .\dashboard\templates\dashboard\coaches_manage.html:241
+msgid "Оберіть категорію"
+msgstr "Choose a category"
+
+#: .\dashboard\templates\dashboard\coaches_manage.html:257
+msgid "Спочатку створи хоча б одну категорію."
+msgstr "Create at least one category first."
+
+#: .\dashboard\templates\dashboard\coaches_manage.html:258
+msgid "Перейти до завантаження"
+msgstr "Go to upload"
 
 #: .\dashboard\templates\dashboard\edit_category.html:3
 msgid "Редагувати категорію — Athletic Manager"
 msgstr "Edit category — Athletic Manager"
 
-#: .\dashboard\templates\dashboard\edit_category.html:38
-#: .\dashboard\templates\dashboard\edit_category.html:44
+#: .\dashboard\templates\dashboard\edit_category.html:31
 msgid "Редагувати категорію"
 msgstr "Edit category"
 
-#: .\dashboard\templates\dashboard\edit_category.html:64
-#: .\dashboard\templates\dashboard\upload.html:168
+#: .\dashboard\templates\dashboard\edit_category.html:51
 msgid "Тип спроби"
 msgstr "Attempt type"
 
-#: .\dashboard\templates\dashboard\edit_category.html:76
+#: .\dashboard\templates\dashboard\edit_category.html:59
 msgid "Місце проведення"
 msgstr "Venue"
 
-#: .\dashboard\templates\dashboard\edit_category.html:100
-#: .\dashboard\templates\dashboard\upload.html:171
+#: .\dashboard\templates\dashboard\edit_category.html:75
 msgid "Зайняте місце"
 msgstr "Rank"
 
-#: .\dashboard\templates\dashboard\edit_category.html:114
-#: .\dashboard\templates\dashboard\edit_video.html:191
+#: .\dashboard\templates\dashboard\edit_category.html:84
+msgid "Погода / умови"
+msgstr "Weather / Conditions"
+
+#: .\dashboard\templates\dashboard\edit_category.html:93
+msgid "Температура (°C)"
+msgstr "Temperature (°C)"
+
+#: .\dashboard\templates\dashboard\edit_category.html:102
+msgid "Нотатки сесії"
+msgstr "Session notes"
+
+#: .\dashboard\templates\dashboard\edit_category.html:112
 msgid "Відмінити"
 msgstr "Cancel"
 
-#: .\dashboard\templates\dashboard\edit_category.html:115
-#: .\dashboard\templates\dashboard\edit_video.html:192
+#: .\dashboard\templates\dashboard\edit_category.html:113
 msgid "Зберегти зміни"
 msgstr "Save changes"
 
@@ -655,66 +1096,45 @@ msgstr "Save changes"
 msgid "Редагувати відео — Athletic Manager"
 msgstr "Edit video — Athletic Manager"
 
-#: .\dashboard\templates\dashboard\edit_video.html:50
-msgid "Редагувати відео"
-msgstr "Edit video"
-
-#: .\dashboard\templates\dashboard\edit_video.html:56
+#: .\dashboard\templates\dashboard\edit_video.html:70
 msgid "Редагувати відео спроби"
 msgstr "Edit attempt video"
 
-#: .\dashboard\templates\dashboard\edit_video.html:76
-#: .\dashboard\templates\dashboard\library.html:82
-#: .\dashboard\templates\dashboard\upload.html:294
+#: .\dashboard\templates\dashboard\edit_video.html:91
 msgid "Категорія"
 msgstr "Category"
 
-#: .\dashboard\templates\dashboard\edit_video.html:100
-#: .\dashboard\templates\dashboard\index.html:64
-#: .\dashboard\templates\dashboard\upload.html:297
-msgid "Результат"
-msgstr "Result"
-
-#: .\dashboard\templates\dashboard\edit_video.html:113
+#: .\dashboard\templates\dashboard\edit_video.html:125
 msgid "Номер спроби"
 msgstr "Attempt number"
 
-#: .\dashboard\templates\dashboard\edit_video.html:125
+#: .\dashboard\templates\dashboard\edit_video.html:138
 msgid "Місце в протоколі"
 msgstr "Place in protocol"
 
-#: .\dashboard\templates\dashboard\edit_video.html:137
+#: .\dashboard\templates\dashboard\edit_video.html:149
 msgid "Час спроби"
 msgstr "Attempt time"
 
-#: .\dashboard\templates\dashboard\edit_video.html:149
-#: .\dashboard\templates\dashboard\library.html:139
-msgid "Відео"
-msgstr "Videos"
+#: .\dashboard\templates\dashboard\edit_video.html:161
+msgid "Нотатки / Коментарі тренера"
+msgstr "Notes / Coach comments"
 
-#: .\dashboard\templates\dashboard\edit_video.html:163
-#: .\dashboard\templates\dashboard\upload.html:260
+#: .\dashboard\templates\dashboard\edit_video.html:175
+msgid "Відео"
+msgstr "Video"
+
+#: .\dashboard\templates\dashboard\edit_video.html:189
 msgid "Обрати файл"
 msgstr "Choose file"
 
-#: .\dashboard\templates\dashboard\edit_video.html:168
-#: .\dashboard\templates\dashboard\edit_video.html:175
-#: .\dashboard\templates\dashboard\upload.html:264
-#: .\dashboard\templates\dashboard\upload.html:266
+#: .\dashboard\templates\dashboard\edit_video.html:192
 msgid "Файл не вибрано"
 msgstr "No file chosen"
 
-#: .\dashboard\templates\dashboard\edit_video.html:171
-msgid "Поточний файл"
-msgstr "Current file"
-
 #: .\dashboard\templates\dashboard\footer.html:15
-msgid ""
-"Платформа для керування спортивними тренуваннями та ресурсами. Допомагає "
-"тренерам і спортсменам залишатися організованими та досягати цілей."
-msgstr ""
-"A platform for managing sports training and resources. It helps coaches and "
-"athletes stay organized and achieve their goals."
+msgid "Платформа для керування спортивними тренуваннями та ресурсами. Допомагає тренерам і спортсменам залишатися організованими та досягати цілей."
+msgstr "A platform for managing sports training and resources. It helps coaches and athletes stay organized and achieve their goals."
 
 #: .\dashboard\templates\dashboard\footer.html:23
 msgid "Версія:"
@@ -738,337 +1158,478 @@ msgstr "Contacts"
 
 #: .\dashboard\templates\dashboard\footer.html:69
 #, python-format
-msgid ""
-"© %(year)s Athletic Manager. Усі права захищені. Розроблено з ❤️ на %(fw1)s "
-"та %(fw2)s."
-msgstr ""
-"© %(year)s Athletic Manager. All rights reserved. Built with ❤️ on %(fw1)s "
-"and %(fw2)s."
+msgid "© %(year)s Athletic Manager. Усі права захищені. Розроблено з ❤️ на %(fw1)s та %(fw2)s."
+msgstr "© %(year)s Athletic Manager. All rights reserved. Built with ❤️ on %(fw1)s and %(fw2)s."
 
-#: .\dashboard\templates\dashboard\index.html:7
-msgid "Вітаю у системі аналізу тренувань!"
-msgstr "Welcome to the training analysis system!"
+#: .\dashboard\templates\dashboard\index.html:72
+msgid "Вітаємо, тренере!"
+msgstr "Welcome, coach!"
 
-#: .\dashboard\templates\dashboard\index.html:15
+#: .\dashboard\templates\dashboard\index.html:73
+msgid "Тут ви можете переглядати прогрес своїх спортсменів, залишати коментарі та анотації до відео."
+msgstr "Here you can review your athletes' progress, leave comments and video annotations."
+
+#: .\dashboard\templates\dashboard\index.html:75
+msgid "Перейти до тренерської панелі"
+msgstr "Go to coach dashboard"
+
+#: .\dashboard\templates\dashboard\index.html:80
+msgid "Ваші можливості як тренера"
+msgstr "Your capabilities as a coach"
+
+#: .\dashboard\templates\dashboard\index.html:84
+#: .\dashboard\templates\dashboard\index.html:85
+msgid "Переглядай список спортсменів, які надали тобі доступ до своїх категорій."
+msgstr "View the list of athletes who have granted you access to their categories."
+
+#: .\dashboard\templates\dashboard\index.html:89
+#: .\dashboard\templates\dashboard\index.html:90
+msgid "Переглядай відео, аналізуй техніку, залишай коментарі до кожної спроби."
+msgstr "Watch videos, analyse technique, leave comments on each attempt."
+
+#: .\dashboard\templates\dashboard\index.html:94
+#: .\dashboard\templates\dashboard\index.html:95
+msgid "Малюй лінії, кути та стрілки прямо на відео для наочного аналізу техніки."
+msgstr "Draw lines, angles and arrows directly on the video for clear technical analysis."
+
+#: .\dashboard\templates\dashboard\index.html:99
+#: .\dashboard\templates\dashboard\index.html:100
+msgid "Додавай технічні цілі перед сесіями та підсумки після — спортсмен бачить їх одразу."
+msgstr "Add technical goals before sessions and summaries after — the athlete sees them immediately."
+
+#: .\dashboard\templates\dashboard\index.html:104
+msgid "Коментарі"
+msgstr "Comments"
+
+#: .\dashboard\templates\dashboard\index.html:105
+msgid "Залишай детальні технічні коментарі до кожного відео спроби."
+msgstr "Leave detailed technical comments on each attempt video."
+
+#: .\dashboard\templates\dashboard\index.html:109
+msgid "Запрошення"
+msgstr "Invitations"
+
+#: .\dashboard\templates\dashboard\index.html:110
+msgid "Отримуй запрошення від спортсменів на email та приймай або відхиляй доступ."
+msgstr "Receive invitations from athletes by email and accept or decline access."
+
+#: .\dashboard\templates\dashboard\index.html:117
+msgid "Вітаю у Athletic Manager!"
+msgstr "Welcome to Athletic Manager!"
+
+#: .\dashboard\templates\dashboard\index.html:119
+msgid "Система для зберігання, аналізу та вдосконалення відеозаписів легкоатлетичних спроб — для тренерів і спортсменів."
+msgstr "A system for storing, analysing and improving video recordings of athletics attempts — for coaches and athletes."
+
+#: .\dashboard\templates\dashboard\index.html:123
+msgid "Що вміє система"
+msgstr "What the system can do"
+
+#: .\dashboard\templates\dashboard\index.html:127
+msgid "Категорії сесій"
+msgstr "Session categories"
+
+#: .\dashboard\templates\dashboard\index.html:128
+msgid "Створюй категорії для тренувань та змагань. Вказуй місце, дату, погоду й температуру."
+msgstr "Create categories for training sessions and competitions. Set the venue, date, weather and temperature."
+
+#: .\dashboard\templates\dashboard\index.html:133
+msgid "Завантажуй відео для кожної спроби. Зберігай результат, дисципліну, номер і час виконання."
+msgstr "Upload a video for each attempt. Save the result, discipline, number and execution time."
+
+#: .\dashboard\templates\dashboard\index.html:137
+msgid "Анотації відео"
+msgstr "Video annotations"
+
+#: .\dashboard\templates\dashboard\index.html:138
+msgid "Малюй лінії, кути, стрілки та фігури прямо на відео. Відмічай технічні деталі та кути вильоту."
+msgstr "Draw lines, angles, arrows and shapes directly on the video. Mark technical details and release angles."
+
+#: .\dashboard\templates\dashboard\index.html:142
+msgid "Нотатки та коментарі"
+msgstr "Notes & comments"
+
+#: .\dashboard\templates\dashboard\index.html:143
+msgid "Додавай нотатки до кожного відео та сесії. Тренер може залишати технічні спостереження."
+msgstr "Add notes to each video and session. The coach can leave technical observations."
+
+#: .\dashboard\templates\dashboard\index.html:147
+#: .\dashboard\templates\dashboard\index.html:148
+msgid "Ставь цілі перед тренуванням і пиши підсумки після. Слідкуй за технічним прогресом."
+msgstr "Set goals before training and write summaries after. Track your technical progress."
+
+#: .\dashboard\templates\dashboard\index.html:152
+msgid "Умови проведення"
+msgstr "Session conditions"
+
+#: .\dashboard\templates\dashboard\index.html:153
+msgid "Фіксуй погодні умови та температуру для кожної сесії — це важливо для аналізу результатов."
+msgstr "Record weather conditions and temperature for each session — important for analysing results."
+
+#: .\dashboard\templates\dashboard\index.html:157
+#: .\dashboard\templates\dashboard\index.html:158
+msgid "Переглядай усі категорії з фільтрами та сортуванням. Швидко знаходь потрібну сесію."
+msgstr "Browse all categories with filters and sorting. Quickly find the session you need."
+
+#: .\dashboard\templates\dashboard\index.html:162
+#: .\dashboard\templates\dashboard\index.html:163
+msgid "Запроси тренера до своїх категорій — він зможе переглядати відео і залишати коментарі."
+msgstr "Invite a coach to your categories — they can view videos and leave comments."
+
+#: .\dashboard\templates\dashboard\index.html:172
 msgid "Біг 100м"
 msgstr "100m sprint"
 
-#: .\dashboard\templates\dashboard\index.html:25
+#: .\dashboard\templates\dashboard\index.html:180
 msgid "Стрибки у висоту"
 msgstr "High jump"
 
-#: .\dashboard\templates\dashboard\index.html:35
+#: .\dashboard\templates\dashboard\index.html:188
 msgid "Метання ядра"
 msgstr "Shot put"
 
-#: .\dashboard\templates\dashboard\index.html:50
+#: .\dashboard\templates\dashboard\index.html:202
+#: .\dashboard\templates\dashboard\index.html:204
+#: .\dashboard\templates\dashboard\index.html:207
+msgid "Увійти"
+msgstr "Sign in"
+
+#: .\dashboard\templates\dashboard\index.html:211
+#: .\dashboard\templates\dashboard\index.html:215
+#: .\dashboard\templates\dashboard\index.html:216
+#: .\dashboard\templates\dashboard\index.html:220
+#: .\dashboard\templates\dashboard\index.html:221
+#: .\dashboard\templates\dashboard\index.html:225
+#: .\dashboard\templates\dashboard\index.html:226
+msgid "Малюй лінії, кути, стрілки та фігури прямо на відео."
+msgstr "Draw lines, angles, arrows and shapes directly on the video."
+
+#: .\dashboard\templates\dashboard\index.html:230
+msgid "Тренерський доступ"
+msgstr "Coach access"
+
+#: .\dashboard\templates\dashboard\index.html:231
+msgid "Запрошуй тренера до своїх категорій — він аналізує техніку і залишає коментарі."
+msgstr "Invite a coach to your categories — they analyse technique and leave comments."
+
+#: .\dashboard\templates\dashboard\index.html:242
 msgid "Найвидатніші результати"
 msgstr "Greatest results"
 
-#: .\dashboard\templates\dashboard\index.html:52
-msgid "Добірка • класика на всі часи"
-msgstr "Curated • all-time classics"
+#: .\dashboard\templates\dashboard\index.html:244
+msgid "Світові рекорди"
+msgstr "World records"
 
-#: .\dashboard\templates\dashboard\index.html:62
-msgid "Спортсмен"
-msgstr "Athlete"
-
-#: .\dashboard\templates\dashboard\index.html:63
+#: .\dashboard\templates\dashboard\index.html:252
+#: .\dashboard\templates\dashboard\index.html:253
+#: .\dashboard\templates\dashboard\index.html:254
 msgid "Країна"
 msgstr "Country"
 
-#: .\dashboard\templates\dashboard\index.html:65
+#: .\dashboard\templates\dashboard\index.html:255
+#: .\dashboard\templates\dashboard\index.html:256
 msgid "Дата / Місце"
 msgstr "Date / Venue"
 
-#: .\dashboard\templates\dashboard\index.html:70
-msgid "100 м (чоловіки)"
+#: .\dashboard\templates\dashboard\index.html:260
+msgid "100 м (ч)"
 msgstr "100m (men)"
 
-#: .\dashboard\templates\dashboard\index.html:77
-msgid "200 м (чоловіки)"
+#: .\dashboard\templates\dashboard\index.html:261
+msgid "200 м (ч)"
 msgstr "200m (men)"
 
-#: .\dashboard\templates\dashboard\index.html:84
-msgid "400 м (чоловіки)"
+#: .\dashboard\templates\dashboard\index.html:262
+msgid "400 м (ч)"
 msgstr "400m (men)"
 
-#: .\dashboard\templates\dashboard\index.html:91
-msgid "Марафон (чоловіки)"
+#: .\dashboard\templates\dashboard\index.html:263
+msgid "Марафон (ч)"
 msgstr "Marathon (men)"
 
-#: .\dashboard\templates\dashboard\index.html:98
-msgid "Стрибки у висоту (чоловіки)"
+#: .\dashboard\templates\dashboard\index.html:264
+msgid "Висота (ч)"
 msgstr "High Jump (men)"
 
-#: .\dashboard\templates\dashboard\index.html:105
-msgid "Стрибки з жердиною (чоловіки)"
+#: .\dashboard\templates\dashboard\index.html:265
+msgid "Жердина (ч)"
 msgstr "Pole Vault (men)"
 
-#: .\dashboard\templates\dashboard\index.html:112
-msgid "Стрибки у довжину (чоловіки)"
-msgstr "Long Jump (men)"
-
-#: .\dashboard\templates\dashboard\index.html:119
-msgid "Штовхання ядра (чоловіки)"
+#: .\dashboard\templates\dashboard\index.html:266
+msgid "Ядро (ч)"
 msgstr "Shot Put (men)"
 
-#: .\dashboard\templates\dashboard\index.html:126
-msgid "Метання списа (чоловіки)"
-msgstr "Javelin Throw (men)"
-
-#: .\dashboard\templates\dashboard\index.html:133
-msgid "Метання диска (чоловіки)"
-msgstr "Discus Throw (men)"
-
-#: .\dashboard\templates\dashboard\index.html:149
+#: .\dashboard\templates\dashboard\index.html:277
 msgid "Останні новини спорту"
 msgstr "Latest sports news"
 
-#: .\dashboard\templates\dashboard\index.html:158
-#: .\dashboard\templates\dashboard\index.html:160
-msgid "Зображення до новини"
-msgstr "News image"
-
-#: .\dashboard\templates\dashboard\index.html:181
-msgid "Не вдалося завантажити новини. Спробуй пізніше."
-msgstr "Failed to load news. Please try again later."
-
-#: .\dashboard\templates\dashboard\library.html:74
+#: .\dashboard\templates\dashboard\library.html:5
+#: .\dashboard\templates\dashboard\library.html:28
 msgid "Бібліотека відео"
 msgstr "Video library"
 
-#: .\dashboard\templates\dashboard\library.html:104
-msgid "Дата (новіші)"
-msgstr "Date (newer)"
+#: .\dashboard\templates\dashboard\library.html:33
+#: .\dashboard\templates\dashboard\library.html:36
+#: .\dashboard\templates\dashboard\library.html:50
+#: .\dashboard\templates\dashboard\library.html:53
+#: .\dashboard\templates\dashboard\library.html:57
+msgid "Старі"
+msgstr "Oldest"
 
-#: .\dashboard\templates\dashboard\library.html:108
-msgid "Дата (старіші)"
-msgstr "Date (older)"
+#: .\dashboard\templates\dashboard\library.html:61
+msgid "Більше відео"
+msgstr "More videos"
 
-#: .\dashboard\templates\dashboard\library.html:113
-msgid "К-сть відео ↓"
-msgstr "Videos ↓"
+#: .\dashboard\templates\dashboard\library.html:65
+msgid "Менше відео"
+msgstr "Fewer videos"
 
-#: .\dashboard\templates\dashboard\library.html:117
-msgid "К-сть відео ↑"
-msgstr "Videos ↑"
+#: .\dashboard\templates\dashboard\library.html:72
+#: .\dashboard\templates\dashboard\library.html:73
+#: .\dashboard\templates\dashboard\library.html:84
+#: .\dashboard\templates\dashboard\library.html:85
+#: .\dashboard\templates\dashboard\library.html:86
+#: .\dashboard\templates\dashboard\library.html:87
+msgid "Погода"
+msgstr "Weather"
 
-#: .\dashboard\templates\dashboard\library.html:136
-msgid "Тип"
-msgstr "Type"
+#: .\dashboard\templates\dashboard\library.html:88
+#: .\dashboard\templates\dashboard\library.html:89
+msgid "Дії"
+msgstr "Actions"
 
-#: .\dashboard\templates\dashboard\library.html:168
-msgid "Відкрити"
-msgstr "Open"
+#: .\dashboard\templates\dashboard\library.html:120
+#: .\dashboard\templates\dashboard\library.html:132
+msgid "Перша"
+msgstr "First"
 
-#: .\dashboard\templates\dashboard\library.html:189
+#: .\dashboard\templates\dashboard\library.html:139
 #, python-format
 msgid "Стор. %(page)s з %(pages)s"
 msgstr "Page %(page)s of %(pages)s"
 
-#: .\dashboard\templates\dashboard\library.html:206
+#: .\dashboard\templates\dashboard\library.html:143
+msgid "Остання"
+msgstr "Last"
+
+#: .\dashboard\templates\dashboard\library.html:153
 msgid "Немає доступних категорій або відео."
 msgstr "No categories or videos available."
 
-#: .\dashboard\templates\dashboard\login.html:9
-#: .\dashboard\templates\dashboard\request_code.html:9
+#: .\dashboard\templates\dashboard\login.html:5
+#: .\dashboard\templates\dashboard\login.html:118
 msgid "Вхід до системи"
 msgstr "Sign in"
 
-#: .\dashboard\templates\dashboard\login.html:28
-#: .\dashboard\templates\dashboard\request_code.html:32
+#: .\dashboard\templates\dashboard\login.html:137
+msgid "Я входжу як:"
+msgstr "I'm signing in as:"
+
+#: .\dashboard\templates\dashboard\login.html:144
+#: .\dashboard\templates\dashboard\login.html:145
+msgid "Веду власні тренування та змагання"
+msgstr "I manage my own training and competitions"
+
+#: .\dashboard\templates\dashboard\login.html:152
+#: .\dashboard\templates\dashboard\login.html:153
+msgid "Переглядаю та коментую відео спортсменів"
+msgstr "I review and comment on athletes' videos"
+
+#: .\dashboard\templates\dashboard\login.html:162
 msgid "Електронна пошта"
 msgstr "Email"
 
-#: .\dashboard\templates\dashboard\login.html:47
+#: .\dashboard\templates\dashboard\login.html:178
 msgid "Ми надішлемо одноразовий код для входу."
 msgstr "We'll send a one-time sign-in code."
 
-#: .\dashboard\templates\dashboard\login.html:62
-#: .\dashboard\templates\dashboard\request_code.html:63
+#: .\dashboard\templates\dashboard\login.html:191
 msgid "Отримати код"
 msgstr "Get code"
 
-#: .\dashboard\templates\dashboard\login.html:66
-#: .\dashboard\templates\dashboard\request_code.html:66
+#: .\dashboard\templates\dashboard\login.html:194
 msgid "Повернутися на головну"
 msgstr "Back to home"
 
-#: .\dashboard\templates\dashboard\request_code.html:42
-msgid "your@email.com"
-msgstr "your@email.com"
-
-#: .\dashboard\templates\dashboard\request_code.html:56
-msgid "Введіть свій email, і ми надішлемо одноразовий код для входу."
-msgstr "Enter your email and we'll send a one-time sign-in code."
-
 #: .\dashboard\templates\dashboard\upload.html:5
-#: .\dashboard\templates\dashboard\upload.html:116
 msgid "Завантаження відео та категорій"
 msgstr "Upload videos and categories"
 
-#: .\dashboard\templates\dashboard\upload.html:10
+#: .\dashboard\templates\dashboard\upload.html:9
 msgid "Видалити категорію?"
 msgstr "Delete category?"
 
-#: .\dashboard\templates\dashboard\upload.html:11
+#: .\dashboard\templates\dashboard\upload.html:10
 msgid "Видалити відео?"
 msgstr "Delete video?"
 
-#: .\dashboard\templates\dashboard\upload.html:12
+#: .\dashboard\templates\dashboard\upload.html:11
 msgid "Обовʼязково"
 msgstr "Required"
 
-#: .\dashboard\templates\dashboard\upload.html:13
+#: .\dashboard\templates\dashboard\upload.html:12
 msgid "Вкладки завантаження"
 msgstr "Upload tabs"
 
-#: .\dashboard\templates\dashboard\upload.html:122
-msgid "Категорії спроб"
-msgstr "Attempt categories"
+#: .\dashboard\templates\dashboard\upload.html:169
+msgid "Категорії"
+msgstr "Categories"
 
-#: .\dashboard\templates\dashboard\upload.html:123
-msgid "Відео спроб"
-msgstr "Attempt videos"
+#: .\dashboard\templates\dashboard\upload.html:173
+#: .\dashboard\templates\dashboard\upload.html:184
+msgid "Нова категорія"
+msgstr "New category"
 
-#: .\dashboard\templates\dashboard\upload.html:133
-msgid "Додати / Редагувати категорію"
-msgstr "Add / Edit category"
-
-#: .\dashboard\templates\dashboard\upload.html:155
+#: .\dashboard\templates\dashboard\upload.html:211
+#: .\dashboard\templates\dashboard\upload.html:234
 msgid "Зберегти категорію"
 msgstr "Save category"
 
-#: .\dashboard\templates\dashboard\upload.html:163
+#: .\dashboard\templates\dashboard\upload.html:243
 msgid "Існуючі категорії"
 msgstr "Existing categories"
 
-#: .\dashboard\templates\dashboard\upload.html:183
-#: .\dashboard\templates\dashboard\upload.html:313
-msgid "Редагувати"
-msgstr "Edit"
+#: .\dashboard\templates\dashboard\upload.html:248
+#: .\dashboard\templates\dashboard\upload.html:249
+#: .\dashboard\templates\dashboard\upload.html:250
+#: .\dashboard\templates\dashboard\upload.html:251
+#: .\dashboard\templates\dashboard\upload.html:252
+msgid "Місце в прот."
+msgstr "Protocol place"
 
-#: .\dashboard\templates\dashboard\upload.html:187
-#: .\dashboard\templates\dashboard\upload.html:317
+#: .\dashboard\templates\dashboard\upload.html:253
+#: .\dashboard\templates\dashboard\upload.html:274
+#: .\dashboard\templates\dashboard\upload.html:279
 msgid "Видалити"
 msgstr "Delete"
 
-#: .\dashboard\templates\dashboard\upload.html:192
-msgid "Категорій немає"
-msgstr "No categories"
+#: .\dashboard\templates\dashboard\upload.html:285
+msgid "Категорій немає — додайте першу вище"
+msgstr "No categories yet — add one above"
 
-#: .\dashboard\templates\dashboard\upload.html:208
-msgid "Додати / Редагувати відео проби"
-msgstr "Add / Edit attempt video"
+#: .\dashboard\templates\dashboard\upload.html:302
+msgid "Нове відео"
+msgstr "New video"
 
-#: .\dashboard\templates\dashboard\upload.html:281
+#: .\dashboard\templates\dashboard\upload.html:382
 msgid "Додати відео"
 msgstr "Add video"
 
-#: .\dashboard\templates\dashboard\upload.html:289
+#: .\dashboard\templates\dashboard\upload.html:391
 msgid "Існуючі відео"
 msgstr "Existing videos"
 
-#: .\dashboard\templates\dashboard\upload.html:295
+#: .\dashboard\templates\dashboard\upload.html:396
+#: .\dashboard\templates\dashboard\upload.html:397
 msgid "Подія"
 msgstr "Event"
 
-#: .\dashboard\templates\dashboard\upload.html:296
-msgid "Спроба №"
-msgstr "Attempt #"
+#: .\dashboard\templates\dashboard\upload.html:398
+msgid "№"
+msgstr "#"
 
-#: .\dashboard\templates\dashboard\upload.html:298
-msgid "Місце (протокол)"
-msgstr "Place (protocol)"
+#: .\dashboard\templates\dashboard\upload.html:399
+#: .\dashboard\templates\dashboard\upload.html:400
+#: .\dashboard\templates\dashboard\upload.html:401
+msgid "Час"
+msgstr "Time"
 
-#: .\dashboard\templates\dashboard\upload.html:322
-msgid "Відео немає"
-msgstr "No videos"
+#: .\dashboard\templates\dashboard\upload.html:403
+#: .\dashboard\templates\dashboard\upload.html:420
+msgid "Ред."
+msgstr "Edit"
+
+#: .\dashboard\templates\dashboard\upload.html:444
+msgid "Відео немає — додайте перше вище"
+msgstr "No videos yet — add one above"
 
 #: .\dashboard\templates\dashboard\verify_code.html:5
 msgid "Підтвердження коду"
 msgstr "Code verification"
 
-#: .\dashboard\templates\dashboard\verify_code.html:9
-msgid "Введіть код підтвердження"
-msgstr "Enter the verification code"
+#: .\dashboard\templates\dashboard\verify_code.html:82
+msgid "Підтвердження входу"
+msgstr "Sign-in verification"
 
-#: .\dashboard\templates\dashboard\verify_code.html:30
+#: .\dashboard\templates\dashboard\verify_code.html:91
+msgid "Перевірте пошту"
+msgstr "Check your email"
+
+#: .\dashboard\templates\dashboard\verify_code.html:93
+msgid "Ми надіслали 6-значний код підтвердження."
+msgstr "We sent a 6-digit verification code."
+
+#: .\dashboard\templates\dashboard\verify_code.html:114
 msgid "Код із листа"
 msgstr "Code from email"
 
-#: .\dashboard\templates\dashboard\verify_code.html:41
-msgid "Введіть код"
-msgstr "Enter code"
+#: .\dashboard\templates\dashboard\verify_code.html:139
+msgid "Перевірте папку «Спам» якщо листа немає."
+msgstr "Check your Spam folder if you don't see the email."
 
-#: .\dashboard\templates\dashboard\verify_code.html:55
-msgid ""
-"Перевірте пошту та введіть одноразовий код. Якщо листа немає — перевірте "
-"«Спам»."
-msgstr ""
-"Check your email and enter the one-time code. If you don't see the email, "
-"check Spam."
+#: .\dashboard\templates\dashboard\verify_code.html:146
+msgid "Підтвердити та увійти"
+msgstr "Verify & sign in"
 
-#: .\dashboard\templates\dashboard\verify_code.html:62
-msgid "Підтвердити"
-msgstr "Verify"
-
-#: .\dashboard\templates\dashboard\verify_code.html:66
-msgid "Надіслати код ще раз"
+#: .\dashboard\templates\dashboard\verify_code.html:154
+msgid "Надіслати код знову"
 msgstr "Resend code"
 
-#: .\dashboard\templates\dashboard\verify_code.html:67
-msgid "Повернутися до входу"
+#: .\dashboard\templates\dashboard\verify_code.html:157
+msgid "До входу"
 msgstr "Back to sign-in"
 
 #: .\dashboard\utils.py:97
 msgid "Джерело"
 msgstr "Source"
 
-#: .\dashboard\views.py:121
+#: .\dashboard\views.py:80
+msgid "Доступ тільки для тренерів."
+msgstr "Access for coaches only."
+
+#: .\dashboard\views.py:118
+msgid "Запрошення до Athletic Manager"
+msgstr "Invitation to Athletic Manager"
+
+#: .\dashboard\views.py:120
+#, python-format
+#: .\dashboard\views.py:221
 msgid "Ваш код підтвердження"
 msgstr "Your verification code"
 
-#: .\dashboard\views.py:122
+#: .\dashboard\views.py:222
 #, python-format
 msgid "Ваш код: %(code)s"
 msgstr "Your code: %(code)s"
 
-#: .\dashboard\views.py:126
+#: .\dashboard\views.py:226
 msgid "Не вдалося надіслати лист. Спробуйте ще раз."
 msgstr "Failed to send the email. Please try again."
 
-#: .\dashboard\views.py:182
+#: .\dashboard\views.py:285
 msgid "Невірний або прострочений код."
 msgstr "Invalid or expired code."
 
-#: .\dashboard\views.py:537
+#: .\dashboard\views.py:608
+msgid "Немає доступу до цього відео."
+msgstr "You don't have access to this video."
+
+#: .\dashboard\views.py:644
+msgid "Немає доступу."
+msgstr "Access denied."
+
+#: .\dashboard\views.py:654
 msgid "Невалідний JSON"
 msgstr "Invalid JSON"
 
-#: .\dashboard\views.py:541
+#: .\dashboard\views.py:658
 msgid "`shapes` має бути списком"
 msgstr "`shapes` must be a list"
 
-# Obsolete (kept for reference by gettext, safe to remove)
-#~ msgid "100m (men)"
-#~ msgstr "100m (men)"
-#~ msgid "200m (men)"
-#~ msgstr "200m (men)"
-#~ msgid "400m (men)"
-#~ msgstr "400m (men)"
-#~ msgid "Marathon (men)"
-#~ msgstr "Marathon (men)"
-#~ msgid "High Jump (men)"
-#~ msgstr "High Jump (men)"
-#~ msgid "Pole Vault (men)"
-#~ msgstr "Pole Vault (men)"
-#~ msgid "Long Jump (men)"
-#~ msgstr "Long Jump (men)"
-#~ msgid "Shot Put (men)"
-#~ msgstr "Shot Put (men)"
-#~ msgid "Javelin Throw (men)"
-#~ msgstr "Javelin Throw (men)"
-#~ msgid "Discus Throw (men)"
-#~ msgstr "Discus Throw (men)"
+#: .\dashboard\views.py:958
+msgid "Запрошення не знайдено або вже було відхилено."
+msgstr "Invitation not found or already declined."
+
+#: .\dashboard\views.py:1065
+msgid "Немає доступу до цієї категорії."
+msgstr "You don't have access to this category."

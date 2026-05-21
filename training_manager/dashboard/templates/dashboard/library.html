@@ -5,79 +5,30 @@
 {% block title %}{% trans "Бібліотека" %} — Athletic Manager{% endblock %}
 
 {% block content %}
-
 <style>
-  /* ===== Segmented controls (пігулки) ===== */
-  .seg {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 8px;
-    border-radius: 12px;
-    background: var(--seg-bg, #f8fafc);
-  }
-  .dark .seg { --seg-bg: rgba(255,255,255,.06); }
-
+  .seg { display:flex; flex-wrap:wrap; gap:8px; padding:8px; border-radius:12px; background:var(--seg-bg,#f8fafc); }
+  .dark .seg { --seg-bg:rgba(255,255,255,.06); }
   .seg__item {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    padding: 10px 14px;
-    border-radius: 999px;
-    font-size: .9rem;
-    font-weight: 600;
-    cursor: pointer;
-    user-select: none;
-    background: #fff;
-    border: 1px solid rgba(15,23,42,.08);
-    transition: box-shadow .15s ease, transform .06s ease, background .15s ease, color .15s ease;
+    position:relative; display:inline-flex; align-items:center; gap:.5rem;
+    padding:10px 14px; border-radius:999px; font-size:.9rem; font-weight:600;
+    cursor:pointer; user-select:none; background:#fff; border:1px solid rgba(15,23,42,.08);
+    transition:box-shadow .15s, transform .06s, background .15s, color .15s;
   }
-  .dark .seg__item {
-    background: rgba(255,255,255,.04);
-    border-color: rgba(255,255,255,.08);
-  }
-  .seg__item:hover { transform: translateY(-1px); }
+  .dark .seg__item { background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.08); }
+  .seg__item:hover { transform:translateY(-1px); }
+  .seg__item input { position:absolute; inset:0; opacity:0; pointer-events:none; }
+  .seg__item--active { background:#1e49ff; color:#fff; border-color:transparent; box-shadow:0 6px 18px rgba(30,73,255,.35); }
+  .seg__icon { font-size:1rem; line-height:1; }
+  .filters-grid { display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width:860px) { .filters-grid { grid-template-columns:1fr 2fr auto; align-items:center; } }
 
-  .seg__item input {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .seg__item--active {
-    background: #1e49ff;
-    color: #fff;
-    border-color: transparent;
-    box-shadow: 0 6px 18px rgba(30,73,255,.35);
-  }
-
-  .seg__icon {
-    font-size: 1rem;
-    line-height: 1;
-  }
-
-  .filters-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  @media (min-width: 860px) {
-    .filters-grid {
-      grid-template-columns: 1fr 2fr auto;
-      align-items: center;
-    }
-  }
+  .notes-preview { font-size:.75rem; color:#9ca3af; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:200px; }
 </style>
 
   <h1 class="text-2xl md:text-3xl font-semibold tracking-tight mb-6">🎥 {% trans "Бібліотека відео" %}</h1>
 
-  <!-- Фільтри + сортування -->
   <article class="card mb-6">
     <form id="lib-filters" method="get" class="card-body filters-grid">
-
-      {# Тип категорії як пігулки #}
       <fieldset>
         <legend class="mb-2 text-sm font-medium text-gray-700 dark:text-gray-200">{% trans "Категорія" %}</legend>
         <div class="seg" id="seg-type">
@@ -85,7 +36,6 @@
             <span class="seg__icon">✨</span> {% trans "Усі" %}
             <input type="radio" name="attempt_type" value="" {% if not filter_attempt_type %}checked{% endif %}>
           </label>
-
           {% for val, label in attempt_type_choices %}
             <label class="seg__item {% if filter_attempt_type == val %}seg__item--active{% endif %}">
               {% if val == 'competition' %}<span class="seg__icon">🏆</span>{% else %}<span class="seg__icon">🧪</span>{% endif %}
@@ -96,25 +46,23 @@
         </div>
       </fieldset>
 
-      {# Сортування категорій як пігулки (без типу та місця) #}
       <fieldset>
         <legend class="mb-2 text-sm font-medium text-gray-700 dark:text-gray-200">{% trans "Сортування" %}</legend>
         <div class="seg" id="seg-sort">
           <label class="seg__item {% if sort == 'date_desc' %}seg__item--active{% endif %}">
-            <span class="seg__icon">🆕</span> {% trans "Дата (новіші)" %}
+            <span class="seg__icon">🆕</span> {% trans "Нові" %}
             <input type="radio" name="sort" value="date_desc" {% if sort == 'date_desc' %}checked{% endif %}>
           </label>
           <label class="seg__item {% if sort == 'date_asc' %}seg__item--active{% endif %}">
-            <span class="seg__icon">📅</span> {% trans "Дата (старіші)" %}
+            <span class="seg__icon">📅</span> {% trans "Старі" %}
             <input type="radio" name="sort" value="date_asc" {% if sort == 'date_asc' %}checked{% endif %}>
           </label>
-
           <label class="seg__item {% if sort == 'videos_desc' %}seg__item--active{% endif %}">
-            <span class="seg__icon">▶️</span> {% trans "К-сть відео ↓" %}
+            <span class="seg__icon">▶️</span> {% trans "Більше відео" %}
             <input type="radio" name="sort" value="videos_desc" {% if sort == 'videos_desc' %}checked{% endif %}>
           </label>
           <label class="seg__item {% if sort == 'videos_asc' %}seg__item--active{% endif %}">
-            <span class="seg__icon">▶️</span> {% trans "К-сть відео ↑" %}
+            <span class="seg__icon">▶️</span> {% trans "Менше відео" %}
             <input type="radio" name="sort" value="videos_asc" {% if sort == 'videos_asc' %}checked{% endif %}>
           </label>
         </div>
@@ -136,6 +84,7 @@
               <th class="px-4 py-3 text-left font-semibold">{% trans "Тип" %}</th>
               <th class="px-4 py-3 text-left font-semibold">{% trans "Місце" %}</th>
               <th class="px-4 py-3 text-left font-semibold">{% trans "Дата" %}</th>
+              <th class="px-4 py-3 text-left font-semibold">{% trans "Погода" %}</th>
               <th class="px-4 py-3 text-left font-semibold">{% trans "Відео" %}</th>
               <th class="px-4 py-3 text-right font-semibold">{% trans "Дії" %}</th>
             </tr>
@@ -145,24 +94,27 @@
               <tr class="hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
                 <td class="px-4 py-3">
                   <span class="inline-flex items-center gap-2">
-                    <span class="h-6 w-6 grid place-items-center rounded-md bg-brand-500/10 text-brand-600">🎞️</span>
+                    {% if cat.attempt_type == 'competition' %}🏆{% else %}🧪{% endif %}
                     <span class="font-medium">{{ cat.get_attempt_type_display }}</span>
                   </span>
                 </td>
                 <td class="px-4 py-3">
-                  <span class="inline-flex items-center gap-1 text-gray-800 dark:text-gray-200">
-                    <span>📍</span><span>{{ cat.place }}</span>
-                  </span>
+                  <span class="flex items-center gap-1">📍 {{ cat.place }}</span>
+                  {% if cat.notes %}
+                    <div class="notes-preview" title="{{ cat.notes }}">💬 {{ cat.notes }}</div>
+                  {% endif %}
+                </td>
+                <td class="px-4 py-3">📅 {{ cat.date }}</td>
+                <td class="px-4 py-3">
+                  {% if cat.weather_condition %}
+                    <span title="{{ cat.get_weather_condition_display }}">{{ cat.weather_emoji }}</span>
+                    {% if cat.temperature_celsius is not None %}
+                      <span class="text-xs text-gray-500">{{ cat.temperature_celsius }}°C</span>
+                    {% endif %}
+                  {% else %}—{% endif %}
                 </td>
                 <td class="px-4 py-3">
-                  <span class="inline-flex items-center gap-1 text-gray-800 dark:text-gray-200">
-                    <span>📅</span><span>{{ cat.date }}</span>
-                  </span>
-                </td>
-                <td class="px-4 py-3">
-                  <span class="inline-flex items-center gap-1">
-                    <span>▶️</span><span class="font-medium">{{ cat.videos_count|default:0 }}</span>
-                  </span>
+                  <span class="inline-flex items-center gap-1">▶️ <span class="font-medium">{{ cat.videos_count|default:0 }}</span></span>
                 </td>
                 <td class="px-4 py-3 text-right">
                   <a href="{% url 'category_detail' cat.id %}" class="btn btn-secondary btn-sm">{% trans "Відкрити" %}</a>
@@ -173,7 +125,6 @@
         </table>
       </div>
 
-      {# Пагінація #}
       {% if categories.paginator %}
         <nav class="card-body pt-4 flex items-center justify-center gap-2">
           {% with qs='attempt_type='|add:filter_attempt_type|urlencode|add:'&sort='|add:sort|urlencode %}
@@ -184,11 +135,9 @@
               <span class="btn btn-sm opacity-50 pointer-events-none">« {% trans "Перша" %}</span>
               <span class="btn btn-sm opacity-50 pointer-events-none">‹ {% trans "Назад" %}</span>
             {% endif %}
-
             <span class="px-3 py-1.5 rounded border border-gray-200 dark:border-white/10 bg-white/70 dark:bg-white/10">
               {% blocktrans with page=categories.number pages=categories.paginator.num_pages %}Стор. {{ page }} з {{ pages }}{% endblocktrans %}
             </span>
-
             {% if categories.has_next %}
               <a class="btn btn-sm" href="?page={{ categories.next_page_number }}&{{ qs }}">{% trans "Вперед" %} ›</a>
               <a class="btn btn-sm" href="?page={{ categories.paginator.num_pages }}&{{ qs }}">{% trans "Остання" %} »</a>
@@ -201,35 +150,22 @@
       {% endif %}
     </article>
   {% else %}
-    <article class="card">
-      <div class="card-body">
-        <p class="text-gray-600 dark:text-gray-300 italic">{% trans "Немає доступних категорій або відео." %}</p>
-      </div>
-    </article>
+    <article class="card"><div class="card-body"><p class="text-gray-600 dark:text-gray-300 italic">{% trans "Немає доступних категорій або відео." %}</p></div></article>
   {% endif %}
 
 <script>
-  // Авто-submit при кліку на пігулки + підсвітка активних
   (function(){
     const form = document.getElementById('lib-filters');
-    const segs = [document.getElementById('seg-type'), document.getElementById('seg-sort')];
-
-    function updateActive(container){
-      if (!container) return;
-      container.querySelectorAll('.seg__item').forEach(l => l.classList.remove('seg__item--active'));
-      const checked = container.querySelector('input:checked');
-      if (checked) checked.closest('.seg__item')?.classList.add('seg__item--active');
-    }
-
-    segs.forEach(seg => {
-      if (!seg) return;
-      seg.addEventListener('change', () => {
-        updateActive(seg);
-        form.submit();
-      });
-      updateActive(seg);
+    [document.getElementById('seg-type'), document.getElementById('seg-sort')].forEach(seg => {
+      if(!seg) return;
+      function updateActive(){
+        seg.querySelectorAll('.seg__item').forEach(l=>l.classList.remove('seg__item--active'));
+        const checked = seg.querySelector('input:checked');
+        if(checked) checked.closest('.seg__item')?.classList.add('seg__item--active');
+      }
+      seg.addEventListener('change', () => { updateActive(); form.submit(); });
+      updateActive();
     });
   })();
 </script>
-
 {% endblock %}

@@ -4,309 +4,185 @@
 
 {% block content %}
 <style>
-  /* ===== THEME OVERRIDES FOR DARK MODE ===== */
-  :root{
-    --bd-light: rgba(0,0,0,.08);
-    --panel-bg: rgba(255,255,255,.70);
-    --toolbar-grad-a: rgba(255,255,255,.85);
-    --toolbar-grad-b: rgba(255,255,255,.75);
-    --text-subtle: #6b7280;
-    --text-subtler: #9ca3af;
-
-    --range-track-a: #c7d2fe; /* indigo-200 */
-    --range-track-b: #e5e7eb; /* gray-200 */
-    --range-track: #e5e7eb;   /* moz */
-    --thumb-bg: #6366f1;      /* indigo-500 */
-    --thumb-bd: #fff;
-    --chip-bd: rgba(0,0,0,.15);
-    --chip-bg: transparent;
-    --swatch-bd: rgba(0,0,0,.20);
-    --color-btn-bd: rgba(0,0,0,.25);
+  :root {
+    --bd-light: rgba(0,0,0,.08); --panel-bg: rgba(255,255,255,.95);
+    --toolbar-grad-a: rgba(255,255,255,.98); --toolbar-grad-b: rgba(249,250,251,.95);
+    --text-subtle: #4b5563; --text-subtler: #9ca3af;
+    --range-track: #e5e7eb; --thumb-bg: #4f46e5; --thumb-bd: #fff;
+    --chip-bd: rgba(0,0,0,.12); --chip-bg: #fff;
   }
-  .dark{
-    --bd-light: rgba(255,255,255,.10);
-    --panel-bg: rgba(255,255,255,.04);
-    --toolbar-grad-a: rgba(17,24,39,.60); /* gray-900/60 */
-    --toolbar-grad-b: rgba(17,24,39,.50); /* gray-900/50 */
-    --text-subtle: #cbd5e1;    /* slate-300 */
-    --text-subtler: #94a3b8;   /* slate-400 */
-
-    --range-track-a: #3f4860;  /* custom dark start */
-    --range-track-b: #1f2937;  /* gray-800 */
-    --range-track:   #253048;  /* moz dark track */
-    --thumb-bg: #93c5fd;       /* blue-300 */
-    --thumb-bd: rgba(0,0,0,.35);
-    --chip-bd: rgba(255,255,255,.18);
-    --chip-bg: rgba(255,255,255,.02);
-    --swatch-bd: rgba(255,255,255,.22);
-    --color-btn-bd: rgba(255,255,255,.25);
-
-    color-scheme: dark; /* темні нативні елементи (range, color, etc.) */
+  .dark {
+    --bd-light: rgba(255,255,255,.08); --panel-bg: rgba(31,41,55,.98);
+    --toolbar-grad-a: rgba(17,24,39,.90); --toolbar-grad-b: rgba(31,41,55,.85);
+    --text-subtle: #cbd5e1; --text-subtler: #94a3b8;
+    --range-track: #374151; --thumb-bg: #60a5fa; --thumb-bd: #1f2937;
+    --chip-bg: rgba(255,255,255,.03);
+    color-scheme: dark;
   }
 
-  /* ===== SCENE ===== */
-  #zoomHost{ overflow:auto; border:1px solid var(--bd-light); border-radius:14px; background:#000; }
-  #stage{ position:relative; isolation:isolate; transform-origin: top left; }
-  #stage video{ position:relative; z-index:0; display:block; width:100%; }
-  #annoCanvas{ position:absolute; inset:0; display:block; z-index:10; cursor:crosshair; touch-action:none; user-select:none; }
-  #stage.draw-mode video{ pointer-events:none; }
+  /* Scene & Responsive Layout */
+  #zoomHost { overflow: auto; border: 1px solid var(--bd-light); border-radius: 14px; background: #000; position: relative; }
+  #stage { position: relative; isolation: isolate; transform-origin: top left; }
+  #stage video { position: relative; z-index: 0; display: block; width: 100%; }
+  #annoCanvas { position: absolute; inset: 0; display: block; z-index: 10; cursor: crosshair; touch-action: none; user-select: none; }
+  #stage.draw-mode video { pointer-events: none; }
 
-  /* ===== COMPACT TOOLBAR ===== */
-  .toolbar{
-    grid-template-columns: 1.5fr 1.3fr 0.9fr;
-    display:grid; gap:.55rem;
-    border:1px solid var(--bd-light);
-    background:linear-gradient(180deg, var(--toolbar-grad-a), var(--toolbar-grad-b));
-    backdrop-filter: blur(6px);
-    border-radius:12px;
-    padding:.44rem .5rem;
-    margin-bottom:.6rem;
-    align-items:stretch;
-    grid-auto-rows:1fr;
+  /* ── PERFECTED ONE-ROW TOOLBAR ── */
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-start;
+    background: linear-gradient(180deg, var(--toolbar-grad-a), var(--toolbar-grad-b));
+    border: 1px solid var(--bd-light); border-radius: 14px;
+    padding: 8px 12px; margin-bottom: 12px; backdrop-filter: blur(8px);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.05); width: 100%;
   }
-  @media (max-width: 1200px){ .toolbar{ grid-template-columns: 1fr; } }
+  .toolbar-divider { width: 1px; height: 24px; background: var(--bd-light); margin: 0 4px; align-self: center; }
 
-  .panel{
-    height:100%;
-    padding:.5rem; border-radius:10px;
-    background:var(--panel-bg);
-    border:1px dashed var(--bd-light);
-    display:flex; flex-direction:column; gap:.5rem;
+  /* Chips / Buttons */
+  .chip {
+    height: 34px; padding: 0 10px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 6px; font-size: .88rem; font-weight: 500;
   }
-  .section-title{ font-size:.74rem; color:var(--text-subtle); letter-spacing:.02em; }
-  .subline{ font-size:.68rem; color:var(--text-subtler); margin-top:.05rem; }
+  .chip-toggle { border: 1px solid var(--chip-bd); background: var(--chip-bg); transition: all .15s ease; cursor: pointer; color: inherit; }
+  .chip-toggle:hover:not(:disabled) { background: rgba(0,0,0,.03); transform: translateY(-1px); }
+  .dark .chip-toggle:hover:not(:disabled) { background: rgba(255,255,255,.05); }
 
-  /* Chips / buttons */
-  .chip{ padding:.38rem .58rem; border-radius:.65rem; display:inline-flex; align-items:center; gap:.42rem; font-size:.94rem; }
-  .chip-toggle{ border:1px solid var(--chip-bd); background:var(--chip-bg); transition: background .15s ease, border-color .15s ease, transform .06s ease; }
-  .chip-toggle:hover{ transform: translateY(-1px); }
-  .chip-toggle[aria-pressed="true"]{ --chip-bg: rgba(99,102,241,.13); --chip-bd: rgba(99,102,241,.45); }
-  .dark .chip-toggle[aria-pressed="true"]{ --chip-bg: rgba(99,102,241,.20); --chip-bd: rgba(99,102,241,.55); }
+  .chip-toggle[aria-pressed="true"] { background: rgba(79,70,229,.1); border-color: rgba(79,70,229,.4); color: #4f46e5; }
+  .dark .chip-toggle[aria-pressed="true"] { background: rgba(96,165,251,.15); border-color: rgba(96,165,251,.4); color: #60a5fa; }
 
-  .ico{ width:18px; height:18px; stroke-width:2; stroke:currentColor; fill:none; }
+  .ico { width: 18px; height: 18px; stroke-width: 2; stroke: currentColor; fill: none; flex-shrink: 0; display: block; }
 
-  /* Actions + Tools layout */
-  .actions-grid{
-    display:grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
-    gap:.45rem;
-    align-items:stretch;
+  /* Mode switch styling updated to match button heights */
+  .switch {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--chip-bd); border-radius: 8px; height: 34px; padding: 0 10px;
+    font-size: .85rem; cursor: pointer; background: var(--chip-bg);
   }
-  .mode-cell{ grid-column: span 2; } /* toggle рахується як дві кнопки */
-  .tools-grid{
-    display:grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
-    gap:.45rem .45rem;
-  }
+  .switch input { appearance: none; width: 34px; height: 18px; border-radius: 999px; background: #e5e7eb; position: relative; cursor: pointer; transition: .2s; }
+  .dark .switch input { background: #374151; }
+  .switch input:before { content: ""; position: absolute; width: 14px; height: 14px; border-radius: 999px; left: 2px; top: 2px; background: #fff; border: 1px solid rgba(0,0,0,.1); transition: .2s; }
+  .switch input:checked { background: #4f46e5; }
+  .dark .switch input:checked { background: #60a5fa; }
+  .switch input:checked:before { transform: translateX(16px); }
 
-  /* Toggle switch (Редагування ↔ Перегляд) */
-  .switch{
-    display:inline-flex; align-items:center; gap:.55rem;
-    border:1px solid var(--chip-bd); border-radius:.65rem;
-    padding:.34rem .55rem;
-    background:var(--panel-bg);
-  }
-  .switch input{ appearance:none; width:42px; height:22px; border-radius:999px; background:#e5e7eb; position:relative; outline:none; cursor:pointer; transition:.2s; }
-  .dark .switch input{ background:#374151; }
-  .switch input:before{
-    content:""; position:absolute; width:18px; height:18px; border-radius:999px; left:2px; top:2px; background:#fff;
-    border:1px solid rgba(0,0,0,.25); transition:.2s;
-  }
-  .dark .switch input:before{ border-color: rgba(255,255,255,.35); background:#e5e7eb; }
-  .switch input:checked{ background:#a5b4fc; }
-  .switch input:checked:before{ transform:translateX(20px); }
+  /* Sliders Containers */
+  .slider-group { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: .8rem; color: var(--text-subtle); height: 34px; }
+  .range-sm { width: 80px; height: 4px; border-radius: 999px; accent-color: #4f46e5; cursor: pointer; background: var(--range-track); }
+  .dark .range-sm { accent-color: #60a5fa; }
 
-  /* Sliders (fat) */
-  .range-fat{ height:28px; inline-size:100%; }
-  .range-fat::-webkit-slider-runnable-track{
-    height:10px; border-radius:999px;
-    background:linear-gradient(90deg, var(--range-track-a), var(--range-track-b));
+  /* Color trigger */
+  .color-trigger {
+    width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff;
+    box-shadow: 0 0 0 1px var(--chip-bd); cursor: pointer; flex-shrink: 0; transition: transform .15s; margin-left: auto;
   }
-  .range-fat::-webkit-slider-thumb{
-    -webkit-appearance:none; appearance:none;
-    width:18px; height:18px; border-radius:50%;
-    background:var(--thumb-bg); margin-top:-4px; border:2px solid var(--thumb-bd);
-    box-shadow:0 1px 2px rgba(0,0,0,.25);
-  }
-  .range-fat::-moz-range-track{
-    height:10px; border-radius:999px; background: var(--range-track);
-  }
-  .range-fat::-moz-range-thumb{
-    width:18px; height:18px; border-radius:50%;
-    background:var(--thumb-bg); border:2px solid var(--thumb-bd);
-  }
+  .color-trigger:hover { transform: scale(1.15); }
 
-  /* Palette (narrow, fully filled) */
-  .palette{ --sw: 30px; display:grid; grid-template-columns: repeat(6, var(--sw)); gap:.55rem; align-items:center; justify-content:center; }
-  .color-btn{ width:var(--sw); height:var(--sw); border-radius:9999px; border:1px solid var(--color-btn-bd); }
-  .color-btn[aria-checked="true"]{ outline:2px solid #6366f1; outline-offset:2px; }
-  .swatch{ width:42px; height:26px; border-radius:8px; border:2px solid var(--swatch-bd); }
-
-  /* Color input border harmonized in dark */
-  #colorPicker{ border-color: var(--bd-light); background: var(--panel-bg); }
-
-  /* ===== Save button overrides ===== */
-  #saveBtn{
-    background:#2563eb !important;
-    border:1px solid var(--bd-light) !important;
-    color:#fff !important;
+  /* Palette drawer */
+  .palette-drawer {
+    position: absolute; z-index: 100; padding: 12px; border-radius: 12px;
+    background: var(--panel-bg); border: 1px solid var(--bd-light);
+    backdrop-filter: blur(12px); box-shadow: 0 10px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1);
+    display: none;
   }
-  #saveBtn:hover:not(:disabled){ background:#1d4ed8 !important; }
-  #saveBtn:disabled{
-    background:#3b82f6 !important;
-    color:#fff !important;
-    cursor:not-allowed;
-  }
+  .palette-drawer.open { display: block; }
+  .palette { display: grid; grid-template-columns: repeat(6, 26px); gap: 6px; }
+  .color-btn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0,0,0,.1); cursor: pointer; transition: transform .1s; }
+  .color-btn:hover { transform: scale(1.1); }
+  .color-btn[aria-checked="true"] { outline: 2px solid #4f46e5; outline-offset: 2px; }
+  .dark .color-btn[aria-checked="true"] { outline: 2px solid #60a5fa; }
+
+  /* Save button master styling */
+  #saveBtn { background: #2563eb !important; color: #fff !important; box-shadow: 0 2px 4px rgba(37,99,235,.2); }
+  #saveBtn:hover:not(:disabled) { background: #1d4ed8 !important; }
+  #saveBtn:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
 </style>
 
-<!-- Sticky header -->
-<div class="sticky top-0 z-50 pt-3 pb-2 mb-2 bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur">
-  <div class="mx-auto max-w-6xl flex items-center justify-between gap-3">
-    <h1 class="text-2xl font-semibold">{% trans "Анотації:" %}</h1>
+<div class="sticky top-0 z-50 pt-3 pb-2 mb-3 bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur">
+  <div class="mx-auto max-w-6xl flex items-center justify-between gap-3 flex-wrap px-4">
+    <h1 class="text-xl font-semibold truncate flex items-center gap-2">✏️ {{ video }}</h1>
     <div class="flex items-center gap-2">
-      <!-- Кнопка зберегти (активується після змін; type="button" обов’язково) -->
-      <button id="saveBtn" type="button"
-              class="px-4 py-2 rounded-xl text-white transition disabled:opacity-70"
-              disabled>{% trans "Зберегти" %}</button>
-
-      <span id="saveBadge" class="text-sm text-green-600 hidden">{% trans "Збережено ✓" %}</span>
-
-      {% if back_url %}
-        <a href="{{ back_url }}"
-           class="px-4 py-2 rounded-xl bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 transition">
-           {% trans "Назад" %}
-        </a>
-      {% else %}
-        <a href="{% url 'library' %}"
-           class="px-4 py-2 rounded-xl bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 transition">
-           {% trans "Назад" %}
-        </a>
-      {% endif %}
+      <button id="saveBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium transition" disabled>{% trans "Зберегти" %}</button>
+      <span id="saveBadge" class="text-sm text-green-600 font-medium hidden">✓ {% trans "Збережено" %}</span>
+      <a href="{{ back_url|default:'/dashboard/library/' }}" class="px-3 py-2 rounded-xl bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-sm transition">← {% trans "Назад" %}</a>
     </div>
   </div>
 </div>
 
-<div class="mx-auto max-w-6xl">
-  <!-- ===== TOOLBAR ===== -->
+<div class="mx-auto max-w-6xl relative px-4">
+
   <div class="toolbar">
 
-    <!-- LEFT: Actions + Tools -->
-    <div class="panel">
-      <div class="section-title">{% trans "Дії" %}</div>
-      <div class="actions-grid">
-        <button id="undoBtn" class="chip chip-toggle" title="{% trans 'Скасувати (Ctrl+Z)' %}">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M9 14l-4-4 4-4"/><path d="M20 20a8 8 0 0 0-8-8H5"/></svg> {% trans "Скасувати" %}
-        </button>
-        <button id="redoBtn" class="chip chip-toggle" title="{% trans 'Відновити (Ctrl+Y)' %}">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M15 10l4 4-4 4"/><path d="M4 20a8 8 0 0 1 8-8h6"/></svg> {% trans "Відновити" %}
-        </button>
-        <button id="clearBtn" class="chip chip-toggle" title="{% trans 'Очистити все' %}">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6l1-2h4l1 2"/></svg> {% trans "Очистити" %}
-        </button>
+    <label class="switch" title="{% trans 'Режим малювання / перегляду (M)' %}">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <input id="modeSwitch" type="checkbox">
+      <svg class="ico" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    </label>
 
-        <!-- Mode switch spans two cells -->
-        <label class="switch mode-cell" title="{% trans 'Перемкнути режим' %}">
-          <span>{% trans "Редагування" %}</span>
-          <input id="modeSwitch" type="checkbox" />
-          <span>{% trans "Перегляд" %}</span>
-        </label>
+    <div class="toolbar-divider"></div>
 
-        <button id="angleLabelBtn" class="chip chip-toggle" aria-pressed="true" title="{% trans 'Показувати градуси' %}">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M3 20V4M3 20H20M3 20L18 8"/><circle cx="18" cy="8" r="1.6"/></svg> {% trans "Градуси" %}
-        </button>
-      </div>
+    <button class="tool-btn chip chip-toggle" data-tool="line"     aria-pressed="true"  title="{% trans 'Лінія (L)' %}"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20 20 4"/></svg></button>
+    <button class="tool-btn chip chip-toggle" data-tool="angle"    aria-pressed="false" title="{% trans 'Кут (K)' %}"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V4M4 20H20M4 20L18 8"/></svg></button>
+    <button class="tool-btn chip chip-toggle" data-tool="freehand" aria-pressed="false" title="{% trans 'Олівець (P)' %}"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21l3-1 11-11-2-2L4 18l-1 3zM15 5l2 2"/></svg></button>
+    <button class="tool-btn chip chip-toggle" data-tool="arrow"    aria-pressed="false" title="{% trans 'Стрілка (A)' %}"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12h12"/><path d="M13 7l5 5-5 5"/></svg></button>
+    <button class="tool-btn chip chip-toggle" data-tool="rect"     aria-pressed="false" title="{% trans 'Прямокутник (R)' %}"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/></svg></button>
+    <button class="tool-btn chip chip-toggle" data-tool="circle"   aria-pressed="false" title="{% trans 'Коло (C)' %}"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg></button>
 
-      <div class="section-title">{% trans "Інструменти" %}</div>
-      <div class="tools-grid">
-        <button class="tool-btn chip chip-toggle" data-tool="line"   aria-pressed="true"  title="{% trans 'Лінія (L)' %}">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M4 20 20 4"/></svg> {% trans "Лінія" %}
-        </button>
-        <button class="tool-btn chip chip-toggle" data-tool="angle"  aria-pressed="false" title="{% trans 'Кут (K)' %}">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M4 20V4M4 20L20 20M4 20L18 8"/></svg> {% trans "Кут" %}
-        </button>
-        <button class="tool-btn chip chip-toggle" data-tool="freehand" aria-pressed="false" title="{% trans 'Олівець (P)' %}">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M3 21l3-1 11-11-2-2L4 18l-1 3zM15 5l2 2"/></svg> {% trans "Олівець" %}
-        </button>
-        <button class="tool-btn chip chip-toggle" data-tool="arrow" aria-pressed="false" title="{% trans 'Стрілка (A)' %}">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M4 12h12"/><path d="M13 7l5 5-5 5"/></svg> {% trans "Стрілка" %}
-        </button>
-        <button class="tool-btn chip chip-toggle" data-tool="rect" aria-pressed="false" title="{% trans 'Прямокутник (R)' %}">
-          <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/></svg> {% trans "Прямокутник" %}
-        </button>
-        <button class="tool-btn chip chip-toggle" data-tool="circle" aria-pressed="false" title="{% trans 'Коло (C)' %}">
-          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg> {% trans "Коло" %}
-        </button>
-      </div>
+    <div class="toolbar-divider"></div>
+
+    <button id="undoBtn"  class="chip chip-toggle" title="{% trans 'Назад' %} (Ctrl+Z)"><svg class="ico" viewBox="0 0 24 24"><path d="M9 14l-4-4 4-4"/><path d="M20 20a8 8 0 0 0-8-8H5"/></svg></button>
+    <button id="redoBtn"  class="chip chip-toggle" title="{% trans 'Вперед' %} (Ctrl+Y)"><svg class="ico" viewBox="0 0 24 24"><path d="M15 10l4 4-4 4"/><path d="M4 20a8 8 0 0 1 8-8h6"/></svg></button>
+    <button id="clearBtn" class="chip chip-toggle" title="{% trans 'Очистити все' %}"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+    <button id="angleLabelBtn" class="chip chip-toggle" aria-pressed="true" title="{% trans 'Показувати значення кутів' %}"><svg class="ico" viewBox="0 0 24 24"><path d="M23 12a11 11 0 1 1-22 0 11 11 0 0 1 22 0Z"/><path d="M12 7v5l3.5 2"/></svg></button>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="slider-group" title="{% trans 'Товщина ліній' %}">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg>
+      <input id="widthRange" type="range" min="1" max="12" value="2" class="range-sm">
+      <span id="widthVal" class="text-xs font-mono w-4 text-center">2</span>
     </div>
 
-    <!-- MIDDLE: Thickness + Zoom + Speed -->
-    <div class="panel">
-      <div class="section-title">{% trans "Товщина" %}</div>
-      <input id="widthRange" type="range" min="1" max="12" value="2" class="range-fat accent-blue-600">
-      <div class="text-xs text-gray-500 dark:text-gray-400">{% trans "Товщина:" %} <span id="widthVal">2</span></div>
-
-      <div class="section-title" style="margin-top:.15rem">{% trans "Збільшення" %} <span id="zoomPct" class="text-gray-500 dark:text-gray-400 text-xs">100%</span></div>
-      <input id="zoomRange" type="range" min="100" max="300" step="5" value="100" class="range-fat accent-blue-600">
-
-      <div class="section-title" style="margin-top:.15rem">{% trans "Швидкість" %} <span id="speedVal" class="text-gray-500 dark:text-gray-400 text-xs">1×</span></div>
-      <input id="speedRange" type="range" min="0.25" max="2" step="0.05" value="1" class="range-fat accent-blue-600">
+    <div class="slider-group" title="{% trans 'Масштаб (Ctrl + Колесо миші)' %}">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="zoomRange" type="range" min="100" max="300" step="5" value="100" class="range-sm">
+      <span id="zoomPct" class="text-xs font-mono w-10 text-center">100%</span>
     </div>
 
-    <!-- RIGHT: Palette (narrow, filled) -->
-    <div class="panel">
-      <div class="flex items-center justify-between">
-        <div class="section-title">{% trans "Колір" %}</div>
-        <div class="flex items-center gap-2">
-          <div id="colorPreview" class="swatch" title="{% trans 'Поточний' %}"></div>
-          <input id="colorPicker" type="color" value="#10b981" class="h-8 w-10 p-0 border rounded cursor-pointer" title="{% trans 'Піпетка' %}">
-        </div>
-      </div>
-      <div id="palette" class="palette" role="radiogroup" aria-label="{% trans 'Палітра' %}">
-        <!-- 30 кольорів (6×5) — заповнюють блок без «дір» -->
-        <!-- Row 1 -->
-        <button class="color-btn" role="radio" data-color="#ef4444" aria-checked="false" style="background:#ef4444"></button>
-        <button class="color-btn" role="radio" data-color="#dc2626" aria-checked="false" style="background:#dc2626"></button>
-        <button class="color-btn" role="radio" data-color="#e11d48" aria-checked="false" style="background:#e11d48"></button>
-        <button class="color-btn" role="radio" data-color="#f43f5e" aria-checked="false" style="background:#f43f5e"></button>
-        <button class="color-btn" role="radio" data-color="#f97316" aria-checked="false" style="background:#f97316"></button>
-        <button class="color-btn" role="radio" data-color="#fb923c" aria-checked="false" style="background:#fb923c"></button>
-        <!-- Row 2 -->
-        <button class="color-btn" role="radio" data-color="#f59e0b" aria-checked="false" style="background:#f59e0b"></button>
-        <button class="color-btn" role="radio" data-color="#fde047" aria-checked="false" style="background:#fde047"></button>
-        <button class="color-btn" role="radio" data-color="#a3e635" aria-checked="false" style="background:#a3e635"></button>
-        <button class="color-btn" role="radio" data-color="#84cc16" aria-checked="false" style="background:#84cc16"></button>
-        <button class="color-btn" role="radio" data-color="#22c55e" aria-checked="false" style="background:#22c55e"></button>
-        <button class="color-btn" role="radio" data-color="#16a34a" aria-checked="false" style="background:#16a34a"></button>
-        <!-- Row 3 -->
-        <button class="color-btn" role="radio" data-color="#10b981" aria-checked="true"  style="background:#10b981"></button>
-        <button class="color-btn" role="radio" data-color="#14b8a6" aria-checked="false" style="background:#14b8a6"></button>
-        <button class="color-btn" role="radio" data-color="#06b6d4" aria-checked="false" style="background:#06b6d4"></button>
-        <button class="color-btn" role="radio" data-color="#0ea5e9" aria-checked="false" style="background:#0ea5e9"></button>
-        <button class="color-btn" role="radio" data-color="#38bdf8" aria-checked="false" style="background:#38bdf8"></button>
-        <button class="color-btn" role="radio" data-color="#3b82f6" aria-checked="false" style="background:#3b82f6"></button>
-        <!-- Row 4 -->
-        <button class="color-btn" role="radio" data-color="#2563eb" aria-checked="false" style="background:#2563eb"></button>
-        <button class="color-btn" role="radio" data-color="#6366f1" aria-checked="false" style="background:#6366f1"></button>
-        <button class="color-btn" role="radio" data-color="#8b5cf6" aria-checked="false" style="background:#8b5cf6"></button>
-        <button class="color-btn" role="radio" data-color="#a855f7" aria-checked="false" style="background:#a855f7"></button>
-        <button class="color-btn" role="radio" data-color="#9333ea" aria-checked="false" style="background:#9333ea"></button>
-        <button class="color-btn" role="radio" data-color="#7c3aed" aria-checked="false" style="background:#7c3aed"></button>
-        <!-- Row 5 -->
-        <button class="color-btn" role="radio" data-color="#6d28d9" aria-checked="false" style="background:#6d28d9"></button>
-        <button class="color-btn" role="radio" data-color="#9a3412" aria-checked="false" style="background:#9a3412"></button>
-        <button class="color-btn" role="radio" data-color="#e5e7eb" aria-checked="false" style="background:#e5e7eb"></button>
-        <button class="color-btn" role="radio" data-color="#cbd5e1" aria-checked="false" style="background:#cbd5e1"></button>
-        <button class="color-btn" role="radio" data-color="#64748b" aria-checked="false" style="background:#64748b"></button>
-        <button class="color-btn" role="radio" data-color="#111827" aria-checked="false" style="background:#111827"></button>
-      </div>
+    <div class="slider-group" title="{% trans 'Швидкість відео' %}">
+      <svg class="ico" viewBox="0 0 24 24"><polygon points="13 19 22 12 13 5 13 19"/><polygon points="2 19 11 12 2 5 2 19"/></svg>
+      <input id="speedRange" type="range" min="0.25" max="2" step="0.05" value="1" class="range-sm">
+      <span id="speedVal" class="text-xs font-mono w-8 text-center">1×</span>
     </div>
 
+    <div class="toolbar-divider"></div>
+
+    <button id="colorTrigger" class="color-trigger" style="background:#10b981" title="{% trans 'Вибрати колір' %}"></button>
   </div>
 
-  <!-- SCENE -->
-  <div id="zoomHost" class="mb-2">
+  <div id="paletteDrawer" class="palette-drawer" style="top:54px; right:16px;">
+    <div class="flex items-center justify-between gap-4 mb-2.5">
+      <span class="text-xs font-semibold text-gray-600 dark:text-gray-300">{% trans "Палітра кольорів" %}</span>
+      <input id="colorPicker" type="color" value="#10b981" class="h-6 w-8 rounded border cursor-pointer p-0">
+    </div>
+    <div id="palette" class="palette" role="radiogroup">
+      <button class="color-btn" role="radio" data-color="#ef4444" style="background:#ef4444"></button>
+      <button class="color-btn" role="radio" data-color="#f97316" style="background:#f97316"></button>
+      <button class="color-btn" role="radio" data-color="#f59e0b" style="background:#f59e0b"></button>
+      <button class="color-btn" role="radio" data-color="#10b981" style="background:#10b981" aria-checked="true"></button>
+      <button class="color-btn" role="radio" data-color="#3b82f6" style="background:#3b82f6"></button>
+      <button class="color-btn" role="radio" data-color="#8b5cf6" style="background:#8b5cf6"></button>
+      <button class="color-btn" role="radio" data-color="#ec4899" style="background:#ec4899"></button>
+      <button class="color-btn" role="radio" data-color="#ffffff" style="background:#ffffff"></button>
+      <button class="color-btn" role="radio" data-color="#64748b" style="background:#64748b"></button>
+      <button class="color-btn" role="radio" data-color="#111827" style="background:#111827"></button>
+      <button class="color-btn" role="radio" data-color="#fde68a" style="background:#fde68a"></button>
+      <button class="color-btn" role="radio" data-color="#93c5fd" style="background:#93c5fd"></button>
+    </div>
+  </div>
+
+  <div id="zoomHost" class="mb-2 shadow-md">
     <div id="stage" class="draw-mode">
-      <video id="player" controls>
+      <video id="player" controls playsinline preload="auto">
         <source src="{{ video.video.url }}" type="video/mp4">
         {% trans "Твій браузер не підтримує відео." %}
       </video>
@@ -314,421 +190,240 @@
     </div>
   </div>
 
-  <div class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-    <p id="hint">{% trans "Режим: Лінія — клікни початок і кінець. Для керування відео — увімкни «Перегляд». Зум: слайдер або Ctrl/Alt + колесо." %}</p>
-  </div>
+  <p id="hint" class="text-xs text-gray-400 dark:text-gray-500 mt-1.5 px-1">
+    {% trans "Лінія: клікни початок і кінець. Зум: Ctrl + колесо миші. Видалення останньої фігури: Delete." %}
+  </p>
 </div>
 
 <script>
 (function(){
-  // JS i18n aliases (вимагає підключеного jsi18n у base.html)
-  const _ = typeof gettext === 'function' ? gettext : (s)=>s;
-  const n_ = typeof ngettext === 'function' ? ngettext : (s, p, n)=> (n===1?s:p);
+  const _ = typeof gettext==='function' ? gettext : s=>s;
+  const player=document.getElementById('player'), zoomHost=document.getElementById('zoomHost'),
+        stage=document.getElementById('stage'), canvas=document.getElementById('annoCanvas'),
+        ctx=canvas.getContext('2d');
 
-  const player = document.getElementById('player');
-  const zoomHost = document.getElementById('zoomHost');
-  const stage  = document.getElementById('stage');
-  const canvas = document.getElementById('annoCanvas');
-  const ctx    = canvas.getContext('2d');
+  const toolBtns=Array.from(document.querySelectorAll('.tool-btn'));
+  const undoBtn=document.getElementById('undoBtn'), redoBtn=document.getElementById('redoBtn'),
+        clearBtn=document.getElementById('clearBtn'), modeSwitch=document.getElementById('modeSwitch'),
+        angleBtn=document.getElementById('angleLabelBtn');
+  const widthRange=document.getElementById('widthRange'), widthVal=document.getElementById('widthVal');
+  const zoomRange=document.getElementById('zoomRange'), zoomPct=document.getElementById('zoomPct');
+  const speedRange=document.getElementById('speedRange'), speedVal=document.getElementById('speedVal');
+  const colorTrigger=document.getElementById('colorTrigger'), paletteDrawer=document.getElementById('paletteDrawer'),
+        palette=document.getElementById('palette'), colorPicker=document.getElementById('colorPicker');
+  const saveBtn=document.getElementById('saveBtn'), saveBadge=document.getElementById('saveBadge');
+  const apiUrl="{% url 'annotations_api' video.id %}";
 
-  /* Controls */
-  const toolBtns   = Array.from(document.querySelectorAll('.tool-btn'));
-  const undoBtn    = document.getElementById('undoBtn');
-  const redoBtn    = document.getElementById('redoBtn');
-  const clearBtn   = document.getElementById('clearBtn');
-  const modeSwitch = document.getElementById('modeSwitch');
-  const angleBtn   = document.getElementById('angleLabelBtn');
+  let tool='line', color='#10b981', lineW=2, drawing=false, tempPts=[], hoverPt=null,
+      shapes=[], zoom=1, showAngleLabels=true, isView=false;
+  const undoStack=[], redoStack=[];
+  const uid=()=>'id-'+Math.random().toString(36).slice(2,10);
+  const snapshot=()=>JSON.parse(JSON.stringify(shapes));
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-  const widthRange = document.getElementById('widthRange');
-  const widthVal   = document.getElementById('widthVal');
-  const zoomRange  = document.getElementById('zoomRange');
-  const zoomPct    = document.getElementById('zoomPct');
-  const speedRange = document.getElementById('speedRange');
-  const speedVal   = document.getElementById('speedVal');
+  // Color selection system
+  colorTrigger.addEventListener('click', e => { e.stopPropagation(); paletteDrawer.classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!paletteDrawer.contains(e.target) && e.target!==colorTrigger) paletteDrawer.classList.remove('open'); });
 
-  const palette     = document.getElementById('palette');
-  const colorPicker = document.getElementById('colorPicker');
-  const colorPreview= document.getElementById('colorPreview');
+  function setColor(hex){
+    color=hex; colorTrigger.style.background=hex; colorPicker.value=hex;
+    palette.querySelectorAll('.color-btn').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.color?.toLowerCase()===hex.toLowerCase())));
+    markDirty();
+  }
+  palette.addEventListener('click', e=>{ const b=e.target.closest('.color-btn'); if(b){ setColor(b.dataset.color); paletteDrawer.classList.remove('open'); } });
+  colorPicker.addEventListener('input', e=>setColor(e.target.value));
 
-  const saveBtn    = document.getElementById('saveBtn');
-  const saveBadge  = document.getElementById('saveBadge');
-
-  const apiUrl = "{% url 'annotations_api' video.id %}";
-
-  // Тексти для підказок/діалогів
-  const T = {
-    mode_view: _("Режим: Перегляд — кліки керують відео. Зум: Ctrl/Alt + колесо."),
-    mode_line: _("Режим: Лінія — клікни початок і кінець."),
-    mode_angle:_("Режим: Кут — три кліки: точка → вершина → точка."),
-    mode_penc: _("Режим: Олівець — затисни й малюй."),
-    mode_arr:  _("Режим: Стрілка — клікни початок і кінець."),
-    mode_rect: _("Режим: Прямокутник — перетягни з кутка."),
-    mode_circ: _("Режим: Коло — потягни для радіуса."),
-    clear_all: _("Очистити всі анотації?"),
-    save_err:  _("Помилка збереження"),
-  };
-
-  /* State */
-  let tool   = 'line';
-  let color  = '#10b981';
-  let lineW  = 2;
-  let drawing= false;
-  let tempPts= [];
-  let hoverPt= null;
-  let shapes = [];
-  let zoom   = 1; /* 1..3 */
-  let showAngleLabels = true;
-  let isView = false;
-
-  const undoStack = [];
-  const redoStack = [];
-  const uid = () => 'id-' + Math.random().toString(36).slice(2,10);
-  const snapshot = () => JSON.parse(JSON.stringify(shapes));
-  const recordHistory = () => { undoStack.push(snapshot()); redoStack.length = 0; };
-
-  /* Zoom helpers */
-  const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
-  const clampZoom = z => clamp(z,1,3);
+  // Canvas Scaling Manager
+  const clampZoom=z=>clamp(z,1,3);
   function setZoom(z, keepCenter=true){
-    const prev = zoom;
-    zoom = clampZoom(z);
-    const pct = Math.round(zoom*100);
-    zoomRange.value = pct;
-    zoomPct.textContent = pct + '%';
+    const prev=zoom; zoom=clampZoom(z);
+    const pct=Math.round(zoom*100); zoomRange.value=pct; zoomPct.textContent=pct+'%';
+    if(keepCenter){
+      const cx=zoomHost.scrollLeft+zoomHost.clientWidth/2, cy=zoomHost.scrollTop+zoomHost.clientHeight/2;
+      stage.style.transform=`scale(${zoom})`; fitCanvas();
+      zoomHost.scrollLeft=(cx/prev)*zoom-zoomHost.clientWidth/2;
+      zoomHost.scrollTop=(cy/prev)*zoom-zoomHost.clientHeight/2;
+    } else { stage.style.transform=`scale(${zoom})`; fitCanvas(); }
+  }
+  zoomRange.addEventListener('input',()=>setZoom(parseInt(zoomRange.value,10)/100));
+  zoomHost.addEventListener('wheel', e=>{ if(!(e.ctrlKey||e.altKey)) return; e.preventDefault(); setZoom(zoom+(e.deltaY<0?.1:-.1)); },{passive:false});
 
-    if (keepCenter){
-      const cx = zoomHost.scrollLeft + zoomHost.clientWidth/2;
-      const cy = zoomHost.scrollTop  + zoomHost.clientHeight/2;
-      const fx = cx / prev, fy = cy / prev;
-      stage.style.transform = `scale(${zoom})`;
-      fitCanvas();
-      zoomHost.scrollLeft = fx * zoom - zoomHost.clientWidth/2;
-      zoomHost.scrollTop  = fy * zoom - zoomHost.clientHeight/2;
+  // Speed Slider
+  speedRange.addEventListener('input',()=>{ const v=parseFloat(speedRange.value); player.playbackRate=v; speedVal.textContent=v.toFixed(2).replace(/\.00$/,'')+'×'; });
+
+  // Workspace Mode Applier
+  modeSwitch.addEventListener('change',()=>{ isView=modeSwitch.checked; applyMode(); });
+  function applyMode(){
+    if(isView){
+      stage.classList.remove('draw-mode'); canvas.style.pointerEvents='none'; player.controls=true;
+      toolBtns.forEach(b=>b.disabled=true);
     } else {
-      stage.style.transform = `scale(${zoom})`;
-      fitCanvas();
+      stage.classList.add('draw-mode');    canvas.style.pointerEvents='auto'; player.controls=false;
+      toolBtns.forEach(b=>b.disabled=false);
     }
-  }
-  zoomRange.addEventListener('input', ()=> setZoom(parseInt(zoomRange.value,10)/100));
-  zoomHost.addEventListener('wheel', (e)=>{
-    if (!(e.ctrlKey || e.altKey)) return;
-    e.preventDefault();
-    setZoom( zoom + (e.deltaY<0? 0.1 : -0.1) );
-  }, {passive:false});
-
-  /* Speed */
-  speedRange.addEventListener('input', ()=>{
-    const v = parseFloat(speedRange.value);
-    player.playbackRate = v;
-    speedVal.textContent = v.toFixed(2).replace(/\.00$/,'') + '×';
-  });
-
-  /* View / Edit */
-  modeSwitch.addEventListener('change', ()=>{
-    isView = modeSwitch.checked;  /* checked => Перегляд */
-    applyInteractionMode();
-  });
-  function applyInteractionMode(){
-    if (isView){ stage.classList.remove('draw-mode'); canvas.style.pointerEvents='none';  player.controls=true; }
-    else       { stage.classList.add   ('draw-mode'); canvas.style.pointerEvents='auto'; player.controls=false;}
-    document.getElementById('hint').textContent =
-      isView ? T.mode_view :
-               (tool==='angle' ? T.mode_angle :
-                tool==='freehand' ? T.mode_penc :
-                tool==='arrow' ? T.mode_arr :
-                tool==='rect' ? T.mode_rect :
-                tool==='circle' ? T.mode_circ :
-                T.mode_line);
+    document.getElementById('hint').textContent = isView
+      ? _('Перегляд: кліки на відео керують плеєром.')
+      : tool==='angle'    ? _('Кут (K): Три послідовні кліки на екрані для встановлення кута.')
+      : tool==='freehand' ? _('Олівець (P): Затисніть мишу та вільно малюйте на відео.')
+      : _('Малювання активне. Гарячі клавіші інструментів: L, K, P, A, R, C.');
   }
 
-  /* Angle labels */
-  angleBtn.addEventListener('click', ()=>{
-    const cur = angleBtn.getAttribute('aria-pressed') === 'true';
-    angleBtn.setAttribute('aria-pressed', String(!cur));
-    showAngleLabels = !cur;
-    redraw();
-  });
+  angleBtn.addEventListener('click',()=>{ const c=angleBtn.getAttribute('aria-pressed')==='true'; angleBtn.setAttribute('aria-pressed',String(!c)); showAngleLabels=!c; redraw(); });
 
-  /* Tools */
-  function setActiveTool(next){
-    tool = next;
-    toolBtns.forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.tool===tool)));
-    tempPts=[]; hoverPt=null;
-    applyInteractionMode(); redraw();
-  }
-  toolBtns.forEach(btn=> btn.addEventListener('click', ()=> setActiveTool(btn.dataset.tool)));
+  function setActiveTool(next){ tool=next; toolBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tool===tool))); tempPts=[];hoverPt=null; applyMode(); redraw(); }
+  toolBtns.forEach(b=>b.addEventListener('click',()=>setActiveTool(b.dataset.tool)));
+  widthRange.addEventListener('input',()=>{ lineW=parseInt(widthRange.value,10)||2; widthVal.textContent=lineW; redraw(); });
 
-  /* Sizing / canvas */
+  // Core Canvas Math & Drawing logic
   function fitCanvas(){
-    const rect = player.getBoundingClientRect();
-    const cssW = Math.max(1, Math.round(rect.width / zoom));
-    const cssH = Math.max(1, Math.round(rect.height / zoom));
-    canvas.style.width  = cssW+'px';
-    canvas.style.height = cssH+'px';
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width  = Math.round(cssW*dpr);
-    canvas.height = Math.round(cssH*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    redraw();
+    const rect=player.getBoundingClientRect();
+    const cssW=Math.max(1,Math.round(rect.width/zoom)), cssH=Math.max(1,Math.round(rect.height/zoom));
+    canvas.style.width=cssW+'px'; canvas.style.height=cssH+'px';
+    const dpr=window.devicePixelRatio||1;
+    canvas.width=Math.round(cssW*dpr); canvas.height=Math.round(cssH*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0); redraw();
   }
   const cssSize=()=>({w:canvas.clientWidth,h:canvas.clientHeight});
-  const absToNorm=(x,y)=>{const{w,h}=cssSize();return{x:x/w,y:y/h}};
-  const normToAbs=(nx,ny)=>{ const {w,h}=cssSize(); return {x:nx*w,y:ny*h}; };
+  const absToNorm=(x,y)=>({x:x/cssSize().w,y:y/cssSize().h});
+  const normToAbs=(nx,ny)=>({x:nx*cssSize().w,y:ny*cssSize().h});
 
-  /* Angle label */
   function drawAngleLabel(b,a,c){
-    const v1={x:a.x-b.x,y:a.y-b.y}, v2={x:c.x-b.x,y:c.y-b.y};
-    const dot=v1.x*v2.x+v1.y*v2.y, m1=Math.hypot(v1.x,v1.y), m2=Math.hypot(v2.x,v2.y);
+    const v1={x:a.x-b.x,y:a.y-b.y},v2={x:c.x-b.x,y:c.y-b.y};
+    const dot=v1.x*v2.x+v1.y*v2.y,m1=Math.hypot(v1.x,v1.y),m2=Math.hypot(v2.x,v2.y);
     const ang=(m1>0&&m2>0)?Math.acos(Math.min(1,Math.max(-1,dot/(m1*m2)))):0;
     const deg=(ang*180/Math.PI).toFixed(1);
-    const tx=b.x+6, ty=b.y-6;
-    ctx.save();
-    ctx.font='12px system-ui,sans-serif';
-    const text = `${deg}°`;
-    const w = ctx.measureText(text).width + 8;
-    if (ctx.roundRect){ ctx.fillStyle='rgba(255,255,255,.9)'; ctx.strokeStyle='rgba(0,0,0,.15)'; ctx.lineWidth=1; ctx.beginPath(); ctx.roundRect(tx-4, ty-14, w, 16, 6); ctx.fill(); ctx.stroke();}
-    else{ ctx.fillStyle='rgba(255,255,255,.9)'; ctx.fillRect(tx-4, ty-14, w, 16); }
-    ctx.fillStyle='#111827'; ctx.fillText(text, tx, ty-2);
-    ctx.restore();
+    ctx.save(); ctx.font='500 12px system-ui,sans-serif';
+    const text=`${deg}°`, w=ctx.measureText(text).width+8;
+    ctx.fillStyle='rgba(255,255,255,.95)'; ctx.fillRect(b.x+4,b.y-18,w,18);
+    ctx.fillStyle='#111827'; ctx.fillText(text,b.x+8,b.y-5); ctx.restore();
   }
-
-  /* Arrowhead uses shape's own width */
-  function drawArrow(p0, p1, widthForHead){
+  function drawArrow(p0,p1,lw){
     ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
-    const ang=Math.atan2(p1.y-p0.y,p1.x-p0.x);
-    const L=Math.max(8, (widthForHead||2) * 4);
-    const a=Math.PI/7;
-    ctx.beginPath();
-    ctx.moveTo(p1.x,p1.y);
-    ctx.lineTo(p1.x-L*Math.cos(ang-a), p1.y-L*Math.sin(ang-a));
-    ctx.moveTo(p1.x,p1.y);
-    ctx.lineTo(p1.x-L*Math.cos(ang+a), p1.y-L*Math.sin(ang+a));
-    ctx.stroke();
+    const ang=Math.atan2(p1.y-p0.y,p1.x-p0.x),L=Math.max(10,(lw||2)*4),a=Math.PI/6;
+    ctx.beginPath(); ctx.moveTo(p1.x,p1.y);
+    ctx.lineTo(p1.x-L*Math.cos(ang-a),p1.y-L*Math.sin(ang-a));
+    ctx.lineTo(p1.x-L*Math.cos(ang+a),p1.y-L*Math.sin(ang+a));
+    ctx.closePath(); ctx.fill();
   }
-
   function drawShape(s){
-    ctx.lineWidth = s.width||2; ctx.strokeStyle = s.color||'#10b981'; ctx.fillStyle=ctx.strokeStyle;
+    ctx.lineWidth=s.width||2; ctx.strokeStyle=s.color||'#10b981'; ctx.fillStyle=ctx.strokeStyle;
     ctx.lineJoin='round'; ctx.lineCap='round';
-
-    if (s.type==='line' && s.pts.length>=2){
-      const p0=normToAbs(s.pts[0].x,s.pts[0].y), p1=normToAbs(s.pts[1].x,s.pts[1].y);
-      ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
-    }
-    if (s.type==='arrow' && s.pts.length>=2){
-      const p0=normToAbs(s.pts[0].x,s.pts[0].y), p1=normToAbs(s.pts[1].x,s.pts[1].y);
-      drawArrow(p0,p1, s.width||2);
-    }
-    if (s.type==='rect' && s.pts.length>=2){
-      const a=normToAbs(s.pts[0].x,s.pts[0].y), b=normToAbs(s.pts[1].x,s.pts[1].y);
-      const x=Math.min(a.x,b.x), y=Math.min(a.y,b.y), w=Math.abs(a.x-b.x), h=Math.abs(a.y-b.y);
-      ctx.strokeRect(x,y,w,h);
-    }
-    if (s.type==='circle' && s.pts.length>=2){
-      const c=normToAbs(s.pts[0].x,s.pts[0].y), e=normToAbs(s.pts[1].x,s.pts[1].y);
-      const r=Math.hypot(e.x-c.x,e.y-c.y);
-      ctx.beginPath(); ctx.arc(c.x,c.y,r,0,Math.PI*2); ctx.stroke();
-    }
-    if (s.type==='angle' && s.pts.length>=2){
-      const a=normToAbs(s.pts[0].x,s.pts[0].y), b=normToAbs(s.pts[1].x,s.pts[1].y);
+    if(s.type==='line'&&s.pts.length>=2){ const p0=normToAbs(s.pts[0].x,s.pts[0].y),p1=normToAbs(s.pts[1].x,s.pts[1].y); ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke(); }
+    if(s.type==='arrow'&&s.pts.length>=2){ drawArrow(normToAbs(s.pts[0].x,s.pts[0].y),normToAbs(s.pts[1].x,s.pts[1].y),s.width||2); }
+    if(s.type==='rect'&&s.pts.length>=2){ const a=normToAbs(s.pts[0].x,s.pts[0].y),b=normToAbs(s.pts[1].x,s.pts[1].y); ctx.strokeRect(Math.min(a.x,b.x),Math.min(a.y,b.y),Math.abs(a.x-b.x),Math.abs(a.y-b.y)); }
+    if(s.type==='circle'&&s.pts.length>=2){ const a=normToAbs(s.pts[0].x,s.pts[0].y),b=normToAbs(s.pts[1].x,s.pts[1].y); ctx.beginPath(); ctx.arc(a.x,a.y,Math.hypot(b.x-a.x,b.y-a.y),0,Math.PI*2); ctx.stroke(); }
+    if(s.type==='angle'&&s.pts.length>=2){
+      const a=normToAbs(s.pts[0].x,s.pts[0].y),b=normToAbs(s.pts[1].x,s.pts[1].y);
       ctx.beginPath(); ctx.moveTo(b.x,b.y); ctx.lineTo(a.x,a.y);
-      if (s.pts[2]){ const c=normToAbs(s.pts[2].x,s.pts[2].y); ctx.moveTo(b.x,b.y); ctx.lineTo(c.x,c.y); }
+      if(s.pts[2]){ const c=normToAbs(s.pts[2].x,s.pts[2].y); ctx.moveTo(b.x,b.y); ctx.lineTo(c.x,c.y); }
       ctx.stroke();
-      if (showAngleLabels && s.pts[2]){ const c=normToAbs(s.pts[2].x,s.pts[2].y); drawAngleLabel(b,a,c); }
+      if(showAngleLabels&&s.pts[2]) drawAngleLabel(b,a,normToAbs(s.pts[2].x,s.pts[2].y));
     }
-    if (s.type==='freehand' && s.pts.length>=2){
+    if(s.type==='freehand'&&s.pts.length>=2){
       ctx.beginPath(); const p0=normToAbs(s.pts[0].x,s.pts[0].y); ctx.moveTo(p0.x,p0.y);
-      for (let i=1;i<s.pts.length;i++){ const p=normToAbs(s.pts[i].x,s.pts[i].y); ctx.lineTo(p.x,p.y); } ctx.stroke();
+      for(let i=1;i<s.pts.length;i++){ const p=normToAbs(s.pts[i].x,s.pts[i].y); ctx.lineTo(p.x,p.y); } ctx.stroke();
     }
   }
   function redraw(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
     shapes.forEach(drawShape);
-    if (tempPts.length){
-      const preview={type:tool, pts:tempPts.slice(), color, width:lineW};
-      if (hoverPt){
-        if (tool==='angle') preview.pts=[...tempPts, hoverPt].slice(0,3);
-        if (['rect','circle','arrow','line'].includes(tool)){
-          if (preview.pts.length===1) preview.pts.push(hoverPt); else preview.pts[1]=hoverPt;
-        }
+    if(tempPts.length){
+      const preview={type:tool,pts:tempPts.slice(),color,width:lineW};
+      if(hoverPt){
+        if(tool==='angle') preview.pts=[...tempPts,hoverPt].slice(0,3);
+        if(['rect','circle','arrow','line'].includes(tool)){ if(preview.pts.length===1) preview.pts.push(hoverPt); else preview.pts[1]=hoverPt; }
       }
       drawShape(preview);
     }
   }
 
-  /* Color */
-  function setColor(hex){
-    color=hex; colorPreview.style.background=hex; colorPicker.value=hex;
-    Array.from(palette.querySelectorAll('.color-btn')).forEach(b=>{
-      b.setAttribute('aria-checked', String(b.dataset.color?.toLowerCase()===hex.toLowerCase()));
-    });
-    redraw(); markDirty();
+  // Pointer Positions Mapping
+  function getLocalPos(e){
+    const rect=canvas.getBoundingClientRect();
+    const clientX = e.clientX !== undefined ? e.clientX : e.touches?.[0]?.clientX;
+    const clientY = e.clientY !== undefined ? e.clientY : e.touches?.[0]?.clientY;
+    return { x: (clientX - rect.left) / zoom, y: (clientY - rect.top) / zoom };
   }
-  palette.addEventListener('click', (e)=>{ const b=e.target.closest('.color-btn'); if(b) setColor(b.dataset.color); });
-  colorPicker.addEventListener('input', (e)=> setColor(e.target.value));
 
-  /* Thickness */
-  widthRange.addEventListener('input', ()=>{
-    lineW=parseInt(widthRange.value,10)||2;
-    widthVal.textContent=lineW;
-    redraw();
-  });
-
-  /* Pointer events */
-  function getLocalPos(evt){
-    const rect = canvas.getBoundingClientRect();
-    const x = (evt.clientX ?? evt.touches?.[0]?.clientX) - rect.left;
-    const y = (evt.clientY ?? evt.touches?.[0]?.clientY) - rect.top;
-    const unscaledX = x / zoom, unscaledY = y / zoom;
-    return {x: unscaledX, y: unscaledY};
-  }
   function onDown(e){
-    if (isView) return;
-    const {x,y}=getLocalPos(e); const n=absToNorm(x,y);
-    if (tool==='angle'){
-      if (tempPts.length<2){ tempPts.push(n); } else {
-        recordHistory();
-        shapes.push({id:uid(), type:'angle', pts:[tempPts[0], tempPts[1], n], color, width:lineW});
-        tempPts=[]; hoverPt=null; markDirty(); redraw();
-      }
-      return;
+    if(isView) return;
+    const pos = getLocalPos(e); const n=absToNorm(pos.x,pos.y);
+    if(tool==='angle'){
+      if(tempPts.length<2) tempPts.push(n);
+      else { undoStack.push(snapshot()); redoStack.length=0; shapes.push({id:uid(),type:'angle',pts:[tempPts[0],tempPts[1],n],color,width:lineW}); tempPts=[];hoverPt=null; markDirty(); redraw(); } return;
     }
-    drawing = ['freehand','line','arrow','rect','circle'].includes(tool);
-    tempPts=[n]; hoverPt=null; redraw();
+    drawing=['freehand','line','arrow','rect','circle'].includes(tool); tempPts=[n]; hoverPt=null; redraw();
   }
   function onMove(e){
-    if (isView) return;
-    const {x,y}=getLocalPos(e); const n=absToNorm(x,y);
-    if (tool==='angle'){ hoverPt=n; redraw(); return; }
-    if (!drawing) return;
-    if (tool==='freehand'){ tempPts.push(n); hoverPt=null; } else { hoverPt=n; }
+    if(isView) return;
+    const pos = getLocalPos(e); const n=absToNorm(pos.x,pos.y);
+    if(tool==='angle'){ hoverPt=n; redraw(); return; }
+    if(!drawing) return;
+    if(tool==='freehand') tempPts.push(n); else hoverPt=n;
     redraw();
   }
   function onUp(){
-    if (isView || tool==='angle') return;
-    if (!drawing) return; drawing=false;
-    if (tool==='freehand' && tempPts.length>=2){
-      recordHistory();
-      shapes.push({id:uid(), type:'freehand', pts:tempPts.slice(), color, width:lineW});
-    }
-    if (['line','arrow','rect','circle'].includes(tool) && tempPts.length>=1 && hoverPt){
-      recordHistory();
-      shapes.push({id:uid(), type:tool, pts:[tempPts[0], hoverPt], color, width:lineW});
-    }
-    tempPts=[]; hoverPt=null; redraw(); markDirty();
+    if(isView||tool==='angle'||!drawing) return; drawing=false;
+    if(tool==='freehand'&&tempPts.length>=2){ undoStack.push(snapshot()); redoStack.length=0; shapes.push({id:uid(),type:'freehand',pts:tempPts.slice(),color,width:lineW}); }
+    if(['line','arrow','rect','circle'].includes(tool)&&tempPts.length>=1&&hoverPt){ undoStack.push(snapshot()); redoStack.length=0; shapes.push({id:uid(),type:tool,pts:[tempPts[0],hoverPt],color,width:lineW}); }
+    tempPts=[];hoverPt=null; redraw(); markDirty();
   }
-  const on = (el,ev,fn,opts={})=>el.addEventListener(ev,fn,{...opts,passive:false});
-  on(canvas,'pointerdown',onDown);
-  on(canvas,'pointermove',onMove);
-  on(canvas,'pointerup',onUp);
-  on(canvas,'pointerleave',()=>{ hoverPt=null; redraw(); });
+  canvas.addEventListener('pointerdown',onDown,{passive:false});
+  canvas.addEventListener('pointermove',onMove,{passive:false});
+  canvas.addEventListener('pointerup',onUp,{passive:false});
+  canvas.addEventListener('pointerleave',()=>{hoverPt=null;redraw();});
 
-  /* Undo/Redo/Clear */
-  undoBtn.addEventListener('click', ()=>{
-    if (!undoStack.length) return;
-    redoStack.push(snapshot());
-    shapes = undoStack.pop();
-    tempPts=[]; hoverPt=null;
-    redraw(); markDirty();
-  });
-  redoBtn.addEventListener('click', ()=>{
-    if (!redoStack.length) return;
-    undoStack.push(snapshot());
-    shapes = redoStack.pop();
-    tempPts=[]; hoverPt=null;
-    redraw(); markDirty();
-  });
-  clearBtn.addEventListener('click', ()=>{
-    if (!shapes.length) return;
-    if (!confirm(T.clear_all)) return;
-    recordHistory();
-    shapes=[]; tempPts=[]; hoverPt=null;
-    redraw(); markDirty();
-  });
+  // Undo / Redo Actions
+  undoBtn.addEventListener('click',()=>{ if(!undoStack.length) return; redoStack.push(snapshot()); shapes=undoStack.pop(); tempPts=[];hoverPt=null; redraw(); markDirty(); });
+  redoBtn.addEventListener('click',()=>{ if(!redoStack.length) return; undoStack.push(snapshot()); shapes=redoStack.pop(); tempPts=[];hoverPt=null; redraw(); markDirty(); });
+  clearBtn.addEventListener('click',()=>{ if(!shapes.length||!confirm(_('Очистити всі анотації?'))) return; undoStack.push(snapshot()); shapes=[];tempPts=[];hoverPt=null; redraw(); markDirty(); });
 
-   /* Save */
-  function getCookie(name){
-    const m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
-    return m ? m.pop() : '';
-  }
-  const csrftoken =
-    document.querySelector('input[name=csrfmiddlewaretoken]')?.value || getCookie('csrftoken');
-
-  function markDirty(){
-    saveBtn.disabled = false;
-    saveBadge.classList.add('hidden');
-  }
-
+  // Save Processing
+  function getCookie(n){ const m=document.cookie.match('(^|;)\\s*'+n+'\\s*=\\s*([^;]+)'); return m?m.pop():''; }
+  const csrftoken=getCookie('csrftoken');
+  function markDirty(){ saveBtn.disabled=false; saveBadge.classList.add('hidden'); }
   async function doSave(){
     try{
-      saveBtn.disabled = true;
-      const res = await fetch(apiUrl, {
-        method: 'POST',
-        credentials: 'same-origin', // важливо для кукі CSRF
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRFToken': csrftoken
-        },
-        body: JSON.stringify({ shapes })
-      });
-
-      let data = {};
-      try { data = await res.json(); } catch(_) {}
-
-      if (!res.ok || data?.ok === false){
-        throw new Error(data?.detail || data?.error || 'Save failed');
-      }
-
-      saveBadge.classList.remove('hidden');
-      setTimeout(() => saveBadge.classList.add('hidden'), 1200);
-    } catch(err){
-      alert(T.save_err + ': ' + err.message);
-      saveBtn.disabled = false;
-    }
+      saveBtn.disabled=true;
+      const res=await fetch(apiUrl,{method:'POST',credentials:'same-origin',
+        headers:{'Content-Type':'application/json','X-CSRFToken':csrftoken},
+        body:JSON.stringify({shapes})});
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok||data?.ok===false) throw new Error(data?.detail||'Save failed');
+      saveBadge.classList.remove('hidden'); setTimeout(()=>saveBadge.classList.add('hidden'),1500);
+    } catch(err){ alert(_('Помилка збереження')+': '+err.message); saveBtn.disabled=false; }
   }
+  saveBtn.addEventListener('click',doSave);
+  window.addEventListener('beforeunload',e=>{ if(!saveBtn.disabled){e.preventDefault();e.returnValue='';} });
 
-  saveBtn.addEventListener('click', doSave);
-  window.addEventListener('beforeunload', (e) => {
-    if (!saveBtn.disabled){ e.preventDefault(); e.returnValue = ''; }
-  });
-
-  /* Keyboard */
-  window.addEventListener('keydown', (e)=>{
+  // Advanced Hotkeys
+  window.addEventListener('keydown',e=>{
     const k=e.key.toLowerCase();
-    if ((e.ctrlKey||e.metaKey) && k==='s'){ e.preventDefault(); doSave(); }
-    if ((e.ctrlKey||e.metaKey) && k==='z'){ e.preventDefault(); undoBtn.click(); }
-    if ((e.ctrlKey||e.metaKey) && k==='y'){ e.preventDefault(); redoBtn.click(); }
-    if (isView) return;
-    if (k==='l') setActiveTool('line');
-    if (k==='k') setActiveTool('angle');
-    if (k==='p') setActiveTool('freehand');
-    if (k==='a') setActiveTool('arrow');
-    if (k==='r') setActiveTool('rect');
-    if (k==='c') setActiveTool('circle');
+    if((e.ctrlKey||e.metaKey) && k==='s'){e.preventDefault(); doSave();}
+    if((e.ctrlKey||e.metaKey) && k==='z'){e.preventDefault(); undoBtn.click();}
+    if((e.ctrlKey||e.metaKey) && k==='y'){e.preventDefault(); redoBtn.click();}
+    if(e.key === 'Delete' || e.key === 'Backspace') {
+      if(!isView && shapes.length > 0) { undoStack.push(snapshot()); shapes.pop(); tempPts=[]; hoverPt=null; redraw(); markDirty(); }
+    }
+    if(k==='m') { e.preventDefault(); modeSwitch.checked = !modeSwitch.checked; isView=modeSwitch.checked; applyMode(); }
+    if(isView) return;
+    if(k==='l') setActiveTool('line'); if(k==='k') setActiveTool('angle');
+    if(k==='p') setActiveTool('freehand'); if(k==='a') setActiveTool('arrow');
+    if(k==='r') setActiveTool('rect'); if(k==='c') setActiveTool('circle');
   });
 
-  /* Load existing shapes */
+  // App Initialization
   async function loadAnnotations(){
-    try{
-      const res = await fetch(apiUrl, {credentials:'same-origin'});
-      const data = await res.json();
-      shapes = Array.isArray(data?.shapes) ? data.shapes : [];
-      redraw();
-    }catch{}
+    try{ const res=await fetch(apiUrl,{credentials:'same-origin'}); const data=await res.json(); shapes=Array.isArray(data?.shapes)?data.shapes:[]; redraw(); }catch{}
   }
-
   function init(){
-    setActiveTool('line');
-    const def='#10b981'; colorPreview.style.background=def;
-    widthVal.textContent = 2;
-    speedVal.textContent = '1×';
-    angleBtn.setAttribute('aria-pressed','true');
-    modeSwitch.checked = false; isView=false; applyInteractionMode();
-    setZoom(1,false);
-
-    const ro1=new ResizeObserver(fitCanvas); ro1.observe(zoomHost);
-    const ro2=new ResizeObserver(fitCanvas); ro2.observe(player);
-    player.addEventListener('loadedmetadata', ()=>{ setZoom(1,false); loadAnnotations(); });
-    window.addEventListener('resize', ()=> setZoom(zoom,false));
+    setActiveTool('line'); colorTrigger.style.background='#10b981';
+    widthVal.textContent=2; speedVal.textContent='1×';
+    angleBtn.setAttribute('aria-pressed','true'); modeSwitch.checked=false; isView=false; applyMode(); setZoom(1,false);
+    new ResizeObserver(fitCanvas).observe(zoomHost);
+    new ResizeObserver(fitCanvas).observe(player);
+    player.addEventListener('loadedmetadata',()=>{setZoom(1,false);loadAnnotations();});
+    window.addEventListener('resize',()=>setZoom(zoom,false));
   }
   init();
 })();

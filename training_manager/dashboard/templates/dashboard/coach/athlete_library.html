@@ -1,0 +1,103 @@
+{# training_manager/dashboard/templates/dashboard/coach/athlete_library.html #}
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{% blocktrans with u=athlete.username %}Бібліотека — {{ u }}{% endblocktrans %} — Athletic Manager{% endblock %}
+
+{% block content %}
+<style>
+  .cat-card {
+    border-radius: 14px; border: 1px solid rgba(15,23,42,.08);
+    background: #fff; overflow: hidden;
+    transition: box-shadow .15s, transform .1s;
+    display: flex; flex-direction: column;
+  }
+  .cat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,.09); }
+  .dark .cat-card { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.09); }
+
+  .cat-type-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600;
+  }
+  .badge-training   { background: #dbeafe; color: #1e40af; }
+  .badge-competition{ background: #fef9c3; color: #854d0e; }
+  .dark .badge-training   { background: rgba(30,64,255,.18); color: #93c5fd; }
+  .dark .badge-competition{ background: rgba(234,179,8,.14);  color: #fde68a; }
+
+  .weather-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 999px; font-size: .75rem;
+    background: rgba(15,23,42,.05); border: 1px solid rgba(15,23,42,.07);
+  }
+  .dark .weather-chip { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.10); }
+
+  .cats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+  }
+</style>
+
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
+  <a href="{% url 'coach_dashboard' %}" class="hover:underline">{% trans "Тренерська панель" %}</a>
+  <span>›</span>
+  <span class="text-gray-800 dark:text-gray-200 font-medium">{{ athlete.username }}</span>
+</div>
+
+<div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
+  <h1 class="text-2xl font-semibold tracking-tight">📚 {% blocktrans with u=athlete.username %}Бібліотека спортсмена {{ u }}{% endblocktrans %}</h1>
+  <a href="{% url 'coach_dashboard' %}" class="btn btn-sm">⬅️ {% trans "Назад" %}</a>
+</div>
+
+{% if categories %}
+  <div class="cats-grid">
+    {% for cat in categories %}
+      <a href="{% url 'coach_category_detail' cat.id %}" class="cat-card" style="text-decoration:none;color:inherit;">
+        <div style="padding:16px 18px;">
+
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="cat-type-badge {% if cat.attempt_type == 'competition' %}badge-competition{% else %}badge-training{% endif %}">
+              {% if cat.attempt_type == 'competition' %}🏆{% else %}🧪{% endif %}
+              {{ cat.get_attempt_type_display }}
+            </span>
+            <span class="text-xs text-gray-500">{{ cat.date|date:"d.m.Y" }}</span>
+          </div>
+
+          <div class="font-semibold text-base mb-1 flex items-center gap-1">
+            📍 {{ cat.place }}
+          </div>
+
+          {% if cat.weather_condition %}
+            <div class="mb-2">
+              <span class="weather-chip">
+                {{ cat.weather_emoji }}
+                {{ cat.get_weather_condition_display }}
+                {% if cat.temperature_celsius is not None %} · {{ cat.temperature_celsius }}°C{% endif %}
+              </span>
+            </div>
+          {% endif %}
+
+          {% if cat.notes %}
+            <p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 mb-2">
+              💬 {{ cat.notes }}
+            </p>
+          {% endif %}
+
+          <div class="flex items-center justify-between mt-2 pt-2"
+               style="border-top:1px solid rgba(15,23,42,.06)">
+            <span class="text-sm text-gray-600 dark:text-gray-400">▶️ {% blocktrans with n=cat.videos_count %}{{ n }} відео{% endblocktrans %}</span>
+            <span class="text-xs text-brand-600 font-semibold">{% trans "Відкрити" %} →</span>
+          </div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card">
+    <div class="card-body text-center py-10">
+      <p class="text-gray-500">{% trans "Немає доступних категорій." %}</p>
+    </div>
+  </div>
+{% endif %}
+
+{% endblock %}
